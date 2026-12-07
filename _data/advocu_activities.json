@@ -1,13 +1,113 @@
 [
     {
-        "title": "A+ Show S11E11 | Angular 22 Has Landed — And It's Built for the Future with Mark Techson",
+        "title": "How to Keep Up with AI Without Losing Your Mind with Marina Wyss",
+        "link": "https://open.spotify.com/episode/315TKn2ufnBPm8Gj9kYCNH",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-09-30",
+        "type": "Podcasts",
+        "viewers": 333,
+        "description": "An episode of The Ai Dev Craft Show. Marina Wyss talks about becoming an AI engineer: how AI engineering differs from machine learning, why evaluation is becoming a key skill, how software engineers can move into AI roles, and how to choose what to learn and stay current without chasing every new model and burning out.",
+        "platform": "Spotify",
+        "tags": [
+            "AI"
+        ]
+    },
+    {
+        "title": "Are Software Factories the Future of AI Development? | Juri Strumpflohner",
+        "link": "https://open.spotify.com/episode/7MsmNCSxFTUmBLv0mTMc28",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-09-23",
+        "type": "Podcasts",
+        "viewers": 354,
+        "description": "An episode of The Ai Dev Craft Show. Juri Strumpflohner explains AI-powered software factories: why code generation is no longer the bottleneck, why verification and feedback loops matter more, and what teams need before handing work to agents, covering context engineering, agent memory, security, orchestration, and how Nx and Polygraph help agents work across complex codebases.",
+        "platform": "Spotify",
+        "tags": [
+            "AI"
+        ]
+    },
+    {
+        "title": "Still in the Loop: Developers in the Age of AI with Mike Hartington",
+        "link": "https://open.spotify.com/episode/7H4Xtl1mI3qHvTEt3hehKF",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-09-16",
+        "type": "Podcasts",
+        "viewers": 328,
+        "description": "An episode of The Ai Dev Craft Show. Co-host Mike Hartington takes the guest seat to discuss how AI is changing software development: better context and agent workflows, smarter IDEs and guardrails, developer trust and code review, open standards, when agents are ready for more responsibility, and why experienced engineers still matter.",
+        "platform": "Spotify",
+        "tags": [
+            "AI"
+        ]
+    },
+    {
+        "title": "Agents, Guardrails, and AI That Works with Angie Jones",
+        "link": "https://open.spotify.com/episode/43oILoXXsvvj09GyZV20Rq",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-09-09",
+        "type": "Podcasts",
+        "viewers": 348,
+        "description": "An episode of The Ai Dev Craft Show. Angie Jones discusses what it takes to move AI from experimentation into everyday engineering: lessons from helping thousands of developers adopt AI, using agents, guardrails, open standards and better context to build systems teams can trust, and where MCP, WebMCP and agentic commerce are taking the web.",
+        "platform": "Spotify",
+        "tags": [
+            "AI"
+        ]
+    },
+    {
+        "title": "Building Smarter AI Interfaces with Manfred Steyer",
+        "link": "https://open.spotify.com/episode/2iysvdX5QO36AMWH0lP1cH",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-09-02",
+        "type": "Podcasts",
+        "viewers": 395,
+        "description": "An episode of The Ai Dev Craft Show. Manfred Steyer joins Jay Bell and Mike Hartington to explore generative and agentic UI for AI-powered applications: A2UI, AG-UI, MCP Apps and CopilotKit, with live examples of interfaces that are generated dynamically while keeping control, consistency and guardrails, and why emerging standards and protocols matter for apps like Angular's agentic UI.",
+        "platform": "Spotify",
+        "tags": [
+            "AI",
+            "Angular",
+            "Web"
+        ]
+    },
+    {
+        "title": "Welcome to the Ai Dev Craft Show: Building Software in the Age of AI with Joe Eames",
+        "link": "https://open.spotify.com/episode/796Jpklsp51zQvwohrmc3S",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-08-26",
+        "type": "Podcasts",
+        "viewers": 368,
+        "description": "An episode of The Ai Dev Craft Show. The first episode of The Ai Dev Craft Show introduces the hosts and a conversation with Joe Eames about being a software developer in the age of AI: AI-generated code, agent workflows, learning new technologies, keeping good engineering practices, and deciding what AI can and cannot be trusted to do.",
+        "platform": "Spotify",
+        "tags": [
+            "AI"
+        ]
+    },
+    {
+        "title": "Goodbye ng-conf, Hello Ai Dev Craft with Joe Eames",
+        "link": "https://open.spotify.com/episode/3X19UfOhb3TBt06Kc3b3O0",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-08-05",
+        "type": "Podcasts",
+        "viewers": 396,
+        "description": "An episode of The Angular Plus Show (ng-conf). In the series finale of The Angular Plus Show, Jay Bell and Lara Newsom sit down with Joe Eames to reflect on the end of ng-conf, its lasting impact on the Angular community, and the friendships, careers and opportunities it created. Joe also introduces Ai Dev Craft, a new conference focused on the craft of software development in the age of AI, coding agents and modern developer workflows.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web",
+            "AI"
+        ]
+    },
+    {
+        "title": "Angular 22 Has Landed — And It’s Built for the Future with Mark Techson",
         "link": "https://open.spotify.com/episode/28Aac6L4xuoOVBtkNFcZMN",
         "publishDate": "2026-06-03",
         "type": "Podcasts",
-        "description": "In this episode of the Angular Plus Show, the hosts sit down with Mark Techson to unpack what's exciting in Angular 22, from signal forms, Angular Aria, error boundaries, and template improvements to the growing role of AI and agentic workflows in modern development. Find out where Angular is headed, how the framework is adapting for the next generation of web apps, and why developer expertise still matters in an AI-assisted world. Link to the new code: https://github.com/angular/angular/releases/tag/v22.0.0",
+        "description": "An episode of The Angular Plus Show (ng-conf). Mark Techson from the Angular team unpacks Angular 22, from signal forms, Angular Aria, error boundaries and template improvements to the growing role of AI and agentic workflows, and where the framework is headed.",
         "platform": "Spotify",
         "duration": "48 min 34 sec",
-        "tags": ["Angular"]
+        "tags": [
+            "AI",
+            "Angular",
+            "Web"
+        ],
+        "viewers": 643
     },
     {
         "title": "Surviving the (parsing) Storm",
@@ -34,27 +134,52 @@
         "description": "In this episode of Angular Plus Show, the hosts sit down with Doguhan Uluca, Director of Software Engineering at Capital One and Angular author, for a candid conversation about how AI is reshaping software development. From vibe coding, multi-agent workflows, and AI-assisted architecture reviews to token economics, open-source models, and the future of engineering careers, the discussion explores both the excitement and uncertainty surrounding AI in tech. It's a thoughtful, funny, and occasionally existential deep dive into where the industry may be headed next.",
         "platform": "Spotify",
         "duration": "47 min 34 sec",
-        "tags": ["Angular", "AI"]
+        "tags": [
+            "Angular",
+            "AI"
+        ]
     },
     {
-        "title": "A+ Show S11 E8 | The cross-section of AI and mentoring with Lukas Ruebbelke",
+        "title": "The cross-section of AI and mentoring with Lukas Ruebbelke",
         "link": "https://open.spotify.com/episode/0d2EYYvEUzaepXcnF8Lfc3",
         "publishDate": "2026-04-29",
         "type": "Podcasts",
-        "description": "Lukas brings his expertise and passion for developer experience and learning to answer the big question, \"what does mentoring look like in the age of AI and coding agents?\" Lukas is a staff engineer at Weights & Biases. Coding agents are changing how software is being designed, built, and tested. On this episode we explore how engineering is still at the core of the disciplines of crafting software.",
+        "description": "An episode of The Angular Plus Show (ng-conf). Lukas Ruebbelke, staff engineer at Weights & Biases, explores what mentoring looks like in the age of AI and coding agents, and why engineering fundamentals remain at the core of crafting software.",
         "platform": "Spotify",
         "duration": "48 min 35 sec",
-        "tags": ["Angular", "AI"]
+        "tags": [
+            "Angular",
+            "AI"
+        ],
+        "viewers": 331
     },
     {
-        "title": "A+ Show S11E6 | Fostering communities and knowledge sharing with Giovanni Rivas",
+        "title": "Fostering communities and knowledge sharing with Giovanni Rivas",
         "link": "https://open.spotify.com/episode/4KemuIBRrQp4v13MdjeMjE",
         "publishDate": "2026-04-08",
         "type": "Podcasts",
-        "description": "Growing a developer community (or any community for that matter!) is harder than it looks. This week we welcome Giovanni Rivas to talk about the real obstacles and opportunities in community building, mentorship, open-source collaboration, and the importance of knowledge sharing. Show notes: https://npmx.dev/, https://cloud.google.com/blog/topics/training-certifications/join-a-google-developer-student-club/, https://gdg.community.dev/, https://www.meetup.com/angularcommunity/. Get in touch with Gio! https://www.linkedin.com/in/giovanni-rivas-flores/ X: @garf50",
+        "description": "An episode of The Angular Plus Show (ng-conf). Giovanni Rivas discusses the obstacles and opportunities in building developer communities, including mentorship, open-source collaboration, Google Developer Groups and the importance of knowledge sharing.",
         "platform": "Spotify",
         "duration": "1 hr 2 min",
-        "tags": ["Angular", "Community"]
+        "tags": [
+            "Angular",
+            "Web"
+        ],
+        "viewers": 295
+    },
+    {
+        "title": "Testing While Zoneless with Andrew Scott, Rainer Hahnekamp, & Younes Jaaidi",
+        "link": "https://open.spotify.com/episode/5NJlN91OayeykdnKEn1v0a",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-04-01",
+        "type": "Podcasts",
+        "viewers": 301,
+        "description": "An episode of The Angular Plus Show (ng-conf). Angular team member Andrew Scott and testing experts Rainer Hahnekamp and Younes Jaaidi explain how to test Angular applications that ship without Zone.js, including mock clocks and alternatives to zone-based fakeAsync.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web"
+        ]
     },
     {
         "title": "The Updated 2026 Angular Roadmap with Jay Bell & Brian Love",
@@ -62,10 +187,12 @@
         "submittedDate": "2026-04-01",
         "publishDate": "2026-03-11",
         "type": "Podcasts",
-        "viewers": 306,
+        "viewers": 360,
         "description": "Jay Bell and Brian Love discuss the updated Angular Roadmap, including additions, removals, and areas of focus. They reference the official roadmap and related discussions.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Flint - Linting Reimagined with Josh Goldberg",
@@ -73,10 +200,15 @@
         "submittedDate": "2026-04-01",
         "publishDate": "2026-03-04",
         "type": "Podcasts",
-        "viewers": 283,
+        "viewers": 314,
         "description": "An episode of The Angular Plus Show featuring Josh Goldberg discussing Flint, a fast and friendly linter for JavaScript, TypeScript, and more. Josh shares insights into linting and his work on Flint.",
         "platform": "Spotify",
-        "tags": ["Angular", "Web", "Web - CSS & UI", "Web - DevTools & Browser Automation"]
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - CSS & UI",
+            "Web - DevTools & Browser Automation"
+        ]
     },
     {
         "title": "A+ Show S11 E1 | SignalStore Events - Have we come full circle?",
@@ -84,10 +216,12 @@
         "submittedDate": "2026-04-01",
         "publishDate": "2026-02-25",
         "type": "Podcasts",
-        "viewers": 346,
+        "viewers": 393,
         "description": "An episode of The Angular Plus Show featuring Marko Stanimirović, the creator of SignalStore. The discussion covers NgRx, SignalStore, and the new Events plugin, which is similar to NgRx Effects but designed specifically for NgRx SignalStore.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Trellis 2025 (Technical) Year in Review",
@@ -98,7 +232,11 @@
         "viewers": 48,
         "description": "A review of Trellis's technical achievements in 2025, focusing on improvements in DevOps automation, testing, and infrastructure. Key highlights include implementing DORA metrics, automating the release pipeline, migrating to AWS EKS and PostgreSQL, and introducing a Model Cache. The review also covers codebase growth, issue tracking, and future...",
         "platform": "Trellis Tech Blog",
-        "tags": ["Angular", "Web", "AI"]
+        "tags": [
+            "Angular",
+            "Web",
+            "AI"
+        ]
     },
     {
         "title": "The Magic We Are Losing But Also The Magic We Are Gathering",
@@ -109,18 +247,85 @@
         "viewers": 375,
         "description": "An exploration of how AI and AI agents are impacting software development at Trellis. It discusses the benefits of using AI to automate tasks and improve efficiency, while also acknowledging the potential downsides, such as the feeling of losing the 'magic' of coding and the need for developers to adapt and distinguish themselves. The author...",
         "platform": "Trellis Tech Blog",
-        "tags": ["AI", "AI - Agents", "Build with AI"]
+        "tags": [
+            "AI",
+            "AI - Agents",
+            "Build with AI"
+        ]
     },
     {
-        "title": "Vite's Next Chapter: Alex Lichter on Rolldown, Oxc, and Beyond",
+        "title": "Did Somebody Say Signal Forms??? | Rainer Hahnekamp",
+        "link": "https://open.spotify.com/episode/34d53RC0KSawCP4QHuiea4",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2026-01-07",
+        "type": "Podcasts",
+        "viewers": 580,
+        "description": "An episode of The Angular Plus Show (ng-conf). Rainer Hahnekamp discusses the release of Signal Forms in Angular: what works well, where improvements are needed, and what may come next for forms in Angular.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web"
+        ]
+    },
+    {
+        "title": "Styles in the modern age with Martine Dowden",
+        "link": "https://open.spotify.com/episode/40Rt3ZfHtqFOIbT9AacO4O",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2025-12-03",
+        "type": "Podcasts",
+        "viewers": 604,
+        "description": "An episode of The Angular Plus Show (ng-conf). Martine Dowden explains how to structure styles in an Angular application: global styles, view encapsulation, modern CSS features such as container queries, and what does and does not belong in component-level styles.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - CSS & UI"
+        ]
+    },
+    {
+        "title": "Tanstack Query for Angular? What? Tell me more! with Arnoud de Vries",
+        "link": "https://www.spreaker.com/episode/s10-e11-tanstack-query-for-angular-what-tell-me-more-with-arnoud-de-vries--68524112",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2025-11-12",
+        "type": "Podcasts",
+        "viewers": 499,
+        "description": "An episode of The Angular Plus Show (ng-conf). Arnoud de Vries introduces TanStack Query for Angular: how the adapter pattern brings asynchronous state management and caching to Angular with a signal-native, DI-based approach, and what treating data as a dependency means for components.",
+        "platform": "Spreaker",
+        "tags": [
+            "Angular",
+            "Web",
+            "Open Source"
+        ]
+    },
+    {
+        "title": "Boom, Boom, Boom, Badoom: We Got that Supabase with Katerina Skroumpelou",
+        "link": "https://www.spreaker.com/episode/s10-e10-boom-boom-boom-badoom-we-got-that-supabase-with-katerina-skroumpelou--68450698",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2025-11-05",
+        "type": "Podcasts",
+        "viewers": 402,
+        "description": "An episode of The Angular Plus Show (ng-conf). Katerina Skroumpelou explains what Supabase is, why Angular developers are adopting it, real-world use cases and security best practices, and shares advice on learning new tools and standing out in a tough job market.",
+        "platform": "Spreaker",
+        "tags": [
+            "Angular",
+            "Web",
+            "Google Cloud"
+        ]
+    },
+    {
+        "title": "Vite’s Next Chapter: Alex Lichter on Rolldown, Oxc, and Beyond",
         "link": "https://open.spotify.com/episode/1jMa5Xg4N6dmzm7mZ85R9C",
         "submittedDate": "2025-12-10",
         "publishDate": "2025-10-15",
         "type": "Podcasts",
-        "viewers": 337,
+        "viewers": 404,
         "description": "An episode of The Angular Plus Show podcast featuring Alex Lichter discussing the future of Vite and the impact of projects like Rolldown, Oxc, and VitePlus on web development, build speeds, linting, and framework integration (like Angular).",
         "platform": "Spotify",
-        "tags": ["Angular", "Web", "Web - Performance"]
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - Performance"
+        ]
     },
     {
         "title": "Riding the AI Wave: Developer Philosophy with Jason Warner",
@@ -128,10 +333,12 @@
         "submittedDate": "2025-12-10",
         "publishDate": "2025-10-08",
         "type": "Podcasts",
-        "viewers": 402,
+        "viewers": 480,
         "description": "Podcast episode featuring Jason Warner discussing how developers can position themselves for success in the new AI reality, along with developer philosophy.",
         "platform": "Spotify",
-        "tags": ["AI"]
+        "tags": [
+            "AI"
+        ]
     },
     {
         "title": "Quality at Trellis: Our Vision for Testing and Automation",
@@ -142,7 +349,10 @@
         "viewers": 60,
         "description": "An overview of Trellis's approach to software testing and automation, emphasizing the importance of quality and speed. It details the types of testing employed (unit, integration, E2E, smoke, load), the tools used, and how testing aligns with key engineering initiatives like performance optimization. The article also discusses the establishment...",
         "platform": "Trellis Tech Blog",
-        "tags": ["Web", "Angular"]
+        "tags": [
+            "Web",
+            "Angular"
+        ]
     },
     {
         "title": "MDN Web Docs: Web Developer Community",
@@ -153,7 +363,10 @@
         "viewers": 31,
         "description": "A YouTube video description highlighting MDN Web Docs as a central resource for the web developer community. It mentions copyright information and standard YouTube disclaimers.",
         "platform": "YouTube",
-        "tags": ["Web", "Web - DevTools & Browser Automation"]
+        "tags": [
+            "Web",
+            "Web - DevTools & Browser Automation"
+        ]
     },
     {
         "title": "Validation Via ArkType | David Blass - The Angular Plus Show",
@@ -161,10 +374,16 @@
         "submittedDate": "2025-12-10",
         "publishDate": "2025-09-24",
         "type": "Podcasts",
-        "viewers": 414,
-        "description": "David Blass discusses ArkType, a tool that enhances TypeScript validation by utilizing native type syntax. He explains how ArkType identifies data errors early, leverages AI in its development and application, and highlights features that streamline workflows. The episode also covers building developer tools and the community benefits of...",
+        "viewers": 454,
+        "description": "David Blass discusses ArkType, a tool that enhances TypeScript validation by utilizing native type syntax. He explains how ArkType identifies data errors early, leverages AI in its development and application, and highlights features that streamline workflows. The episode also covers building developer tools and the community benefits of ArkType’s Standard Schema project.",
         "platform": "Spotify",
-        "tags": ["AI", "Angular", "Open Source", "Web", "Web - Performance"]
+        "tags": [
+            "AI",
+            "Angular",
+            "Open Source",
+            "Web",
+            "Web - Performance"
+        ]
     },
     {
         "title": "Challenge Accepted: Thomas Laforge on Angular Challenges",
@@ -172,10 +391,16 @@
         "submittedDate": "2025-12-10",
         "publishDate": "2025-09-17",
         "type": "Podcasts",
-        "viewers": 461,
-        "description": "An episode of the Angular Plus Show featuring Thomas Laforge, creator of Angular Challenges, an open-source resource for Angular, Nx, RxJS, NgRx, and TypeScript learners. Thomas discusses the structure of Angular Challenges (60+ challenges covering state management, signals & reactive forms) and how solving them can improve skills for...",
+        "viewers": 501,
+        "description": "An episode of the Angular Plus Show featuring Thomas Laforge, creator of Angular Challenges, an open-source resource for Angular, Nx, RxJS, NgRx, and TypeScript learners. Thomas discusses the structure of Angular Challenges (60+ challenges covering state management, signals & reactive forms) and how solving them can improve skills for interviews, OSS contributions, or general coding.",
         "platform": "Spotify",
-        "tags": ["Angular", "Open Source", "Dart - Flutter", "Web", "Web - CSS & UI"]
+        "tags": [
+            "Angular",
+            "Open Source",
+            "Dart / Flutter",
+            "Web",
+            "Web - CSS & UI"
+        ]
     },
     {
         "title": "The Human Side of Software: Leadership in Tech | James Spivey",
@@ -183,10 +408,12 @@
         "submittedDate": "2025-12-10",
         "publishDate": "2025-09-10",
         "type": "Podcasts",
-        "viewers": 428,
+        "viewers": 444,
         "description": "Podcast episode featuring James Spivey from Capital One discussing software engineering leadership, career wisdom, and insights. Part of The Angular Plus Show.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Meet the hosts + a sneak peak into Season 10!",
@@ -194,10 +421,12 @@
         "submittedDate": "2025-12-10",
         "publishDate": "2025-09-03",
         "type": "Podcasts",
-        "viewers": 399,
+        "viewers": 417,
         "description": "Season 10 of the Angular Plus Show introduces guest hosts Brooke Avery and Jay Bell. Topics range from software architecture and Angular signal forms to MFE and native federation.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Productivity at Trellis: Thank you, Nx.",
@@ -208,7 +437,11 @@
         "viewers": 108,
         "description": "An article detailing how Trellis leverages Nx to manage their monorepo, focusing on the task graph and the time savings achieved through Nx Cloud. It highlights the efficiency gains in builds, tests, and other tasks, leading to improved developer productivity and reduced 'Time to Green'.",
         "platform": "Trellis Tech Blog",
-        "tags": ["Angular", "Web", "Web - Performance"]
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - Performance"
+        ]
     },
     {
         "title": "Building at Scale: How Trellis Structures Our Nx Monorepo",
@@ -219,7 +452,11 @@
         "viewers": 237,
         "description": "An overview of how Trellis structures its Nx monorepo, including application architecture, library organization, module boundaries, custom Nx plugins, CI/CD, and developer experience. It covers the challenges of managing complexity at scale, the benefits of using Nx, and lessons learned.",
         "platform": "Trellis Tech Blog",
-        "tags": ["Angular", "Open Source", "Web"]
+        "tags": [
+            "Angular",
+            "Open Source",
+            "Web"
+        ]
     },
     {
         "title": "Web Vital API",
@@ -230,7 +467,10 @@
         "viewers": 320,
         "description": "A YouTube video discussing the Web Vitals API. The video is about understanding and improving website performance metrics for a better user experience. It covers aspects of web development related to speed, responsiveness, and visual stability.",
         "platform": "YouTube",
-        "tags": ["Web", "Web - Performance"]
+        "tags": [
+            "Web",
+            "Web - Performance"
+        ]
     },
     {
         "title": "S9E12 | GraphQL for Angular Developers | Jay Bell",
@@ -239,9 +479,11 @@
         "publishDate": "2025-06-17",
         "type": "Podcasts",
         "viewers": 300,
-        "description": "Our beloved former host, Jay Bell, stopped by this week to share what he's learned about using GraphQL to speed up development and keep code quality on point. Always a blast having him back!",
+        "description": "Our beloved former host, Jay Bell, stopped by this week to share what he’s learned about using GraphQL to speed up development and keep code quality on point. Always a blast having him back! https://graphql.org/learn/ https://www.apollographql.com/ https://the-guild.dev/",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Langbase - Serverless AI developer platform",
@@ -252,7 +494,10 @@
         "viewers": 604,
         "description": "A YouTube video introducing Langbase, a serverless AI developer platform. The video likely covers the platform's features, benefits, and how it can be used to build AI applications.",
         "platform": "YouTube",
-        "tags": ["AI", "Cloud - Serverless & Containers"]
+        "tags": [
+            "AI",
+            "Cloud - Serverless & Containers"
+        ]
     },
     {
         "title": "RsPack and future of build tools",
@@ -263,7 +508,25 @@
         "viewers": 133,
         "description": "A YouTube video discussing RsPack and the future of build tools. The video is presented by Google LLC.",
         "platform": "YouTube",
-        "tags": ["Web", "Web - Performance"]
+        "tags": [
+            "Web",
+            "Web - Performance"
+        ]
+    },
+    {
+        "title": "All Things Angular: Signals, Hydration, and Good Vibes | Mike Hartington, Jay Bell, & Craig Spence",
+        "link": "https://open.spotify.com/episode/0uiV4EWBJdLsg5fZNAeuL5",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2024-10-28",
+        "type": "Podcasts",
+        "viewers": 705,
+        "description": "An episode of The Angular Plus Show (ng-conf). Jay Bell joins Mike Hartington and Craig Spence as guests for a relaxed conversation about Angular Signals, the new incremental hydration feature, and stories from building Angular applications.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - Performance"
+        ]
     },
     {
         "title": "Local Translations using Gemini Nano and Angular",
@@ -274,7 +537,11 @@
         "viewers": null,
         "description": "Using Gemini nano, Angular, Firebase and Signal Store to create a realtime cht app that live translated messages between users",
         "platform": "Google Developer Groups",
-        "tags": ["Angular", "AI - Gemini", "Chrome"]
+        "tags": [
+            "Angular",
+            "AI - Gemini",
+            "Chrome"
+        ]
     },
     {
         "title": "Angular Plus Air | Alyssa Nicoll, Jeff Whelpy, Justin Schwartzenberger",
@@ -282,10 +549,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-07-08",
         "type": "Podcasts",
-        "viewers": 693,
+        "viewers": 781,
         "description": "The hosts of the Angular Air show join us and quickly takeover the show as hosts themselves! This episode is all about the joys and challenges of podcasting. Whether you would like to be a guest on one or start your own, tune in to learn all the tips and tricks from veterans of podcasting within the Angular community!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "¿En español? Angularidades has you covered! | Alejandro Cuba Ruiz",
@@ -293,10 +562,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-06-03",
         "type": "Podcasts",
-        "viewers": 370,
+        "viewers": 422,
         "description": "Covering the Angularidades meetup!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Update! Angular Version 18! | Minko Gechev",
@@ -304,10 +575,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-05-22",
         "type": "Podcasts",
-        "viewers": 654,
-        "description": "It's that time again! The Angular team just released the next version of Angular. Version 18 graduates several very popular developer preview features to stable release, adds some very interesting new features and even offers experimental support for zoneless change detection. Join us as Minko walks us through the new features and gets us...",
+        "viewers": 804,
+        "description": "It’s that time again! The Angular team just released the next version of Angular. Version 18 graduates several very popular developer preview features to stable release, adds some very interesting new features and even offers experimental support for zoneless change detection. Join us as Minko walks us through the new features and gets us all excited to ng update",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "How to get started with Angular today | Mateusz Łędzewicz",
@@ -315,10 +588,27 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-05-13",
         "type": "Podcasts",
-        "viewers": 521,
+        "viewers": 923,
         "description": "The Angular Renascence is bringing new developers to the Angular ecosystem! In this episode we sit down with Mateusz to learn how he teaches and mentors new Angular developers.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
+    },
+    {
+        "title": "AG Grid & Figma - What's Awesome & What's Coming | Diarmuid Mac Cormack & Stephen Cooper",
+        "link": "https://open.spotify.com/episode/1A1EBRjaft7ZvdJkKRbfN8",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2024-04-17",
+        "type": "Podcasts",
+        "viewers": 1630,
+        "description": "An episode of The Angular Plus Show (ng-conf). Diarmuid Mac Cormack and Stephen Cooper from AG Grid discuss what a design system is, how AG Grid built theirs in Figma, and how design systems fit into the engineering and product development process.",
+        "platform": "Spotify",
+        "tags": [
+            "Angular",
+            "Web",
+            "Web - CSS & UI"
+        ]
     },
     {
         "title": "Building a Toolchain with Biome | Emanuele Stoppa",
@@ -326,10 +616,13 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-04-10",
         "type": "Podcasts",
-        "viewers": 392,
-        "description": "Biome started as a fork of Rome but has grown into a robust open-source toolchain that provides lightning-fast Rust-driven formatting, linting, import sorting, and a built-in LSP. Join us as we interview Emanuele Stoppa about Biome's current abilities, how Ema and the open-source community resurrected it from the ashes of Rome, and what we can...",
+        "viewers": 491,
+        "description": "Biome started as a fork of Rome but has grown into a robust open-source toolchain that provides lightning-fast Rust-driven formatting, linting, import sorting, and a built-in LSP. Join us as we interview Emanuele Stoppa about Biome's current abilities, how Ema and the open-source community resurrected it from the ashes of Rome, and what we can look forward to as the team implements its roadmap.",
         "platform": "Spotify",
-        "tags": ["Web - DevTools & Browser Automation", "Angular"]
+        "tags": [
+            "Web - DevTools & Browser Automation",
+            "Angular"
+        ]
     },
     {
         "title": "The landscape of Angular testing | Younes Jaaidi",
@@ -338,9 +631,11 @@
         "publishDate": "2024-04-03",
         "type": "Podcasts",
         "viewers": 455,
-        "description": "In this episode we welcome Younes Jaaida to the Angular Plus Show to talk about Angular testing.",
+        "description": "In this episode we welcome Younes Jaaida to the Angular Plus Show to talk about Angular testing.\nTo kick things off, Younes shares with us how to redefine the way we define, think, and communicate the testing boundaries. Younes encourages us to think about narrow tests in comparison to non-narrow (or wide) tests. Narrow tests are those that test a feature, are executed _very_ fast, and the entire team can comprehend and debug the test. Younes also shares with how to get started on your testing journey, and provides some tips on writing tests with Angular. Be sure to check out his testing course where you can learn more: https://marmicode.io.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "The Angular Feud - Live at ng-conf!",
@@ -351,7 +646,9 @@
         "viewers": 374,
         "description": "Listen to the Angular Plus show hosts match wits with a team of Angular GDEs and members of the Angular team. Join in the fun hosted by our very own Jay Bell and recorded live at ng-conf 2024! Special guests: Jason Warner, Matthieu Riegler, Doug Parker, & Jeremy Elbourn.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Networking in Tech | Tracy Lee",
@@ -359,10 +656,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-03-13",
         "type": "Podcasts",
-        "viewers": 353,
+        "viewers": 417,
         "description": "Networking can be very intimidating! In this episode Tracy Lee shares tips and tricks to overcome anxiety and get the most out of conferences, meetups and other social events.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Remixing Web Development | Kent C. Dodds",
@@ -370,10 +669,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-03-06",
         "type": "Podcasts",
-        "viewers": 446,
-        "description": "In this episode we chat with Kent C. Dodds, the creator of educational sites like, EpicWeb.dev, EpicReact.dev and TestingJavaScript.com, about Remix. Where it came from, what it is all about and its differentiators from other meta-frameworks. This is a must-listen episode for any developer wanting to expand their web development horizon or...",
+        "viewers": 501,
+        "description": "In this episode we chat with Kent C. Dodds, the creator of educational sites like, EpicWeb.dev, EpicReact.dev and TestingJavaScript.com, about Remix. Where it came from, what it is all about and its differentiators from other meta-frameworks. This is a must-listen episode for any developer wanting to expand their web development horizon or curious about modern React.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Low-Code/No-code - Future or Fad? | Q Ray & Peter Vogt",
@@ -381,10 +682,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-02-28",
         "type": "Podcasts",
-        "viewers": 422,
+        "viewers": 465,
         "description": "On this episode of The Angular Plus Show Q Ray joins us and brings along a special guest, Peter Vogt, to talk about low/no code, tools to help developers build products, design UIs, generate code (both visual and otherwise) and all around make the full stack dev experience easier for solo devs and teams alike!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "What's Hot at ng-conf 2024 | Joe Eames & Aaron Frost",
@@ -392,10 +695,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-02-21",
         "type": "Podcasts",
-        "viewers": 409,
-        "description": "Kicking off season 7 of the Angular Plus Show - the O.G. Angular Podcasters - Joe Eames & Aaron Frost! They are hard at work prepping for ng-conf 2024 coming up March 18-22, 2024. They took time out of their busy schedules to tell us some of what they have planned. Take a listen and let them talk you into getting tickets for ng-conf. It may...",
+        "viewers": 447,
+        "description": "Kicking off season 7 of the Angular Plus Show - the O.G. Angular Podcasters - Joe Eames & Aaron Frost! They are hard at work prepping for ng-conf 2024 coming up March 18-22, 2024. They took time out of their busy schedules to tell us some of what they have planned. Take a listen and let them talk you into getting tickets for ng-conf. It may be the best thing you could do for your career!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Scalable Angular Workshop Preview | Michael Hladkey",
@@ -403,10 +708,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-01-31",
         "type": "Podcasts",
-        "viewers": 434,
+        "viewers": 479,
         "description": "Michael Hladky joins us today to talk about his 2 upcoming workshops at ng-conf 2024. We discuss how to utilize Nx as a powerful tool for a scalable architecture and how to scale big Angular apps to be fast and efficient. Of course, we are just talkng about it here.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Could .ng be the new authoring format for Angular?",
@@ -414,10 +721,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-01-24",
         "type": "Podcasts",
-        "viewers": 442,
+        "viewers": 491,
         "description": "In this episode Lara, Ankita and Jay talk to Brandon Roberts, the creator of Analog, and Chau Tran, nerd sniper extraordinaire, about a new component authoring for Angular leveraging a Vite plugin that makes it simple and easy to build single file components and directives.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "S3:E2 - Why Solidjs with Ryan Carniato",
@@ -436,10 +745,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-01-17",
         "type": "Podcasts",
-        "viewers": 502,
-        "description": "Are you an Angular Engineer looking to level up your TypeScript game? If you're currently working on an Angular application and working with TypeScript everyday, this is your chance to take your knowledge up a notch with Craig Spence, currently Architect @ HeroDevs - ex-Spotify, ex-Trade Me, Google Developer Expert (Angular), International...",
+        "viewers": 604,
+        "description": "Are you an Angular Engineer looking to level up your TypeScript game? If you're currently working on an Angular application and working with TypeScript everyday, this is your chance to take your knowledge up a notch with Craig Spence, currently Architect @ HeroDevs - ex-Spotify, ex-Trade Me, Google Developer Expert (Angular), International Speaker. Listen in as we chat with Craig about his upcoming workshop. Get tickets here: https://ti.to/ng-conf/2024",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "True to Form: A Guide to Reactive Forms | Preston Lamb",
@@ -447,10 +758,12 @@
         "submittedDate": "2024-09-19",
         "publishDate": "2024-01-03",
         "type": "Podcasts",
-        "viewers": 485,
+        "viewers": 537,
         "description": "Reactive Forms are great! Right? Well yeah, until they are not! This week Preston Lamb joined us and we talked about common pitfalls and shortcomings of reactive forms!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Mobile Developers Deserve Better! with Cecelia Martinez",
@@ -458,10 +771,13 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2023-12-13",
         "type": "Podcasts",
-        "viewers": 440,
-        "description": "",
+        "viewers": 467,
+        "description": "Join us this week as we welcome Cecelia Martinez from the Ionic team to talk about the ins and outs of mobile development and how Ionic Appflow can help democratize releasing your apps to the various app stores.",
         "platform": "Spotify",
-        "tags": ["Android", "Angular"]
+        "tags": [
+            "Android",
+            "Angular"
+        ]
     },
     {
         "title": "The Story About Storybook with Katarina Skroumpelou",
@@ -469,10 +785,12 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2023-11-22",
         "type": "Podcasts",
-        "viewers": 475,
-        "description": "",
+        "viewers": 529,
+        "description": "If you're like a lot of software engineers, you may have heard of Storybook, you might even think you're using Storybook, but are you actually getting all of the benefits of Storybook in your repo? Join us as we welcome Katarina Skroumpelou, who spends her days making it easier to use Storybook in Nx monorepos to talk about all of the things you are probably missing out on with Storybook.",
         "platform": "Spotify",
-        "tags": ["Web Technologies"]
+        "tags": [
+            "Web Technologies"
+        ]
     },
     {
         "title": "Back Stage Pass to Angular 17! with Mark Thompson",
@@ -481,9 +799,11 @@
         "publishDate": "2023-11-08",
         "type": "Podcasts",
         "viewers": 613,
-        "description": "",
+        "description": "After the big Angular Secret was dropped earlier this week, we now have Mark Thompson from the Angular team here to talk about v17 and the Angular rebrand. v17 is a huge release for Angular and the community. There are so many updates to the framework and the way we build with it. Mark is here to walk us through the hype and tell us about all the (big or little) updates that were made, including what his favourite part of v17 is!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Spilling Beans with Emma Twersky",
@@ -492,9 +812,26 @@
         "publishDate": "2023-11-06",
         "type": "Podcasts",
         "viewers": 448,
-        "description": "",
+        "description": "It's really hard to keep a secret in the open source community, but somehow the Angular Team did it! Fresh off the announcement of the shiny new Angular logo and docs website, Emma Twersky joins us to talk through the rebranding, what it means to Angular developers, and how the community can use and contribute to the new docs site!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
+    },
+    {
+        "title": "Building Customer Renderers for Angular Three | Chau Tran",
+        "link": "https://www.spreaker.com/episode/a-show-s6e9-building-customer-renderers-for-angular-three-chau-tran--57440500",
+        "submittedDate": "2026-11-10",
+        "publishDate": "2023-11-01",
+        "type": "Podcasts",
+        "viewers": 479,
+        "description": "An episode of The Angular Plus Show (ng-conf). Chau Tran, author of Angular Three, explains how the Angular renderer works and how he built a custom renderer so three.js can be used declaratively from Angular templates.",
+        "platform": "Spreaker",
+        "tags": [
+            "Angular",
+            "Web",
+            "Open Source"
+        ]
     },
     {
         "title": "TypeScript 5 and Blink-182 with Craig Spence",
@@ -502,10 +839,12 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2023-10-25",
         "type": "Podcasts",
-        "viewers": 504,
-        "description": "",
+        "viewers": 550,
+        "description": "Ready to geek out over TypeScript 5's latest features? We had Craig Spence spill the beans on everything fancy in TypeScript land these days. But wait, there's more! We also chat about the latest from Blink-182. Trust us, you don't want to skip this episode.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Angular for Enterprise with Alex Okrushko",
@@ -513,10 +852,12 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2023-10-18",
         "type": "Podcasts",
-        "viewers": 624,
-        "description": "",
+        "viewers": 697,
+        "description": "Ready for a deep dive into enterprise-level Angular? We chat with Alex Okrushko, Principal Architect at Cisco, on adopting Angular's latest features in an enterprise setting. We cover how to keep pace with Angular's fast release cycles and tackle the unique challenges that come with managing a monorepo with more than 100 developers.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Tesing Accessibility with Sandi Barr",
@@ -524,10 +865,13 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2023-10-11",
         "type": "Podcasts",
-        "viewers": 481,
-        "description": "",
+        "viewers": 507,
+        "description": "We sit down with Sandi Barr to explore the crucial but often overlooked topic of accessibility and how to unit test it in Angular apps. We discussed Angular Testing Library and its unique offerings for testing accessibility. We also tackle the broader challenges developers encounter in building truly accessible web applications.",
         "platform": "Spotify",
-        "tags": ["Angular", "Web Technologies"]
+        "tags": [
+            "Angular",
+            "Web Technologies"
+        ]
     },
     {
         "title": "Prisma: Unveiling the Magic",
@@ -535,10 +879,13 @@
         "submittedDate": "2023-10-04",
         "publishDate": "2023-10-04",
         "type": "Podcasts",
-        "viewers": 458,
-        "description": "",
+        "viewers": 477,
+        "description": "In this episode of The Angular Plus Show, we're joined by Ryan Chenkie, Dev Advocate for Prisma.io. Together, we'll uncover the essence of Prisma, the TypeScript ORM for Node.js. Learn why developers are flocking to Prisma for its streamlined database integration and powerful features. Whether you're a seasoned coder or just curious about modern web development, this episode offers valuable insights into the world of Prisma. Tune in to explore what makes Prisma special and how it can elevate your projects.",
         "platform": "Spotify",
-        "tags": ["Web Technologies", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Angular"
+        ]
     },
     {
         "title": "Hydration the Easy Way",
@@ -546,10 +893,12 @@
         "submittedDate": "2023-10-04",
         "publishDate": "2023-09-27",
         "type": "Podcasts",
-        "viewers": 540,
-        "description": "",
+        "viewers": 562,
+        "description": "Did you know with just a few lines of code you can take advantage of Angular Hydration? That’s thanks to the v16 release! But what comes next? Join us as we welcome Jessica Janiuk to the show to talk about Angular’s past, present, and future of hydration and even deferred loading!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Settings Some Boundaries with AI Prompt Engineering | Mike Ryan",
@@ -557,10 +906,14 @@
         "submittedDate": "2023-10-04",
         "publishDate": "2023-09-20",
         "type": "Podcasts",
-        "viewers": 479,
-        "description": "",
+        "viewers": 499,
+        "description": "We've all heard that AI is coming for our jobs, but in reality, software engineering is evolving to use AI as another tool to help us write and maintain our code. In this episode Mike Ryan from Polaris tells us more about the craft of AI prompt engineering and how we can use prompt engineering to get better results and information out of LLMs like Chat GPT and other AI services.",
         "platform": "Spotify",
-        "tags": ["Web Technologies", "AI - Generative AI", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "AI - Generative AI",
+            "Angular"
+        ]
     },
     {
         "title": "TanStack - Inside Out",
@@ -568,10 +921,13 @@
         "submittedDate": "2023-10-04",
         "publishDate": "2023-09-13",
         "type": "Podcasts",
-        "viewers": 493,
-        "description": "",
+        "viewers": 515,
+        "description": "Tanstack is a set of powerful libraries, that gained popularity over the last years in the react community. Due to its architecture, it can be extended to basically any framework. In this episode, Tanner Linsley, creator of Tanstack, shares everything about Tanstack and the latest addition to the Tanstack Router, a fully type-safe router implementation.",
         "platform": "Spotify",
-        "tags": ["Web Technologies", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Angular"
+        ]
     },
     {
         "title": "Season 6 Kickoff!",
@@ -579,10 +935,12 @@
         "submittedDate": "2023-10-04",
         "publishDate": "2023-09-06",
         "type": "Podcasts",
-        "viewers": 497,
-        "description": "",
+        "viewers": 511,
+        "description": "We know you've missed us and we are so excited to be back for season six with three new guest co-hosts! Join us as we get to know more about Ankita Sood, Jan-Niklas Wortmann, and Jay Bell. We'll talk about our journeys into Angular, what we love (and sometimes hate) about front end engineering, and possibly digress into a fairly detailed discussion about downhill skiing in the Pacific Northwest.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "The Dev Life - Jay Cooper Bell on Going from Code to CEO: Mastering the Startup Stack",
@@ -591,9 +949,11 @@
         "publishDate": "2023-07-17",
         "type": "Podcasts",
         "viewers": 307,
-        "description": "",
+        "description": "In this Dev Life edition of the Angular Plus Show, Angular GDE & Co-Founder of Trellis.org joins the podcast to talk all about how software engineers and programmers can go from writing code to entering the world of entrepreneurship. From evaluating the viability of your ideas to selecting the right tech stack, we dive into the decision-making process that can lay down the foundation for your success. Tune in to get Jay’s first-hand advice and learn how you too can combine your coding prowess with an entrepreneurial spirit! This is… the Dev Life!",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "The Angular Plus Show - Live from NGConf",
@@ -602,9 +962,11 @@
         "publishDate": "2023-06-21",
         "type": "Podcasts",
         "viewers": 550,
-        "description": "",
+        "description": "In this \"Wait Wait Don't Tell Me\" inspired live from ng-conf episode of The Angular Plus Show, we welcome to the stage: Johanna Pearce, Stephen Cooper, Cecelia Martinez, and Ankita Sood. Not only will we test their Angular Knowledge and general ability to rhyme, but we're going to do it live on stage at Ng Conf in Salt Lake City.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "16/17 or Angular 3? Not only Signals- SSR, Svelte Syntax and More!",
@@ -612,10 +974,12 @@
         "submittedDate": "2023-07-23",
         "publishDate": "2023-06-20",
         "type": "Podcasts",
-        "viewers": null,
-        "description": "",
+        "viewers": 2500,
+        "description": "Discussing all the things that are coming out in Angular being overshadowed by Signals.",
         "platform": "Twitter",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "The Angular Plus Show - Discussing Angular 16 and Beyond with Minko Gechev",
@@ -623,10 +987,12 @@
         "submittedDate": "2023-07-23",
         "publishDate": "2023-05-22",
         "type": "Podcasts",
-        "viewers": null,
-        "description": "",
+        "viewers": 1000,
+        "description": "When Angular 16 dropped on May 3rd, so did a lot of jaws. It's hard to believe that the Angular team was able to pack so much into a single release. In this episode of the podcast we talk with Minko Gechev of the Angular team about some of the most exciting features and what these improvements may mean for future versions of the framework.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "It's as simple as src to ngSrc",
@@ -635,9 +1001,11 @@
         "publishDate": "2023-05-04",
         "type": "Videos",
         "viewers": 100,
-        "description": "",
+        "description": "At last years (2022) ng-conf the new Image Directive was presented for the first time to much applause. \n\nIt is now out of developer preview and is ready to improve the Largest Contentful Paint (LCP) of your application! \n\nFrom supporting prebuilt image loaders for image CDNs to the features built for Angular Universal and SSR that ensure your images have the necessary metadata for browsers the new Image Directive can do it all! \n\nLet's explore the huge gains this directive provides and how easy it is to get started!",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Mastering Nest: Building an API from Scratch with Jay Cooper Bell",
@@ -646,9 +1014,12 @@
         "publishDate": "2023-04-05",
         "type": "Videos",
         "viewers": 125,
-        "description": "",
+        "description": "Teaching Kelvin on Teach Kelvin Your Thing how to build and leverage Nestjs from scratch with all the tools it supports.",
         "platform": "YouTube",
-        "tags": ["Javascript", "Angular"]
+        "tags": [
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "SurrealDB the ultimate cloud database",
@@ -657,9 +1028,12 @@
         "publishDate": "2023-03-15",
         "type": "Videos",
         "viewers": 494,
-        "description": "",
+        "description": "Learning about SurrealDB's real-time database.\n\nSurrealDB is the ultimate multi-model database for tomorrow's applications\nDevelop easier.Build faster.Scale quicker.\n\nWith an SQL-style query language, real-time queries with highly-efficient related data retrieval, advanced security permissions for multi-tenant access, and support for performant analytical workloads, SurrealDB is the next generation serverless database.",
         "platform": "Twitter",
-        "tags": ["Storage", "Angular"]
+        "tags": [
+            "Storage",
+            "Angular"
+        ]
     },
     {
         "title": "Building communities",
@@ -668,9 +1042,11 @@
         "publishDate": "2023-02-23",
         "type": "Videos",
         "viewers": 134,
-        "description": "",
+        "description": "Building a community takes a lot of effort. Let's hear it from @samvloeberghs, the co-organizer of @ngbeconf how to build and grow a community.",
         "platform": "Twitter",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "How to become a DevOps Champion",
@@ -679,9 +1055,12 @@
         "publishDate": "2023-02-16",
         "type": "Videos",
         "viewers": 464,
-        "description": "",
+        "description": "DevOps best practices, tools and resources to up your DevOps game.",
         "platform": "Twitter",
-        "tags": ["Dev Ops", "Angular"]
+        "tags": [
+            "Dev Ops",
+            "Angular"
+        ]
     },
     {
         "title": "Cypress Component Testing",
@@ -690,9 +1069,11 @@
         "publishDate": "2023-02-09",
         "type": "Videos",
         "viewers": 70,
-        "description": "",
+        "description": "Using Cypress Component testing alongside Angular as a substitute for unit tests",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Angular: The Light and Fun Way",
@@ -703,7 +1084,9 @@
         "viewers": null,
         "description": "",
         "platform": "Google Developer Groups",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Talking Standalone Components Together with Jay Bell",
@@ -712,9 +1095,11 @@
         "publishDate": "2022-11-16",
         "type": "Podcasts",
         "viewers": 500,
-        "description": "",
+        "description": "Standalone components in Angular have been the talk of the community since they were released for developer preview in v14, but how and when do you use them? What does this mean for our existing applications and what does this open up for the future of Angular? Join us as we welcome Jay Bell to the podcast and talk all things standalone.",
         "platform": "Spotify",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "This is Tech Talks Anniversary",
@@ -723,9 +1108,12 @@
         "publishDate": "2022-08-11",
         "type": "Videos",
         "viewers": 100,
-        "description": "",
+        "description": "The one year anniversary of This is Tech Talks.",
         "platform": "YouTube",
-        "tags": ["Javascript", "Angular"]
+        "tags": [
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "Maintaining Open Source Full-time",
@@ -734,9 +1122,12 @@
         "publishDate": "2022-07-22",
         "type": "Videos",
         "viewers": 310,
-        "description": "",
+        "description": "In this episode, we are going to Talk with Ryan Carniato, creator of the @solid_js framework; We will explore what it takes to become an Open Source maintainer full-time and how to achieve it, and the challenges faced.\n\n\n\nYou can Follow Ryan on: \n\nhttps://twitter.com/RyanCarniato\n\nhttps://dev.to/ryansolid\n\nhttps://github.com/ryansolid",
         "platform": "YouTube",
-        "tags": ["Web Technologies", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Angular"
+        ]
     },
     {
         "title": "Setting up Angular libraries with partial Ivy compilation and peer deps",
@@ -745,9 +1136,11 @@
         "publishDate": "2022-07-18",
         "type": "Videos",
         "viewers": 30,
-        "description": "",
+        "description": "Going through the Trellis.org Open Source repo and updating Angular packages with supported peer dependencies and partial compilation mode for Ivy instructions.",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Getting Started with dart",
@@ -756,9 +1149,12 @@
         "publishDate": "2022-07-15",
         "type": "Videos",
         "viewers": 30,
-        "description": "",
+        "description": "Discussing what Dart is, when to use it, what benefits it brings and where to learn it.",
         "platform": "YouTube",
-        "tags": ["Dart - Flutter", "Angular"]
+        "tags": [
+            "Dart / Flutter",
+            "Angular"
+        ]
     },
     {
         "title": "Building a configurable Angular package with Nx",
@@ -767,9 +1163,12 @@
         "publishDate": "2022-07-14",
         "type": "Videos",
         "viewers": 20,
-        "description": "",
+        "description": "Building a configurable Angular library using Angular 14+ with Standalone Components, Single File Components, inject function and Nx. -- Watch live at https://www.twitch.tv/yharaskrik\n\nSource Code: https://github.com/yharaskrik/configurable-counter",
         "platform": "YouTube",
-        "tags": ["Angular", "Web Technologies"]
+        "tags": [
+            "Angular",
+            "Web Technologies"
+        ]
     },
     {
         "title": "What goes behind building a Tech Start up?",
@@ -778,9 +1177,11 @@
         "publishDate": "2022-06-10",
         "type": "Videos",
         "viewers": 115,
-        "description": "",
+        "description": "Let's get behind the scenes of  Tech Start up culture with Aman.\n\n\n\nAman  is Co-founder and CTO at twimbit.  He is a Web3 creator and enthusiast and a digital nomad.\n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Lets explore Google Cloud",
@@ -789,9 +1190,12 @@
         "publishDate": "2022-06-03",
         "type": "Videos",
         "viewers": 20,
-        "description": "",
+        "description": "In this episode Guillaume Blaquiere GDE Cloud is joining us to talk about Google Could, lets's explore how to get started and what are different services provided by Google Cloud.\n",
         "platform": "YouTube",
-        "tags": ["Google Cloud", "Angular"]
+        "tags": [
+            "Google Cloud",
+            "Angular"
+        ]
     },
     {
         "title": "Code Review Best Practices",
@@ -800,9 +1204,11 @@
         "publishDate": "2022-05-27",
         "type": "Videos",
         "viewers": 75,
-        "description": "",
+        "description": "In the episode, Matt from Sema is going to talk about Code Review Best Practices and how https://www.semasoftware.com/ can help you achieve it\n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Lets Talk NestJs and Prisma",
@@ -811,20 +1217,24 @@
         "publishDate": "2022-05-20",
         "type": "Videos",
         "viewers": 125,
-        "description": "",
+        "description": "In this episode, we will be Joined by Adithya and we will learn how you use NestJs and Prisma. \n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
-        "title": "Voice of developer at PayPal",
+        "title": "Voice of developer at PayPal ",
         "link": "https://www.youtube.com/watch?v=Lr0D76n8hjY",
         "submittedDate": "2022-07-05",
         "publishDate": "2022-05-13",
         "type": "Videos",
         "viewers": 25,
-        "description": "",
+        "description": "In this episode, Christina Monti Dev Relations @PayPal is going to talk about a program she runs at Paypal called Voice of developer.\n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Let's Explore Nx DevTools",
@@ -833,20 +1243,25 @@
         "publishDate": "2022-05-06",
         "type": "Videos",
         "viewers": 120,
-        "description": "",
+        "description": " In this episode, we will have Juri from nrwl joining us and talking about Nx DevTools.\n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
-        "title": "CA 0:01 / 30:38 Capture bugs early with Replay.io - Cecelia Martinez",
+        "title": "CA 0:01 / 30:38 Capture bugs early with Replay.io - Cecelia Martinez ",
         "link": "https://www.youtube.com/watch?v=plHr-g-H4u4",
         "submittedDate": "2022-07-05",
         "publishDate": "2022-04-28",
         "type": "Videos",
         "viewers": 50,
-        "description": "",
+        "description": "Let's learn to prevent bug leakage into production using Replay.io from Cecelia Martinez\n\n\n\nCecelia is a community lead at Replay.io, a Github star and a volunteer at \"Women who codes\" \n",
         "platform": "YouTube",
-        "tags": ["Web Technologies", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Angular"
+        ]
     },
     {
         "title": "How to create engaging Tech Content for the community?",
@@ -855,9 +1270,11 @@
         "publishDate": "2022-04-15",
         "type": "Videos",
         "viewers": 100,
-        "description": "",
+        "description": "Tapas Adhikary is a senior manager(UI/UX) and user interface architect at Microfocus. He is a passionate Open Source contributor and very successful content creator and a youtuber with over 15 years of experience in software development. Tapas loves to share his knowledge and mentor people.\n\n\n\nLet's learn from Tapas about getting your first blog started and creating engaging content.\n",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Angular Community Meetup | March 2022 | Jay Bell, Aristeidis Bampakos, & Lars Gyrup Brink Nielsen",
@@ -865,10 +1282,13 @@
         "submittedDate": "2022-04-15",
         "publishDate": "2022-04-10",
         "type": "Videos",
-        "viewers": null,
-        "description": "",
+        "viewers": 1000,
+        "description": "This month's Angular Community Meetup featured:\n\nJay Cooper Bell - Jay is an Angular GDE and CTO/Co-Founder @Social Enterprise\nRunning Angular Service layer in Web Workers - We will walk through the process of bootstrapping an Angular application within a Web Worker while communicating between multiple Web Workers and the main Angular app (main thread w/ DOM) using Broadcast channel.\n\nAristeidis Bampakos - Aristeidis is an Angular GDE | Team Lead @Plex-Earth\nTesting components with Angular CDK - Whether you are using the Angular Material library or building a 3rd party component library by yourself, Angular CDK provides all the necessary infrastructure to help you test your components. In this talk, we will learn about the Angular CDK component harness, a mechanism that enables you to write robust, readable, and concise tests for your Angular components.\n\nLars Gyrup Brink Nielsen - Lars is a Tech Speaker, Tech Writer, FOSS Maintainer, and Microsoft MVP.\nGitHub Actions and workflows Abstract: Lars introduces GitHub Actions and GitHub action workflows and answers the following questions. What can GitHub workflows automate? What can trigger GitHub action workflows? Which types of GitHub Actions can we pick from when implementing our own that are either project-specific or published on GitHub Marketplace? Finally, a CI workflow for an Angular project is demonstrated.\n\nThe Angular Community Meetup is an online monthly meetup sponsored by ng-conf.  Each event features 2-3 Angular-related presentations given by industry leading experts and other community members alike.  Anyone interested is invited to both join & participate.  Events are held on:\n\n- 3rd Tuesday of every month from 6-8 pm British Time\n- 4th Tuesday of every month from 6-8 pm Mountain Time\n\nGet more info, notifications, & RSVP: //www.meetup.com/angularcommunity/\n\nwww.angularcommunity.net",
         "platform": "YouTube",
-        "tags": ["Javascript", "Angular"]
+        "tags": [
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "Exploring SuperTokens with Ankur",
@@ -877,9 +1297,12 @@
         "publishDate": "2022-04-08",
         "type": "Videos",
         "viewers": 20,
-        "description": "",
+        "description": "What SuperTokens is and how to use it. What are the pros and cons.",
         "platform": "YouTube",
-        "tags": ["Javascript", "Angular"]
+        "tags": [
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "Deep Dive Into ObserverSpy with Shai Reznik",
@@ -888,9 +1311,13 @@
         "publishDate": "2022-04-01",
         "type": "Videos",
         "viewers": 60,
-        "description": "",
+        "description": "Discussing the ObserverSpy library, how to use it, what it provides and what the benefits are.",
         "platform": "YouTube",
-        "tags": ["Web Technologies", "Javascript", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "Demystifying System Design with Manthan Cupta",
@@ -899,9 +1326,11 @@
         "publishDate": "2022-03-24",
         "type": "Videos",
         "viewers": 68,
-        "description": "",
-        "platform": "YouTube",
-        "tags": ["Angular"]
+        "description": "Discussing System Design, what it is, why it is important and how to go about learning it.",
+        "platform": "",
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "Let's explore Postman with Aanchal",
@@ -910,9 +1339,12 @@
         "publishDate": "2022-03-11",
         "type": "Videos",
         "viewers": 50,
-        "description": "",
+        "description": "Discussing Postman, the available features and how to use them with Aanchal a Student Intern at Postman",
         "platform": "YouTube",
-        "tags": ["Web Technologies", "Angular"]
+        "tags": [
+            "Web Technologies",
+            "Angular"
+        ]
     },
     {
         "title": "Lets discuss e2e testing using Cypress with Jordon",
@@ -921,9 +1353,11 @@
         "publishDate": "2022-03-03",
         "type": "Videos",
         "viewers": 35,
-        "description": "",
+        "description": "Discussing whats new in Cypress v10 including Component Testing and Angular integration",
         "platform": "YouTube",
-        "tags": ["Angular"]
+        "tags": [
+            "Angular"
+        ]
     },
     {
         "title": "How to build a serverless app platform on Kubernetes with Peter Mbanugo",
@@ -932,9 +1366,12 @@
         "publishDate": "2022-02-25",
         "type": "Videos",
         "viewers": 55,
-        "description": "",
+        "description": "Discussing how to build and deploy to serverless environment such as Kubernetes",
         "platform": "YouTube",
-        "tags": ["Kubernetes", "Angular"]
+        "tags": [
+            "Kubernetes",
+            "Angular"
+        ]
     },
     {
         "title": "Nodejs Security with Liran",
@@ -943,9 +1380,13 @@
         "publishDate": "2022-02-16",
         "type": "Videos",
         "viewers": 30,
-        "description": "",
+        "description": "Discussing Nodejs and DevOps security, specifically supply chain or npm attacks and code injection over http from compromised packages.",
         "platform": "YouTube",
-        "tags": ["Web Security", "Cloud - Security", "Angular"]
+        "tags": [
+            "Web Security",
+            "Cloud - Security",
+            "Angular"
+        ]
     },
     {
         "title": "Exploring Blazor with Ankit",
@@ -954,9 +1395,12 @@
         "publishDate": "2022-02-10",
         "type": "Videos",
         "viewers": 45,
-        "description": "",
+        "description": "Discussing the pros and cons of Blazor and WebAssembly and comparing it to other frameworks",
         "platform": "YouTube",
-        "tags": ["Web Assembly", "Angular"]
+        "tags": [
+            "Web Assembly",
+            "Angular"
+        ]
     },
     {
         "title": "Exploring Flexbox with Dzhavat Ushev",
@@ -965,9 +1409,13 @@
         "publishDate": "2022-02-04",
         "type": "Videos",
         "viewers": 33,
-        "description": "",
+        "description": "Talking about Flexbox, how/why to use it and the differences between it and CSS Grid.\n",
         "platform": "YouTube",
-        "tags": ["CSS", "Javascript", "Angular"]
+        "tags": [
+            "CSS",
+            "Javascript",
+            "Angular"
+        ]
     },
     {
         "title": "platform",
@@ -986,9 +1434,11 @@
         "submittedDate": "2024-02-06",
         "publishDate": "2018-05-24",
         "type": "Podcasts",
-        "viewers": 345,
-        "description": "",
+        "viewers": 405,
+        "description": "What do you do when you find yourself without a local community? If you're Wayne Gakuo, you find some collaborators, and you build one! Join us on this episode as we welcome Wayne to the podcast and talk about his experiences building Angular Kenya, a thriving African community of Angular developers.",
         "platform": "Spotify",
-        "tags": ["Community Leading"]
+        "tags": [
+            "Web"
+        ]
     }
 ]
