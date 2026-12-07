@@ -1,0 +1,61 @@
+---
+layout: base.njk
+title: GitHub / Open Source
+description: Jay Bell's public open source contributions on GitHub.
+eleventyNavigation:
+    key: GitHub / Open Source
+    order: 7
+---
+
+<section class="pt-10 pb-8 md:pt-[72px]" data-reveal>
+    <div class="mb-5 font-mono text-[11px] uppercase tracking-[0.1em] text-accent">Open source</div>
+    <h1 class="mb-5 font-display text-[clamp(32px,5vw,48px)] leading-[1.08] tracking-tight text-ink">GitHub activity</h1>
+    <p class="mb-7 max-w-[600px] text-base leading-[1.65] text-ink2">
+        Public pull requests, issues, and comments across the projects I contribute to.
+    </p>
+    <div class="mb-7 flex flex-wrap gap-2">
+        <a class="pill transition-colors hover:text-accent" href="https://nx.dev/community" target="_blank" rel="noreferrer noopener">Nx Champion →</a>
+        <a class="pill transition-colors hover:text-accent" href="https://developers.google.com/profile/u/jaycooperbell" target="_blank" rel="noreferrer noopener">Angular GDE →</a>
+    </div>
+    <a
+        class="inline-block bg-accent px-6 py-3 font-mono text-xs tracking-[0.04em] text-surface transition-[background-color,transform] duration-150 hover:bg-accent-strong active:scale-[0.98]"
+        href="https://github.com/yharaskrik"
+        target="_blank"
+        rel="noreferrer noopener"
+        >GitHub profile →</a
+    >
+</section>
+
+<div class="flex items-baseline gap-4 pb-5 pt-8" data-reveal>
+    <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink3">Contributions</span>
+    <div class="h-px flex-1 bg-line"></div>
+</div>
+
+<div class="mb-5 flex gap-2 overflow-x-auto border-b border-line" role="tablist" aria-label="GitHub contribution type" data-reveal>
+    <button class="github-tab shrink-0 whitespace-nowrap border-b-2 border-accent px-3 py-3 font-mono text-[11px] text-accent" id="tab-repos" type="button" role="tab" aria-selected="true" aria-controls="github-repo-panel" data-feed="repos">Open source repos</button>
+    <button class="github-tab shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-3 font-mono text-[11px] text-ink3 hover:text-accent" id="tab-pulls" type="button" role="tab" aria-selected="false" aria-controls="github-panel" data-feed="pulls" tabindex="-1">Pull requests</button>
+    <button class="github-tab shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-3 font-mono text-[11px] text-ink3 hover:text-accent" id="tab-issues" type="button" role="tab" aria-selected="false" aria-controls="github-panel" data-feed="issues" tabindex="-1">Issues opened</button>
+    <button class="github-tab shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-3 font-mono text-[11px] text-ink3 hover:text-accent" id="tab-comments" type="button" role="tab" aria-selected="false" aria-controls="github-panel" data-feed="comments" tabindex="-1">Comments</button>
+</div>
+
+<section id="github-repo-panel" role="tabpanel" aria-labelledby="tab-repos" data-reveal>
+    <p class="mb-5 max-w-[600px] text-[12px] leading-[1.6] text-ink3">
+        Open source repositories where I have contributed or been involved in.
+    </p>
+    <div id="github-repo-status" class="border-t border-line py-5 font-mono text-[11px] text-ink3" aria-live="polite" aria-busy="true">Finding recent repositories...</div>
+    <div id="github-repo-list" class="grid grid-cols-2 gap-3 max-sm:grid-cols-1"></div>
+</section>
+
+<section id="github-panel" role="tabpanel" aria-labelledby="tab-pulls" data-reveal hidden>
+    <p class="mb-4 text-[12px] leading-[1.6] text-ink3" id="github-feed-note">Pull requests are ordered by opened date, newest first.</p>
+    <div id="github-feed-status" class="border-t border-line py-5 font-mono text-[11px] text-ink3" aria-live="polite" aria-busy="true">Loading pull requests from GitHub...</div>
+    <div id="github-feed-list" class="flex flex-col border-t border-line" aria-live="polite"></div>
+    <div id="github-pagination" class="mt-5 flex items-center justify-between border-t border-line pt-4" hidden>
+        <button id="github-previous" class="border border-line px-4 py-2 font-mono text-[11px] text-ink3 transition-[border-color,color] hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40" type="button">← Previous</button>
+        <span id="github-page-label" class="font-mono text-[10px] text-ink3"></span>
+        <button id="github-next" class="border border-line px-4 py-2 font-mono text-[11px] text-ink3 transition-[border-color,color] hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40" type="button">Next →</button>
+    </div>
+</section>
+
+<script src="/assets/js/vendor/markdown-it.min.js" defer></script>
+<script src="/assets/js/github-activity.js?v=3" defer></script>

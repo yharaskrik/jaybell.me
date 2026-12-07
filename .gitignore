@@ -35,6 +35,7 @@ yarn-error.log
 # Miscellaneous
 /.nx/cache
 /.nx/workspace-data
+/.nx/project-graph.json
 .sass-cache/
 /connect.lock
 /coverage
