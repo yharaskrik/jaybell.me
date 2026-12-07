@@ -7,6 +7,9 @@
         "production": ["default"]
     },
     "targetDefaults": {
+        "serve": {
+            "dependsOn": ["css", "project-graph"]
+        },
         "build": {
             "dependsOn": ["^build", "css"],
             "inputs": ["production", "^production"]

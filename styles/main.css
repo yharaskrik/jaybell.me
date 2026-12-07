@@ -211,6 +211,14 @@
         }
     }
 
+    .github-title code {
+        @apply rounded bg-surface2 px-1.5 py-0.5 font-mono text-[0.8em] text-accent;
+    }
+
+    .github-title del {
+        @apply line-through;
+    }
+
     /* Stack icons on the About page: keep brand logos at their natural shape */
     .stack-icons img {
         margin: 0;
