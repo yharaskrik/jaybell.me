@@ -20,5 +20,54 @@
         "datePosted": "2024-01-01",
         "dateShared": "2026-08-03",
         "author": "kettanaito"
+    },
+    {
+        "title": "Playwright Best Practices",
+        "url": "https://playwright.dev/docs/best-practices",
+        "description": "The official guide to writing resilient Playwright tests: test user-visible behavior, isolate tests, use locators and web-first assertions, and debug with the trace viewer. It was one of the sources behind my Angular test rebuild.",
+        "platform": "Playwright",
+        "type": "Docs",
+        "tags": ["Testing", "E2E", "Best Practices"],
+        "dateShared": "2026-12-06"
+    },
+    {
+        "title": "RxDB as a Database in an Angular Application",
+        "url": "https://rxdb.info/articles/angular-database.html",
+        "description": "RxDB's guide to using a reactive, local-first database in Angular, including the signals integration. Useful if you want offline-capable apps without hand-rolling the sync and state plumbing.",
+        "platform": "RxDB",
+        "type": "Guide",
+        "tags": ["Angular", "Signals", "Local-first"],
+        "datePosted": "2023-06-16",
+        "dateShared": "2026-12-06"
+    },
+    {
+        "title": "Wayfinder Skill",
+        "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md",
+        "description": "Matt Pocock's agent skill for planning and working through a large change one step at a time. It kept a multi-step, app-wide refactor on track for me in a single session without manual compaction.",
+        "platform": "GitHub",
+        "type": "Agent Skill",
+        "tags": ["AI", "Agent Skills", "Planning"],
+        "dateShared": "2026-12-06",
+        "author": "mattpocock"
+    },
+    {
+        "title": "Incident Review and Postmortem Best Practices",
+        "url": "https://newsletter.pragmaticengineer.com/p/incident-review-best-practices",
+        "description": "A survey of how companies handle incidents today, and what the best of them do differently. Worth reading before you write your next postmortem template.",
+        "platform": "The Pragmatic Engineer",
+        "type": "Article",
+        "tags": ["Engineering", "Incidents", "Process"],
+        "dateShared": "2026-12-06",
+        "author": "gergelyorosz"
+    },
+    {
+        "title": "Reylo",
+        "url": "https://reylo.dev/",
+        "description": "Import .sql files straight into TypeScript, fully typed. Reylo infers types from your live database as you write, and the docs are a good read on how far you can push SQL-first type safety.",
+        "platform": "Reylo",
+        "type": "Tool",
+        "tags": ["TypeScript", "SQL", "Type Safety"],
+        "dateShared": "2026-12-06",
+        "author": "colinhacks"
     }
 ]

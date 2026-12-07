@@ -15,5 +15,25 @@
         "github": "https://github.com/yjaaidi",
         "linkedin": "https://fr.linkedin.com/in/yjaaidi",
         "note": "Software Cook behind Marmicode, Angular GDE and Nx Champion"
+    },
+    "mattpocock": {
+        "name": "Matt Pocock",
+        "website": "https://www.mattpocock.com/",
+        "twitter": "https://x.com/mattpocockuk",
+        "github": "https://github.com/mattpocock",
+        "note": "TypeScript educator behind Total TypeScript and the Skills for Real Engineers repo"
+    },
+    "gergelyorosz": {
+        "name": "Gergely Orosz",
+        "website": "https://www.pragmaticengineer.com/",
+        "twitter": "https://x.com/GergelyOrosz",
+        "note": "Author of The Pragmatic Engineer newsletter"
+    },
+    "colinhacks": {
+        "name": "Colin McDonnell",
+        "website": "https://colinhacks.com/",
+        "twitter": "https://x.com/colinhacks",
+        "github": "https://github.com/colinhacks",
+        "note": "Creator of Zod, now building Reylo"
     }
 }
