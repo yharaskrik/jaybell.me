@@ -8,7 +8,7 @@
         "node": ">=20"
     },
     "scripts": {
-        "build": "eleventy",
+        "build": "tailwindcss -i ./styles/main.css -o ./gen/main.css && eleventy",
         "build:ghpages": "eleventy --pathprefix=/",
         "start": "tailwindcss -i ./styles/main.css -o ./gen/main.css --watch & eleventy --serve --quiet",
         "dev": "tailwindcss -i ./styles/main.css -o ./gen/main.css --watch & eleventy --serve --quiet",
