@@ -20,7 +20,6 @@ The site is available at `http://localhost:8080` with hot reloading.
 | `pnpm css`      | Compile Tailwind CSS to `gen/`          |
 | `pnpm nx build` | Build via Nx (runs `css` then eleventy) |
 | `pnpm format`   | Format code with Prettier               |
-| `pnpm deploy`   | Build and deploy with gh-pages          |
 
 ## How the CSS pipeline works
 
