@@ -24,7 +24,7 @@ I have never written a line of [Lean](https://lean-lang.org/). I am a programmer
 - 817 enhancements
 - 1,325 points entries
 - 60 mission cards (6 deployments, 25 primary missions, 18 secondary missions, 5 dispositions and 6 twists)
-- 45 terrain layouts in the Event Companion
+- 45 terrain layouts in the [Event Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/)
 
 And almost any of those can interact with any other one in a game. So on Thursday I asked an agent this:
 
@@ -37,7 +37,7 @@ And almost any of those can interact with any other one in a game. So on Thursda
 
 Then I gave it the goal `formally verify Warhammer 40k 11th edition` and let it run.
 
-Part of what got me going was [Richardson Dackam](https://x.com/RichardsonDx) formalizing all of Canadian federal law
+Part of what got me going was [Richardson Dackam](https://x.com/RichardsonDx) formalizing all of [Canadian federal law](https://github.com/richardsondx/lean-canadian-law)
 in Lean, which found thousands of references in the law that point nowhere. If you can do that to the law, why not
 Warhammer? So I asked him:
 
@@ -84,7 +84,7 @@ theorem disagreement_iff (s t : Nat) (hs : 0 < s) :
 
 That theorem says that for every positive Strength, the two readings give a different answer exactly when Toughness
 is at least double the Strength. Not just for the cases we checked, for all of them, and the proof is three lines
-(`omega` is a built in decision procedure for integer arithmetic, I did not know that was a thing).
+([`omega`](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#omega) is a built in decision procedure for integer arithmetic, I did not know that was a thing).
 
 | Reading                    | Needed for S4 vs T8 | A roll of 5 |
 | -------------------------- | ------------------- | ----------- |
@@ -169,7 +169,7 @@ Lean is still the hard part, and that part needs a person reading the source.
 
 The agent has been running for about two days (with a few pauses). It uses smaller "Luna" subagents for the simple,
 well defined stuff like looking up sources, parsing CSVs and writing focused test cases, while the main agent does the
-thinking. I'm also tracking it for SR&ED since it really is experimental development.
+thinking. I'm also tracking it for [SR&ED](https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program.html) since it really is experimental development.
 
 <figure>
     <img src="/assets/images/blog/lean-40k/progress.png" alt="A progress snapshot showing proof counts and coverage of core rules, stratagems and enhancements" loading="lazy" style="max-width: 560px; margin-inline: auto; display: block" />
@@ -181,7 +181,7 @@ As of today:
 - About 67,000 lines of Lean across 325 files, with 3,270 named theorems
 - The last full verification run checked 3,033 public theorems and 2,016 generated claims (from 109 programs). The
   newer theorems will get picked up in the next run
-- About 1,700 Python tests on the data side, plus a SQLite catalogue that traces every rule and price back to its source
+- About 1,700 Python tests on the data side, plus a [SQLite](https://sqlite.org/) catalogue that traces every rule and price back to its source
 - All 1,219 model stat lines and 5,341 weapon stat lines mapped
 - All 280 core rules have direct source links, but only 262 of 1,203 stratagems and 72 of 817 enhancements do
 
@@ -195,9 +195,9 @@ There is also a proof of concept web app that runs entirely in the browser, whic
 
 1. A tiny 134k parameter model running in [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) works out what
    you are asking
-2. The rules catalogue loads with SQLite compiled to WASM
-3. The verified Lean rules run in the browser too (Lean compiled to WebAssembly)
-4. A local Qwen2.5-3B model running on WebGPU through [WebLLM](https://github.com/mlc-ai/web-llm) explains the answer
+2. The rules catalogue loads with SQLite compiled to WASM ([sql.js](https://github.com/sql-js/sql.js))
+3. The verified Lean rules run in the browser too (Lean compiled to [WebAssembly](https://webassembly.org/))
+4. A local [Qwen2.5](https://github.com/QwenLM/Qwen2.5)-3B model running on [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) through [WebLLM](https://github.com/mlc-ai/web-llm) explains the answer
 
 The language model never decides the answer, it only explains what the verified rules returned. No API keys and no
 server. It is very much a proof of concept, but I like where it is going.

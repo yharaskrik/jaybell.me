@@ -49,8 +49,8 @@ then you can draw any map onto the table, even if the projector is hanging off t
 stay straight lines, so you don't even need to warp an image. You just transform the corners of each piece of terrain
 and draw lines between them.
 
-My first thought was that we would need AI to find the corners of the table. We don't. You print four ArUco markers
-(they look like little QR codes), tape them to the corners and OpenCV finds them in milliseconds, even in a dim room.
+My first thought was that we would need AI to find the corners of the table. We don't. You print four [ArUco markers](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html)
+(they look like little QR codes), tape them to the corners and [OpenCV](https://opencv.org/) finds them in milliseconds, even in a dim room.
 
 The calibration goes like this:
 
@@ -76,12 +76,12 @@ over a table of people leaning in to measure things.
 
 So this is where we landed (it all had to be available in Canada):
 
-| Part      | What                                                              |   ~CAD |
-| --------- | ----------------------------------------------------------------- | -----: |
-| Computer  | Raspberry Pi Zero 2 W                                             |    $22 |
-| Projector | Magcubic HY300 mini projector (native 720p, short throw, HDMI in) | $55-80 |
-| Camera    | 160° OV5647 fisheye camera with the Pi Zero ribbon cable          |    $30 |
-| Extras    | Power supply, mini HDMI cable, heatsink, microSD                  |   ~$35 |
+| Part      | What                                                                                 |   ~CAD |
+| --------- | ------------------------------------------------------------------------------------ | -----: |
+| Computer  | [Raspberry Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) |    $22 |
+| Projector | Magcubic HY300 mini projector (native 720p, short throw, HDMI in)                    | $55-80 |
+| Camera    | 160° OV5647 fisheye camera with the Pi Zero ribbon cable                             |    $30 |
+| Extras    | Power supply, mini HDMI cable, heatsink, microSD                                     |   ~$35 |
 
 That's about $140-170 CAD in total, and the Pi is the cheapest part.
 
@@ -92,12 +92,12 @@ the table. So I'll probably need a photography boom stand.
 ## The software
 
 It lives in an [Nx](https://nx.dev/) workspace next to my
-[Warhammer Update Log](/blog/2026-12-19-warhammer-update-log/) site. The server started out in Go (a nice 6.1 MB ARM64
-binary), but we ended up moving it to Python so the device is just one language plus the web app. The pieces are:
+[Warhammer Update Log](/blog/2026-12-19-warhammer-update-log/) site. The server started out in [Go](https://go.dev/) (a nice 6.1 MB ARM64
+binary), but we ended up moving it to [Python](https://www.python.org/) so the device is just one language plus the web app. The pieces are:
 
-- Python and OpenCV on the Pi for the vision side (ArUco and ChArUco detection, lens calibration, homographies) and a
+- Python and OpenCV on the Pi for the vision side (ArUco and [ChArUco](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) detection, lens calibration, homographies) and a
   small Python server that serves the web app
-- A phone controller built with SolidJS 2 and a lot of [TanStack](https://tanstack.com/) (Start, Router, Query, Store,
+- A phone controller built with [SolidJS](https://www.solidjs.com/) 2 and a lot of [TanStack](https://tanstack.com/) (Start, Router, Query, Store,
   Form, Table, Pacer and Hotkeys), with [Kobalte](https://kobalte.dev/) for the UI components
 - A shared design system in Nx libraries, so the controller and the Update Log look like they belong together
 - The Python side uses the [Astral](https://astral.sh/) tools: [uv](https://docs.astral.sh/uv/) for dependencies,
@@ -105,7 +105,7 @@ binary), but we ended up moving it to Python so the device is just one language 
   checking. ty found two real bugs on its first run (an unchecked empty camera frame and a missing PDF page)
 
 Your phone connects straight to the Pi over its own Wi-Fi hotspot. I originally wanted to host the controller on
-Cloudflare, but an HTTPS page can't talk to `http://192.168.x.x` (mixed content), and a game table shouldn't depend on
+[Cloudflare](https://pages.cloudflare.com/), but an HTTPS page can't talk to `http://192.168.x.x` (mixed content), and a game table shouldn't depend on
 the store's internet anyway. To pair, the plan is for the projector to draw a QR code on the table when it boots, so you
 scan the one that is physically in front of you and always connect to the right box.
 
@@ -114,7 +114,7 @@ scan the one that is physically in front of you and always connect to the right 
     <figcaption>The phone controller. Layers, guide labels, calibration and the device settings are in side panels.</figcaption>
 </figure>
 
-Right now the maps come out of the Event Companion PDF. The importer found all 45 layouts, finds the board border on each
+Right now the maps come out of the [Event Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) PDF. The importer found all 45 layouts, finds the board border on each
 one, rotates it to landscape and keeps the colours, icons, objectives and measurements. There is also a guide layer you
 can turn on with labels and arrows ("dense terrain", "this is component GH", "home objective") to help newer players
 see what goes where.
@@ -152,7 +152,7 @@ Then it ran 1,000 scenes:
 The last row matters more to me than the first. Rejecting a calibration is fine, you just move your arm and try again.
 Accepting a bad one means your ruins are in the wrong spot.
 
-I also wanted to know if a Pi Zero could actually keep up, so it ran everything in an ARM64 Docker container limited to
+I also wanted to know if a Pi Zero could actually keep up, so it ran everything in an ARM64 [Docker](https://www.docker.com/) container limited to
 roughly what a Pi has:
 
 |                      | 384 MB, 1 core | 256 MB, 0.5 core |
