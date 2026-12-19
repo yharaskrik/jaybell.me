@@ -11,8 +11,22 @@ tags:
 ---
 
 I have never written a line of [Lean](https://lean-lang.org/). I am a programmer though, and I play a lot of Warhammer
-40k, which has a LOT of rules (280 numbered core rules, 1,203 stratagems and 817 enhancements just in the regular game).
-So on Thursday I asked an agent this:
+40k, which has a LOT of rules. Just counting the regular game (no Legends or Forge World), there are:
+
+- 280 numbered core rules
+- 23 factions
+- 1,087 datasheets (the rules card for each unit), with about 4,500 abilities between them
+- 1,219 model stat lines, each with Move, Toughness, Save, Wounds, Leadership and Objective Control
+- 5,341 weapon stat lines, each with Range, Attacks, Skill, Strength, AP and Damage (plus their own special rules)
+- 825 different keywords, which a lot of other rules use to decide what they affect
+- 256 detachments, with 269 detachment abilities
+- 1,203 stratagems
+- 817 enhancements
+- 1,325 points entries
+- 60 mission cards (6 deployments, 25 primary missions, 18 secondary missions, 5 dispositions and 6 twists)
+- 45 terrain layouts in the Event Companion
+
+And almost any of those can interact with any other one in a game. So on Thursday I asked an agent this:
 
 > Start formulating and verifying with lean 11th edition rules.
 >

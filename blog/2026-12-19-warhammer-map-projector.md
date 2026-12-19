@@ -220,7 +220,19 @@ find labelled photos of Warhammer games, so for the prototype we went with a sim
 are probably a unit. It takes a picture every couple of seconds, finds the bases, matches them between pictures and
 groups the ones that moved the same way (including a unit that pivots).
 
-![The Units panel in the controller showing 17 models grouped into 3 units, each circled on the simulated board](/assets/images/blog/projector/controller-units.png)
+Each unit gets outlined in the shape it forms. Every base gets a 0.6" buffer around it, and the models are joined to
+their neighbours so a spread out unit is still one shape. A line of five models ends up as a long thin outline (about
+12" x 2.4") and a unit in a crescent keeps its hollow, which I like a lot more than a circle.
+
+<figure>
+    <video controls playsinline preload="metadata" poster="/assets/images/blog/projector/units-tracking-poster.jpg">
+        <source src="/assets/video/units-tracking.mp4" type="video/mp4" />
+        Your browser can't play this video.
+    </video>
+    <figcaption>Unit tracking in the simulator: place the army, then move units around and watch the outlines follow them.</figcaption>
+</figure>
+
+![The Units panel in the controller showing 17 models grouped into 3 units, each outlined in the shape it forms](/assets/images/blog/projector/controller-units.png)
 
 In the simulated games it gets 17 of 20 exactly right, and it has never merged two different units together (the
 misses are when it drops one model on the edge of a unit that pivoted). It's hooked up all the way through to a Units
