@@ -24,9 +24,9 @@ eleventyNavigation:
             <input id="dep-search" class="mb-4 w-full border border-line bg-surface px-3 py-2.5 font-mono text-[12px] text-ink placeholder:text-ink3 transition-[border-color] duration-150 focus:border-accent focus:outline-none" type="search" placeholder="Search by name, tool or topic" autocomplete="off" />
 
             <div class="mb-4 flex gap-1 overflow-x-auto border-b border-line" role="group" aria-label="Filter by type">
-                <button class="dep-type shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="" aria-pressed="true">All <span class="text-ink3">{{ dependencies.length }}</span></button>
+                <button class="dep-type shrink-0 cursor-pointer whitespace-nowrap hover:text-accent border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="" aria-pressed="true">All <span class="text-ink3">{{ dependencies.length }}</span></button>
                 {% for type in types %}
-                    <button class="dep-type shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="{{ type[0] }}" aria-pressed="false">{{ type[0] }} <span class="text-ink3">{{ type[1] }}</span></button>
+                    <button class="dep-type shrink-0 cursor-pointer whitespace-nowrap hover:text-accent border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="{{ type[0] }}" aria-pressed="false">{{ type[0] }} <span class="text-ink3">{{ type[1] }}</span></button>
                 {% endfor %}
             </div>
 
@@ -36,13 +36,13 @@ eleventyNavigation:
                     <button class="dep-tag pill cursor-pointer py-1 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface{% if loop.index > 16 %} dep-tag-extra{% endif %}" type="button" data-tag="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>
                 {% endfor %}
                 {% if tags.length > 16 %}
-                    <button id="dep-more" class="px-2 py-1 font-mono text-[10px] text-ink3 transition-colors duration-150 hover:text-accent" type="button" aria-expanded="false">+ {{ tags.length - 16 }} more</button>
+                    <button id="dep-more" class="cursor-pointer px-2 py-1 font-mono text-[10px] text-ink3 transition-colors duration-150 hover:text-accent" type="button" aria-expanded="false">+ {{ tags.length - 16 }} more</button>
                 {% endif %}
             </div>
 
             <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.03em] text-ink3">
                 <span id="dep-count" aria-live="polite">Showing all {{ dependencies.length }}</span>
-                <button id="dep-clear" class="py-1 transition-colors duration-150 hover:text-accent" type="button" hidden>Clear filters</button>
+                <button id="dep-clear" class="cursor-pointer py-1 transition-colors duration-150 hover:text-accent" type="button" hidden>Clear filters</button>
             </div>
         </div>
 
