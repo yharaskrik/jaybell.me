@@ -1,13 +1,53 @@
-import syntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
 import eleventyNavigationPlugin from '@11ty/eleventy-navigation';
 import { feedPlugin } from '@11ty/eleventy-plugin-rss';
 import { DateTime } from 'luxon';
 import sitemapPlugin from '@quasibit/eleventy-plugin-sitemap';
 import { readFileSync } from 'node:fs';
+import { createHighlighter } from 'shiki';
 
-export default function (eleventyConfig) {
+export default async function (eleventyConfig) {
     // Plugins
-    eleventyConfig.addPlugin(syntaxHighlight);
+    // Code blocks are highlighted at build time with Shiki (it knows Lean, Prism doesn't).
+    // Code blocks sit on the dark code background in both themes, so one dark theme is enough.
+    const codeTheme = 'catppuccin-mocha';
+    const codeLanguages = [
+        'lean4',
+        'typescript',
+        'javascript',
+        'tsx',
+        'json',
+        'bash',
+        'shellscript',
+        'html',
+        'css',
+        'python',
+        'go',
+        'yaml',
+        'markdown',
+        'sql',
+    ];
+    const highlighter = await createHighlighter({ themes: [codeTheme], langs: codeLanguages });
+    const loadedLanguages = new Set(highlighter.getLoadedLanguages());
+    eleventyConfig.amendLibrary('md', (md) => {
+        md.set({
+            highlight: (code, lang) => {
+                const language = loadedLanguages.has(lang) ? lang : 'text';
+                return highlighter.codeToHtml(code, {
+                    lang: language,
+                    theme: codeTheme,
+                    transformers: [
+                        {
+                            // Keep the site's own code background instead of the theme's
+                            pre(node) {
+                                delete node.properties.style;
+                                node.properties['data-language'] = language;
+                            },
+                        },
+                    ],
+                });
+            },
+        });
+    });
     eleventyConfig.addPlugin(eleventyNavigationPlugin);
 
     // RSS Feed
