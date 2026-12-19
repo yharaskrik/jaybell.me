@@ -1,7 +1,7 @@
 ---
 layout: post.njk
 title: Projecting Warhammer maps onto the table with a $22 computer
-description: Setting up Warhammer terrain from a PDF takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so we simulated all of it.
+description: Setting up Warhammer terrain from a layout on your phone takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so we simulated all of it.
 date: 2026-12-19T11:00:00-08:00
 tags:
     - warhammer
@@ -11,9 +11,11 @@ tags:
     - ai
 ---
 
-If you have ever set up a game of Warhammer 40k from the Event Companion you know how it goes. Open the PDF, find the
-layout, measure 12" from this edge and 6" from that one, place a ruin, realize it's rotated the wrong way, measure
-again. It takes a while and everyone at the table ends up holding a tape measure.
+If you have ever set up a game of Warhammer 40k you know how it goes. Sometimes we use a layout from the Event
+Companion PDF and sometimes we use the War Journal setup in the 40k app, but either way it's the same thing. Pinch to
+zoom in on someone's phone to find the layout, measure 12" from this edge and 6" from that one, place a ruin, talk about
+whether that's the right ruin and if it's rotated the right way, then measure again. It takes a while and everyone at
+the table ends up holding a tape measure.
 
 So this morning I asked an agent this:
 
@@ -112,7 +114,7 @@ scan the one that is physically in front of you and always connect to the right 
     <figcaption>The phone controller. Layers, guide labels, calibration and the device settings are in side panels.</figcaption>
 </figure>
 
-The maps come right out of the Event Companion PDF. The importer found all 45 layouts, finds the board border on each
+Right now the maps come out of the Event Companion PDF. The importer found all 45 layouts, finds the board border on each
 one, rotates it to landscape and keeps the colours, icons, objectives and measurements. There is also a guide layer you
 can turn on with labels and arrows ("dense terrain", "this is component GH", "home objective") to help newer players
 see what goes where.
