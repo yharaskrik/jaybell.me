@@ -37,7 +37,7 @@ The site is available at `http://localhost:8080` with hot reloading.
 ├── podcast/            # Podcasts page (all videos/episodes)
 ├── _layouts/           # Nunjucks layouts (base, post)
 ├── _data/              # Global data (site.json, authors.json, links.json, advocu-activities.json)
-├── assets/             # Static assets (images, prism.css)
+├── assets/             # Static assets (images, video)
 ├── styles/             # Tailwind CSS source
 └── eleventy.config.js  # Eleventy configuration
 ```
