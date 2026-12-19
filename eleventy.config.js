@@ -264,6 +264,22 @@ export default async function (eleventyConfig) {
         ].join('');
     });
 
+    // Dependencies page filters: one key per type (plural types fold into the singular)
+    const dependencyType = (type) => ({ Libraries: 'Library', Articles: 'Article' })[type] || type;
+    eleventyConfig.addFilter('dependencyType', dependencyType);
+
+    // [name, count] pairs, most used first, then alphabetical
+    const facetCounts = (values) =>
+        [...values.reduce((counts, value) => counts.set(value, (counts.get(value) || 0) + 1), new Map())].sort(
+            (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+        );
+    eleventyConfig.addFilter('dependencyTypes', (items) =>
+        facetCounts((items || []).map((item) => dependencyType(item.type)))
+    );
+    eleventyConfig.addFilter('dependencyTags', (items) =>
+        facetCounts((items || []).flatMap((item) => item.tags || []))
+    );
+
     eleventyConfig.addFilter('filterTagList', function filterTagList(tags) {
         return (tags || []).filter((tag) => ['all', 'nav', 'post', 'posts'].indexOf(tag) === -1);
     });

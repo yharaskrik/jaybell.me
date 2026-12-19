@@ -16,10 +16,40 @@ eleventyNavigation:
     </div>
 
     {% if dependencies.length %}
-        <div class="flex flex-col border-t border-line">
+        {% set types = dependencies | dependencyTypes %}
+        {% set tags = dependencies | dependencyTags %}
+        {#- Filters need JS, so they stay hidden until the script below shows them; without JS the full list is still there #}
+        <div id="dep-filters" class="mb-6" hidden>
+            <label class="sr-only" for="dep-search">Search dependencies</label>
+            <input id="dep-search" class="mb-4 w-full border border-line bg-surface px-3 py-2.5 font-mono text-[12px] text-ink placeholder:text-ink3 transition-[border-color] duration-150 focus:border-accent focus:outline-none" type="search" placeholder="Search by name, tool or topic" autocomplete="off" />
+
+            <div class="mb-4 flex gap-1 overflow-x-auto border-b border-line" role="group" aria-label="Filter by type">
+                <button class="dep-type shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="" aria-pressed="true">All <span class="text-ink3">{{ dependencies.length }}</span></button>
+                {% for type in types %}
+                    <button class="dep-type shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 font-mono text-[11px] transition-[color,border-color] duration-150" type="button" data-type="{{ type[0] }}" aria-pressed="false">{{ type[0] }} <span class="text-ink3">{{ type[1] }}</span></button>
+                {% endfor %}
+            </div>
+
+            <div class="mb-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink3">Topics</div>
+            <div id="dep-tags" class="flex flex-wrap gap-1.5" role="group" aria-label="Filter by topic">
+                {% for tag in tags %}
+                    <button class="dep-tag pill cursor-pointer py-1 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-surface{% if loop.index > 16 %} dep-tag-extra{% endif %}" type="button" data-tag="{{ tag[0] }}" aria-pressed="false">{{ tag[0] }}</button>
+                {% endfor %}
+                {% if tags.length > 16 %}
+                    <button id="dep-more" class="px-2 py-1 font-mono text-[10px] text-ink3 transition-colors duration-150 hover:text-accent" type="button" aria-expanded="false">+ {{ tags.length - 16 }} more</button>
+                {% endif %}
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.03em] text-ink3">
+                <span id="dep-count" aria-live="polite">Showing all {{ dependencies.length }}</span>
+                <button id="dep-clear" class="py-1 transition-colors duration-150 hover:text-accent" type="button" hidden>Clear filters</button>
+            </div>
+        </div>
+
+        <div id="dep-list" class="flex flex-col border-t border-line">
             {% for item in dependencies %}
                 {% set author = dependency_authors[item.author] %}
-                <article class="group border-b border-line py-6 transition-[background,border-color] duration-150 hover:bg-surface2 hover:border-ink3 max-sm:px-3 max-sm:-mx-3" data-reveal>
+                <article class="dep-item group border-b border-line py-6 transition-[background,border-color] duration-150 hover:bg-surface2 hover:border-ink3 max-sm:px-3 max-sm:-mx-3" data-type="{{ item.type | dependencyType }}" data-tags="{{ (item.tags or []) | join('|') }}" data-search="{{ [item.title, item.description, item.platform, item.type, (item.tags or []) | join(' '), author.name if author else ''] | join(' ') | lower }}" data-reveal>
                     <div class="flex flex-wrap items-start justify-between gap-6 pl-5 pr-4 max-sm:pl-0 max-sm:pr-0">
                         <div class="min-w-0">
                             <div class="mb-2 flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.05em] text-ink3">
@@ -72,7 +102,134 @@ eleventyNavigation:
                 </article>
             {% endfor %}
         </div>
+        <p id="dep-empty" class="border-b border-line py-8 font-mono text-[11px] text-ink3" hidden>Nothing matches those filters.</p>
     {% else %}
         <p>Nothing shared yet - check back soon.</p>
     {% endif %}
 </section>
+
+<script>
+    (function () {
+        var filters = document.getElementById('dep-filters');
+        if (!filters) return;
+        filters.hidden = false;
+
+        var search = document.getElementById('dep-search');
+        var typeButtons = Array.prototype.slice.call(document.querySelectorAll('.dep-type'));
+        var tagButtons = Array.prototype.slice.call(document.querySelectorAll('.dep-tag'));
+        var items = Array.prototype.slice.call(document.querySelectorAll('.dep-item'));
+        var more = document.getElementById('dep-more');
+        var count = document.getElementById('dep-count');
+        var clear = document.getElementById('dep-clear');
+        var empty = document.getElementById('dep-empty');
+
+        var state = { q: '', type: '', tags: [] };
+
+        function readUrl() {
+            var params = new URLSearchParams(window.location.search);
+            state.q = params.get('q') || '';
+            state.type = params.get('type') || '';
+            state.tags = (params.get('tags') || '').split(',').filter(Boolean);
+        }
+
+        function writeUrl() {
+            var params = new URLSearchParams();
+            if (state.q) params.set('q', state.q);
+            if (state.type) params.set('type', state.type);
+            if (state.tags.length) params.set('tags', state.tags.join(','));
+            var query = params.toString();
+            window.history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+        }
+
+        function showExtraTags(show) {
+            tagButtons.forEach(function (button) {
+                if (button.classList.contains('dep-tag-extra')) {
+                    // Selected topics always stay visible
+                    button.hidden = !show && state.tags.indexOf(button.dataset.tag) === -1;
+                }
+            });
+            if (more) {
+                more.setAttribute('aria-expanded', show ? 'true' : 'false');
+                more.textContent = show ? 'Show fewer' : more.dataset.label;
+            }
+        }
+
+        function apply() {
+            var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+            var shown = 0;
+            items.forEach(function (item) {
+                var tags = item.dataset.tags ? item.dataset.tags.split('|') : [];
+                var match =
+                    (!state.type || item.dataset.type === state.type) &&
+                    (!state.tags.length ||
+                        state.tags.some(function (tag) {
+                            return tags.indexOf(tag) !== -1;
+                        })) &&
+                    words.every(function (word) {
+                        return item.dataset.search.indexOf(word) !== -1;
+                    });
+                item.hidden = !match;
+                if (match) shown++;
+            });
+
+            typeButtons.forEach(function (button) {
+                var active = button.dataset.type === state.type;
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+                button.classList.toggle('border-accent', active);
+                button.classList.toggle('text-accent', active);
+                button.classList.toggle('border-transparent', !active);
+                button.classList.toggle('text-ink2', !active);
+            });
+            tagButtons.forEach(function (button) {
+                button.setAttribute('aria-pressed', state.tags.indexOf(button.dataset.tag) !== -1 ? 'true' : 'false');
+            });
+            if (more) showExtraTags(more.getAttribute('aria-expanded') === 'true');
+
+            var filtered = state.q || state.type || state.tags.length;
+            count.textContent = filtered ? 'Showing ' + shown + ' of ' + items.length : 'Showing all ' + items.length;
+            clear.hidden = !filtered;
+            empty.hidden = shown !== 0;
+            writeUrl();
+        }
+
+        if (more) {
+            more.dataset.label = more.textContent;
+            more.addEventListener('click', function () {
+                showExtraTags(more.getAttribute('aria-expanded') !== 'true');
+            });
+        }
+
+        search.addEventListener('input', function () {
+            state.q = search.value.trim();
+            apply();
+        });
+
+        typeButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                state.type = button.dataset.type;
+                apply();
+            });
+        });
+
+        tagButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                var tag = button.dataset.tag;
+                var index = state.tags.indexOf(tag);
+                if (index === -1) state.tags.push(tag);
+                else state.tags.splice(index, 1);
+                apply();
+            });
+        });
+
+        clear.addEventListener('click', function () {
+            state = { q: '', type: '', tags: [] };
+            search.value = '';
+            apply();
+            search.focus();
+        });
+
+        readUrl();
+        search.value = state.q;
+        apply();
+    })();
+</script>
