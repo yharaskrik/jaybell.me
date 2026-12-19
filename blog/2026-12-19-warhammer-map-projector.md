@@ -11,8 +11,8 @@ tags:
     - ai
 ---
 
-If you have ever set up a game of Warhammer 40k you know how it goes. Sometimes we use a layout from the Event
-Companion PDF and sometimes we use the War Journal setup in the 40k app, but either way it's the same thing. Pinch to
+If you have ever set up a game of [Warhammer 40k](https://warhammer40000.com/) you know how it goes. Sometimes we use a layout from the [Event
+Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) PDF and sometimes we use the [War Journal](https://www.warhammer-community.com/en-gb/articles/dv1aslrr/new40k-new-app-for-a-new-edition/) setup in the 40k app, but either way it's the same thing. Pinch to
 zoom in on someone's phone to find the layout, measure 12" from this edge and 6" from that one, place a ruin, talk about
 whether that's the right ruin and if it's rotated the right way, then measure again. It takes a while and everyone at
 the table ends up holding a tape measure.
@@ -76,12 +76,12 @@ over a table of people leaning in to measure things.
 
 So this is where we landed (it all had to be available in Canada):
 
-| Part      | What                                                                                 |   ~CAD |
-| --------- | ------------------------------------------------------------------------------------ | -----: |
-| Computer  | [Raspberry Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) |    $22 |
-| Projector | Magcubic HY300 mini projector (native 720p, short throw, HDMI in)                    | $55-80 |
-| Camera    | 160° OV5647 fisheye camera with the Pi Zero ribbon cable                             |    $30 |
-| Extras    | Power supply, mini HDMI cable, heatsink, microSD                                     |   ~$35 |
+| Part      | What                                                                                                                          |   ~CAD |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------- | -----: |
+| Computer  | [Raspberry Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/)                                          |    $22 |
+| Projector | [Magcubic HY300](https://www.magcubic.com/products/miniprojector-hy300pro) mini projector (native 720p, short throw, HDMI in) | $55-80 |
+| Camera    | 160° OV5647 fisheye camera with the Pi Zero ribbon cable                                                                      |    $30 |
+| Extras    | Power supply, mini HDMI cable, heatsink, microSD                                                                              |   ~$35 |
 
 That's about $140-170 CAD in total, and the Pi is the cheapest part.
 
@@ -121,7 +121,7 @@ see what goes where.
 
 <figure>
     <img src="/assets/images/blog/projector/projected-layout.jpg" alt="A terrain layout warped into projector space, ready to be projected onto the table at an angle" loading="lazy" />
-    <figcaption>A layout warped into projector pixels for a projector mounted at an angle. Layout from the Games Workshop Event Companion.</figcaption>
+    <figcaption>A layout warped into projector pixels for a projector mounted at an angle. Layout from the <a href="https://www.games-workshop.com/">Games Workshop</a> Event Companion.</figcaption>
 </figure>
 
 ## Testing without the hardware

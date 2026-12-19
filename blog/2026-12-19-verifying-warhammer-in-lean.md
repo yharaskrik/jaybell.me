@@ -10,8 +10,8 @@ tags:
     - ai
 ---
 
-I have never written a line of [Lean](https://lean-lang.org/). I am a programmer though, and I play a lot of Warhammer
-40k, which has a LOT of rules. Just counting the regular game (no Legends or Forge World), there are:
+I have never written a line of [Lean](https://lean-lang.org/). I am a programmer though, and I play a lot of [Warhammer
+40k](https://warhammer40000.com/), which has a LOT of rules. Just counting the regular game (no Legends or [Forge World](https://www.forgeworld.co.uk/)), there are:
 
 - 280 numbered core rules
 - 23 factions
@@ -181,7 +181,7 @@ As of today:
 - About 67,000 lines of Lean across 325 files, with 3,270 named theorems
 - The last full verification run checked 3,033 public theorems and 2,016 generated claims (from 109 programs). The
   newer theorems will get picked up in the next run
-- About 1,700 Python tests on the data side, plus a [SQLite](https://sqlite.org/) catalogue that traces every rule and price back to its source
+- About 1,700 [Python](https://www.python.org/) tests on the data side, plus a [SQLite](https://sqlite.org/) catalogue that traces every rule and price back to its source
 - All 1,219 model stat lines and 5,341 weapon stat lines mapped
 - All 280 core rules have direct source links, but only 262 of 1,203 stratagems and 72 of 817 enhancements do
 

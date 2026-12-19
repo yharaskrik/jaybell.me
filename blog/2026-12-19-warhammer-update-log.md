@@ -10,7 +10,7 @@ tags:
     - ai
 ---
 
-Every quarter [Games Workshop](https://www.games-workshop.com/) releases a balance update for Warhammer 40k, and every quarter I end up opening a bunch of
+Every quarter [Games Workshop](https://www.games-workshop.com/) releases a balance update for [Warhammer 40k](https://warhammer40000.com/), and every quarter I end up opening a bunch of
 PDFs trying to figure out what actually changed for my armies. The official update log is good, but it only gives you
 the new wording. If an errata says "change the third bullet point to read...", you have to go find the old PDF to see
 what the third bullet point used to say.
@@ -99,7 +99,7 @@ run a check on the built site (every route, the 404, sitemap, `robots.txt`, `llm
   factions by slug. I match on the PDF filename instead.
 - Points deltas aren't in the PDFs at all. The only place the ▲/▼ changes are published is the official rules site,
   so points come from there.
-- Only 21 of the 36 documents changed on 9 December (20 faction packs and the Event Companion), which made only
+- Only 21 of the 36 documents changed on 9 December (20 faction packs and the [Event Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/)), which made only
   parsing the changed documents a bigger saving than I expected.
 
 ## How it was built
