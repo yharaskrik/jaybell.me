@@ -3,6 +3,7 @@ import eleventyNavigationPlugin from '@11ty/eleventy-navigation';
 import { feedPlugin } from '@11ty/eleventy-plugin-rss';
 import { DateTime } from 'luxon';
 import sitemapPlugin from '@quasibit/eleventy-plugin-sitemap';
+import { readFileSync } from 'node:fs';
 
 export default function (eleventyConfig) {
     // Plugins
@@ -165,6 +166,62 @@ export default function (eleventyConfig) {
                 type: a.type,
                 isExternal: true,
             }));
+    });
+
+    // Static X (Twitter) conversations from _data/tweets.json, rendered at build time so
+    // there is no third-party embed script. Usage in a post: {% tweetThread "lean_richardson" %}
+    const escapeHtml = (value) =>
+        String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const tweetText = (text) =>
+        escapeHtml(text)
+            .replace(/https?:\/\/[^\s<]+/g, (url) => {
+                const display = url.replace(/^https?:\/\/(www\.)?/, '');
+                const short = display.length > 32 ? `${display.slice(0, 32)}…` : display;
+                return `<a href="${url}" target="_blank" rel="noreferrer noopener">${short}</a>`;
+            })
+            .replace(/(^|[^\w/])@(\w{1,15})/g, (_, lead, handle) => {
+                return `${lead}<a href="https://x.com/${handle}" target="_blank" rel="noreferrer noopener">@${handle}</a>`;
+            })
+            .split(/\n{2,}/)
+            .map((paragraph) => `<p>${paragraph.trim().replace(/\n/g, '<br>')}</p>`)
+            .join('');
+
+    const tweetDate = (timestamp) =>
+        DateTime.fromSeconds(timestamp, { zone: 'America/Vancouver' }).toFormat("d LLL yyyy',' h:mm a");
+
+    const renderTweet = (tweet, quoted = false) => {
+        const { author } = tweet;
+        const label = `${author.name} (@${author.handle}) on X, ${tweetDate(tweet.timestamp)}`;
+        return [
+            `<article class="tweet${quoted ? ' tweet-quote' : ''}">`,
+            `<a class="tweet-overlay" href="${tweet.url}" target="_blank" rel="noreferrer noopener" aria-label="${escapeHtml(label)}"></a>`,
+            `<img class="tweet-avatar" src="${author.avatar}" alt="" width="40" height="40" loading="lazy">`,
+            '<div class="tweet-body">',
+            '<header class="tweet-head">',
+            `<span class="tweet-name">${escapeHtml(author.name)}</span>`,
+            `<span class="tweet-meta">@${author.handle} · <time datetime="${new Date(tweet.timestamp * 1000).toISOString()}">${tweetDate(tweet.timestamp)}</time></span>`,
+            '</header>',
+            tweet.replyingTo && !quoted
+                ? `<div class="tweet-reply">Replying to ${tweet.replyingTo.map((handle) => `@${handle}`).join(' ')}</div>`
+                : '',
+            `<div class="tweet-text">${tweetText(tweet.text)}</div>`,
+            tweet.quote ? renderTweet(tweet.quote, true) : '',
+            '</div>',
+            '</article>',
+        ].join('');
+    };
+
+    eleventyConfig.addShortcode('tweetThread', (key) => {
+        const threads = JSON.parse(readFileSync('_data/tweets.json', 'utf8'));
+        const thread = threads[key];
+        if (!thread) throw new Error(`tweetThread: no conversation called "${key}" in _data/tweets.json`);
+        return [
+            '<figure class="tweet-thread">',
+            thread.tweets.map((tweet) => renderTweet(tweet)).join(''),
+            `<figcaption><a href="${thread.url}" target="_blank" rel="noreferrer noopener">View the conversation on X →</a></figcaption>`,
+            '</figure>',
+        ].join('');
     });
 
     eleventyConfig.addFilter('filterTagList', function filterTagList(tags) {

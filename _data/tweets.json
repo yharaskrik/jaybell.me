@@ -1,0 +1,103 @@
+{
+    "lean_richardson": {
+        "url": "https://x.com/JayCooperBell/status/2133657492400070955",
+        "tweets": [
+            {
+                "id": "2133657492400070955",
+                "url": "https://x.com/JayCooperBell/status/2133657492400070955",
+                "date": "Thu Dec 17 20:16:02 +0000 2026",
+                "timestamp": 1797538562,
+                "author": {
+                    "name": "🦋 jaycooperbell.dev",
+                    "handle": "JayCooperBell",
+                    "avatar": "/assets/images/tweets/jaycooperbell.jpg",
+                    "verified": false
+                },
+                "text": "Could I do this for the @warhammer rule set...?",
+                "quote": {
+                    "id": "2130363393156739131",
+                    "url": "https://x.com/RichardsonDx/status/2130363393156739131",
+                    "date": "Tue Dec 08 18:06:27 +0000 2026",
+                    "timestamp": 1796753187,
+                    "author": {
+                        "name": "Richardson Dackam",
+                        "handle": "RichardsonDx",
+                        "avatar": "/assets/images/tweets/richardsondx.jpg",
+                        "verified": true
+                    },
+                    "text": "I formalized Canadian federal law in Lean. \n\n266,332 sections of the federal Acts and regulations, in English and in French, plus the Constitution Acts and the Charter.\n\n987,199 subdivisions.\n207,638 cross-references were checked by the Lean kernel, and found 2,854 references that point nowhere. \n\nThe defects were already in the law. Now they are machine-checkable.\n\n840 duplicate section numbers inside the same part of a law, and 3,329 structural differences between the English and French versions.\n\n🇨🇦 Canadian Federal Law in Lean:\nhttps://github.com/richardsondx/lean-canadian-law"
+                }
+            },
+            {
+                "id": "2133660093040185776",
+                "url": "https://x.com/RichardsonDx/status/2133660093040185776",
+                "date": "Thu Dec 17 20:26:22 +0000 2026",
+                "timestamp": 1797539182,
+                "author": {
+                    "name": "Richardson Dackam",
+                    "handle": "RichardsonDx",
+                    "avatar": "/assets/images/tweets/richardsondx.jpg",
+                    "verified": true
+                },
+                "text": "I started with Canadian federal law because I wanted something simpler before tackling Warhammer. jk 😂\n\nAre you trying to prove your opponent's moves are illegal with mathematical certainty?",
+                "replyingTo": ["JayCooperBell", "warhammer"]
+            },
+            {
+                "id": "2133662024374931615",
+                "url": "https://x.com/JayCooperBell/status/2133662024374931615",
+                "date": "Thu Dec 17 20:34:02 +0000 2026",
+                "timestamp": 1797539642,
+                "author": {
+                    "name": "🦋 jaycooperbell.dev",
+                    "handle": "JayCooperBell",
+                    "avatar": "/assets/images/tweets/jaycooperbell.jpg",
+                    "verified": false
+                },
+                "text": "😂 \n\nI am trying to prove that the way the ruleset is written is actually correct and makes sense, because it is soooo badly written and confusing... I come from Magic where the rule set is incredibly well designed and clear, even for as complex as it is.",
+                "replyingTo": ["RichardsonDx", "warhammer"]
+            },
+            {
+                "id": "2133662138996838497",
+                "url": "https://x.com/JayCooperBell/status/2133662138996838497",
+                "date": "Thu Dec 17 20:34:30 +0000 2026",
+                "timestamp": 1797539670,
+                "author": {
+                    "name": "🦋 jaycooperbell.dev",
+                    "handle": "JayCooperBell",
+                    "avatar": "/assets/images/tweets/jaycooperbell.jpg",
+                    "verified": false
+                },
+                "text": "Note: I know nothing about Lean and I have never done anything with formal verification, so this is a learning experience for me and may not actually be a good use of Lean? We will see haha",
+                "replyingTo": ["RichardsonDx", "warhammer"]
+            },
+            {
+                "id": "2133664847292444787",
+                "url": "https://x.com/RichardsonDx/status/2133664847292444787",
+                "date": "Thu Dec 17 20:45:15 +0000 2026",
+                "timestamp": 1797540315,
+                "author": {
+                    "name": "Richardson Dackam",
+                    "handle": "RichardsonDx",
+                    "avatar": "/assets/images/tweets/richardsondx.jpg",
+                    "verified": true
+                },
+                "text": "Haha that's a great use case and a great way to learn Lean actually. \n\nIf you have to guess what a rule means just to write it in code, you've already found a problem with the rulebook 😂",
+                "replyingTo": ["JayCooperBell", "warhammer"]
+            },
+            {
+                "id": "2133717667253211617",
+                "url": "https://x.com/JayCooperBell/status/2133717667253211617",
+                "date": "Fri Dec 18 00:15:09 +0000 2026",
+                "timestamp": 1797552909,
+                "author": {
+                    "name": "🦋 jaycooperbell.dev",
+                    "handle": "JayCooperBell",
+                    "avatar": "/assets/images/tweets/jaycooperbell.jpg",
+                    "verified": false
+                },
+                "text": "The amount of times my friends and I bicker and argue about what rules mean (literally just from a \"we got to figure out the hell this is saying\" POV) is non-zero every game we play haha.\n\nSo far there is 25,000 lines of Lean code, and we have barely scratched the surface.",
+                "replyingTo": ["RichardsonDx", "warhammer"]
+            }
+        ]
+    }
+}

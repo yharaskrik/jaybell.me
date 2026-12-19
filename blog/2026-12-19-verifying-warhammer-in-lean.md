@@ -37,6 +37,15 @@ And almost any of those can interact with any other one in a game. So on Thursda
 
 Then I gave it the goal `formally verify Warhammer 40k 11th edition` and let it run.
 
+Part of what got me going was [Richardson Dackam](https://x.com/RichardsonDx) formalizing all of Canadian federal law
+in Lean, which found thousands of references in the law that point nowhere. If you can do that to the law, why not
+Warhammer? So I asked him:
+
+{% tweetThread "lean_richardson" %}
+
+That second reply from him is pretty much the whole idea. Every time the agent has to guess what a rule means just to
+write it down, it has found a problem with the rules.
+
 ## What is Lean?
 
 [Lean 4](https://lean-lang.org/) is a programming language and a proof assistant. You write functional code, and you
@@ -149,7 +158,7 @@ A build passing isn't the same as it being right, so the agent added a few more 
 2. It checks that every proof only depends on Lean's three standard axioms and nothing custom.
 3. Every theorem gets exported and re-checked by [lean4lean](https://github.com/digama0/lean4lean), which is a
    separate implementation of the Lean kernel.
-4. It uses [Semantica](https://github.com/richardsondx/semantica) to compare two written readings of the same rule
+4. It uses [Semantica](https://github.com/richardsondx/semantica) (also from Richardson) to compare two written readings of the same rule
    and find the exact case where they disagree.
 
 The big caveat (and the project is very clear about this) is that a passing proof only shows that the results follow

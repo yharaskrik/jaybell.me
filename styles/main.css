@@ -227,6 +227,93 @@
             @apply text-ink3 mt-2.5 text-center font-mono text-[11px] leading-relaxed;
         }
 
+        /* Static X conversation, rendered by the tweetThread shortcode */
+        .tweet-thread {
+            @apply border-line bg-surface2 my-8 overflow-hidden rounded-lg border;
+        }
+
+        .tweet {
+            @apply relative grid grid-cols-[40px_1fr] gap-3 px-5 pt-5 pb-1 transition-[background] duration-150;
+        }
+
+        .tweet:hover {
+            @apply bg-surface3;
+        }
+
+        /* Thread line joining each avatar to the next tweet */
+        .tweet:not(:last-of-type):not(.tweet-quote)::before {
+            @apply bg-line absolute top-[68px] bottom-0 left-[39px] w-0.5 content-[''];
+        }
+
+        .tweet-overlay {
+            @apply absolute inset-0 z-0;
+        }
+
+        .tweet-overlay:focus-visible {
+            @apply rounded-lg;
+        }
+
+        .tweet-avatar {
+            @apply my-0 size-10 rounded-full;
+        }
+
+        .tweet-body {
+            @apply min-w-0;
+        }
+
+        .tweet-head {
+            @apply flex flex-wrap items-baseline gap-x-2 leading-snug;
+        }
+
+        .tweet-name {
+            @apply text-ink text-[14px] font-semibold;
+        }
+
+        .tweet-meta {
+            @apply text-ink3 font-mono text-[11px];
+        }
+
+        .tweet-reply {
+            @apply text-ink3 mt-0.5 font-mono text-[11px];
+        }
+
+        .tweet-text {
+            @apply text-ink mt-1.5 text-[14px] leading-[1.6];
+        }
+
+        .tweet-text p {
+            @apply mb-3;
+        }
+
+        .tweet-text a,
+        .tweet-thread figcaption a {
+            @apply relative z-10;
+        }
+
+        .tweet-quote {
+            @apply border-line bg-surface mt-1 mb-4 grid-cols-[24px_1fr] gap-2 rounded-lg border px-4 pt-3.5 pb-0;
+        }
+
+        .tweet-quote .tweet-avatar {
+            @apply size-6;
+        }
+
+        .tweet-quote .tweet-text {
+            @apply text-ink2 text-[13px];
+        }
+
+        .tweet-thread figcaption {
+            @apply border-line mt-0 border-t px-5 py-3 text-right;
+        }
+
+        .tweet-thread figcaption a {
+            @apply text-ink3 inline-block transition-[transform,color] duration-150;
+        }
+
+        .tweet-thread figcaption a:hover {
+            @apply text-accent translate-x-0.5 no-underline;
+        }
+
         table {
             @apply my-6 w-full border-collapse text-[13px];
         }
