@@ -118,6 +118,267 @@
         "dateShared": "2026-12-19"
     },
     {
+        "title": "SQLite",
+        "url": "https://sqlite.org/",
+        "description": "The catalogue for the Lean 40k project lives in SQLite, so every rule, stat line and points value can be traced back to the page it came from.",
+        "platform": "SQLite",
+        "type": "Library",
+        "tags": ["Database"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Qwen2.5",
+        "url": "https://github.com/QwenLM/Qwen2.5",
+        "description": "Open weight language models from the Qwen team. The 3B model runs in the browser through WebLLM to explain what the verified Lean rules returned.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["AI", "LLM"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "ONNX Runtime Web",
+        "url": "https://onnxruntime.ai/docs/tutorials/web/",
+        "description": "Runs ONNX models in the browser. The Lean 40k proof of concept uses it for a tiny 134k parameter model that works out what you are asking.",
+        "platform": "ONNX Runtime",
+        "type": "Library",
+        "tags": ["AI", "WebAssembly"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "sql.js",
+        "url": "https://github.com/sql-js/sql.js",
+        "description": "SQLite compiled to WebAssembly, so the whole rules catalogue can be queried in the browser with no server.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["Database", "WebAssembly"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Zod",
+        "url": "https://zod.dev/",
+        "description": "Schema validation for TypeScript. The Lean 40k web app uses it to check the data it loads before trusting it.",
+        "platform": "Zod",
+        "type": "Library",
+        "tags": ["TypeScript", "Validation"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Vitest",
+        "url": "https://vitest.dev/",
+        "description": "The test runner for the Lean 40k web app.",
+        "platform": "Vitest",
+        "type": "Tool",
+        "tags": ["Testing", "TypeScript"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Tailwind CSS",
+        "url": "https://tailwindcss.com/",
+        "description": "Utility first CSS. The Lean 40k web app uses Tailwind 4 through its Vite plugin (and so does this site).",
+        "platform": "Tailwind Labs",
+        "type": "Library",
+        "tags": ["CSS"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "tsx",
+        "url": "https://tsx.is/",
+        "description": "Runs TypeScript files directly in Node. Handy for the build and data scripts.",
+        "platform": "GitHub",
+        "type": "Tool",
+        "tags": ["TypeScript", "Node"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "OpenCV",
+        "url": "https://opencv.org/",
+        "description": "The computer vision library doing all of the projector's real work: ArUco and ChArUco detection, fisheye lens calibration and the homographies that map table inches to projector pixels.",
+        "platform": "OpenCV",
+        "type": "Library",
+        "tags": ["Computer Vision", "Python"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "NumPy",
+        "url": "https://numpy.org/",
+        "description": "Arrays and maths for everything around OpenCV in the projector code.",
+        "platform": "NumPy",
+        "type": "Library",
+        "tags": ["Python"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "PyMuPDF",
+        "url": "https://pymupdf.readthedocs.io/",
+        "description": "Reads and writes PDFs from Python. The projector uses it to build the printable marker sheets.",
+        "platform": "Artifex",
+        "type": "Library",
+        "tags": ["Python", "PDF"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "trimesh",
+        "url": "https://trimesh.org/",
+        "description": "Loads and checks 3D meshes in Python. Used to verify the printed housing parts (closed solids, hole positions, collisions) before printing.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["Python", "3D"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Manifold",
+        "url": "https://github.com/elalish/manifold",
+        "description": "Fast and robust mesh boolean operations. Works alongside trimesh for the housing checks.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["3D", "Geometry"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Pillow",
+        "url": "https://python-pillow.github.io/",
+        "description": "Python image library, used to draw the frames for the projector walkthrough video.",
+        "platform": "Pillow",
+        "type": "Library",
+        "tags": ["Python", "Images"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "FFmpeg",
+        "url": "https://ffmpeg.org/",
+        "description": "Turns the rendered frames into the projector demo video. Still the answer to every video question.",
+        "platform": "FFmpeg",
+        "type": "Tool",
+        "tags": ["Video"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "SolidJS",
+        "url": "https://www.solidjs.com/",
+        "description": "Fine grained reactive UI library. The projector's phone controller is on Solid 2 together with Kobalte and TanStack.",
+        "platform": "SolidJS",
+        "type": "Library",
+        "tags": ["JavaScript", "UI"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Vite",
+        "url": "https://vite.dev/",
+        "description": "Builds and serves both the projector controller and the Lean 40k web app.",
+        "platform": "Vite",
+        "type": "Tool",
+        "tags": ["JavaScript", "Build"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Playwright",
+        "url": "https://playwright.dev/",
+        "description": "Drives the projector's end to end test, which picks all 45 layouts from a phone sized browser and checks the projected frames.",
+        "platform": "Playwright",
+        "type": "Tool",
+        "tags": ["Testing", "Browser"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Docker",
+        "url": "https://www.docker.com/",
+        "description": "Used to run the projector in an ARM64 container squeezed down to roughly Raspberry Pi memory and CPU limits, before the hardware shows up.",
+        "platform": "Docker",
+        "type": "Tool",
+        "tags": ["Containers", "ARM64"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Raspberry Pi OS",
+        "url": "https://www.raspberrypi.com/software/",
+        "description": "The OS the projector targets on the Pi Zero 2 W, with rpicam-apps for the camera, NetworkManager for the Wi-Fi hotspot and systemd to keep the server running.",
+        "platform": "Raspberry Pi",
+        "type": "Tool",
+        "tags": ["Raspberry Pi", "Linux"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "TypeScript",
+        "url": "https://www.typescriptlang.org/",
+        "description": "Everything on the JavaScript side of all three projects is TypeScript. The Lean 40k web app is even on the native TypeScript 7 preview.",
+        "platform": "Microsoft",
+        "type": "Language",
+        "tags": ["TypeScript"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Nx",
+        "url": "https://nx.dev/",
+        "description": "Runs the builds, tests and caching for the Update Log, the projector and the shared design system libraries, and for the Lean 40k web app.",
+        "platform": "Nx",
+        "type": "Tool",
+        "tags": ["Monorepo", "Build"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Eleventy",
+        "url": "https://www.11ty.dev/",
+        "description": "The static site generator behind the Warhammer 40k Update Log (and this site).",
+        "platform": "Eleventy",
+        "type": "Tool",
+        "tags": ["Static Site"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "marked",
+        "url": "https://marked.js.org/",
+        "description": "Markdown parser that the Update Log's Eleventy config uses to render Markdown content.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["Markdown"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Wrangler",
+        "url": "https://developers.cloudflare.com/workers/wrangler/",
+        "description": "Cloudflare's CLI. The Update Log deploys to Cloudflare Pages with it.",
+        "platform": "Cloudflare",
+        "type": "Tool",
+        "tags": ["Cloudflare", "Deploy"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Poppler",
+        "url": "https://poppler.freedesktop.org/",
+        "description": "pdftotext is the local fallback for reading the Games Workshop PDFs in the Update Log, and pdftoppm renders the Event Companion pages that the projector imports its 45 layouts from.",
+        "platform": "freedesktop.org",
+        "type": "Tool",
+        "tags": ["PDF"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "librsvg",
+        "url": "https://gitlab.gnome.org/GNOME/librsvg",
+        "description": "rsvg-convert turns the Update Log's SVG social cards into PNGs.",
+        "platform": "GNOME",
+        "type": "Tool",
+        "tags": ["SVG", "Images"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Oxlint",
+        "url": "https://oxc.rs/docs/guide/usage/linter.html",
+        "description": "A very fast JavaScript and TypeScript linter from the Oxc project. Lints the Update Log and projector code.",
+        "platform": "Oxc",
+        "type": "Tool",
+        "tags": ["JavaScript", "Linting"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Oxfmt",
+        "url": "https://oxc.rs/docs/guide/usage/formatter.html",
+        "description": "The Oxc formatter, used alongside Oxlint in the Update Log repo.",
+        "platform": "Oxc",
+        "type": "Tool",
+        "tags": ["JavaScript", "Formatting"],
+        "dateShared": "2026-12-19"
+    },
+    {
         "title": "Playwright Best Practices",
         "url": "https://playwright.dev/docs/best-practices",
         "description": "The official guide to writing resilient Playwright tests: test user-visible behavior, isolate tests, use locators and web-first assertions, and debug with the trace viewer. It was one of the sources behind my Angular test rebuild.",
