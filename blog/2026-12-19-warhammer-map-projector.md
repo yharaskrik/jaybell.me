@@ -98,6 +98,9 @@ binary), but we ended up moving it to Python so the device is just one language 
 - A phone controller built with SolidJS 2 and a lot of [TanStack](https://tanstack.com/) (Start, Router, Query, Store,
   Form, Table, Pacer and Hotkeys), with [Kobalte](https://kobalte.dev/) for the UI components
 - A shared design system in Nx libraries, so the controller and the Update Log look like they belong together
+- The Python side uses the [Astral](https://astral.sh/) tools: [uv](https://docs.astral.sh/uv/) for dependencies,
+  [ruff](https://docs.astral.sh/ruff/) for linting and formatting and [ty](https://docs.astral.sh/ty/) for type
+  checking. ty found two real bugs on its first run (an unchecked empty camera frame and a missing PDF page)
 
 Your phone connects straight to the Pi over its own Wi-Fi hotspot. I originally wanted to host the controller on
 Cloudflare, but an HTTPS page can't talk to `http://192.168.x.x` (mixed content), and a game table shouldn't depend on
@@ -157,8 +160,28 @@ roughly what a Pi has:
 | Maps rendered        |        45 / 45 |          45 / 45 |
 | Out of memory errors |              0 |                0 |
 
-Docker can't fake the Pi's real CPU, heat or camera overhead (and my machine was busy with other things during this run,
-so the timings are a bit noisy), so this is more "probably fine" than "definitely fine", but it's a good sign.
+These numbers are from a run on 19 December while my machine was busy with other things, so they are a bit noisy.
+Docker also can't fake the Pi's real CPU, heat or camera overhead, so this is more "probably fine" than "definitely
+fine", but it's a good sign.
+
+We also ran this before and after moving the server from Go to Python. I assumed one Python process would use less
+memory than two, and it didn't. Peak memory went up a bit (366 to 374 MiB against 353 MiB for Go at 384 MiB), and most
+of that came from other engine changes, not the server. Map switching was about the same, 76 to 95 ms against 80 ms
+for Go at 384 MiB and 122 ms against 193 ms at 256 MiB. So it was a wash, and I'm fine with that for one less language
+on the device.
+
+## Some things that went wrong
+
+Not everything was smooth:
+
+1. On phones the whole page scrolled even though the side panel was the only thing that should. Kobalte hides the real
+   radio and checkbox inputs behind the styled ones, and those hidden inputs were absolutely positioned, so they
+   escaped the scrolling panel and stretched the page. Giving the segmented control items and checkboxes
+   `position: relative` fixed it.
+2. After moving to Python, the release bundle still had the old Go binary in it, because the bundle script never
+   cleaned out its folder.
+3. The bundle also failed every so often with a PNG read error. The simulator was rewriting frame images while the
+   tests were reading them, so now the tests wait for the simulator to finish.
 
 ## The housing
 

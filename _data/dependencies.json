@@ -1,5 +1,32 @@
 [
     {
+        "title": "uv",
+        "url": "https://docs.astral.sh/uv/",
+        "description": "A fast Python package and project manager from Astral. One pyproject.toml and a lock file instead of requirements.txt and virtualenv juggling, and it is quick enough that you stop noticing it.",
+        "platform": "Astral",
+        "type": "Tool",
+        "tags": ["Python", "Tooling"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Ruff",
+        "url": "https://docs.astral.sh/ruff/",
+        "description": "A Python linter and formatter from Astral that replaces a pile of separate tools. One heads up if you use NumPy: its list concatenation rule will suggest a rewrite that is wrong for arrays.",
+        "platform": "Astral",
+        "type": "Tool",
+        "tags": ["Python", "Linting"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "ty",
+        "url": "https://docs.astral.sh/ty/",
+        "description": "A Python type checker from Astral. It found two real bugs in the projector code on its first run, which is a pretty good return for adding one tool.",
+        "platform": "Astral",
+        "type": "Tool",
+        "tags": ["Python", "Type Checking"],
+        "dateShared": "2026-12-19"
+    },
+    {
         "title": "Lean 4",
         "url": "https://lean-lang.org/",
         "description": "A functional programming language and proof assistant. You write code, then write theorems about that code, and a small kernel checks every proof. I am using it to formally verify the Warhammer 40k rules, without knowing any Lean going in.",
