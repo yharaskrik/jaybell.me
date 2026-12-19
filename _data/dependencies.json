@@ -5,7 +5,11 @@
         "description": "Richardson Dackam formalized all of Canadian federal law in Lean, 266,332 sections in English and French, and the Lean kernel found 2,854 cross-references that point nowhere. This is what got me wondering if I could do the same thing for the Warhammer rules.",
         "platform": "GitHub",
         "type": "Repo",
-        "tags": ["Lean", "Formal Verification", "Law"],
+        "tags": [
+            "Lean",
+            "Formal Verification",
+            "Law"
+        ],
         "dateShared": "2026-12-19",
         "author": "richardsondx"
     },
@@ -15,7 +19,10 @@
         "description": "A functional programming language and proof assistant. You write code, then write theorems about that code, and a small kernel checks every proof. I am using it to formally verify the Warhammer 40k rules, without knowing any Lean going in.",
         "platform": "Lean FRO",
         "type": "Language",
-        "tags": ["Lean", "Formal Verification"],
+        "tags": [
+            "Lean",
+            "Formal Verification"
+        ],
         "dateShared": "2026-12-19"
     },
     {
@@ -24,7 +31,11 @@
         "description": "The official introduction to writing proofs in Lean 4. The best place to start if, like me, you want to actually understand what your agent is writing.",
         "platform": "Lean FRO",
         "type": "Book",
-        "tags": ["Lean", "Formal Verification", "Learning"],
+        "tags": [
+            "Lean",
+            "Formal Verification",
+            "Learning"
+        ],
         "dateShared": "2026-12-19"
     },
     {
@@ -33,7 +44,10 @@
         "description": "An independent implementation of the Lean 4 kernel, written in Lean. Re-checking every exported theorem with a second kernel is a cheap way to trust a proof library more than a green build alone.",
         "platform": "GitHub",
         "type": "Tool",
-        "tags": ["Lean", "Verification"],
+        "tags": [
+            "Lean",
+            "Verification"
+        ],
         "dateShared": "2026-12-19",
         "author": "digama0"
     },
@@ -43,7 +57,11 @@
         "description": "Proof-carrying semantic verification for natural language. Lean verifies the reasoning, and Semantica checks the claims about the statements you reason from, which is exactly the gap when translating rules text into code.",
         "platform": "GitHub",
         "type": "Tool",
-        "tags": ["Lean", "Formal Verification", "AI"],
+        "tags": [
+            "Lean",
+            "Formal Verification",
+            "AI"
+        ],
         "dateShared": "2026-12-19",
         "author": "richardsondx"
     },
@@ -53,7 +71,11 @@
         "description": "A tiny 3D modeling, lighting and rendering engine built for AI agents. The agent writes a short script, Bob sends back checks (closed solid, holes, parts that almost touch), and you get STLs. It designed my projector housing.",
         "platform": "GitHub",
         "type": "Tool",
-        "tags": ["3D Printing", "CAD", "AI Agents"],
+        "tags": [
+            "3D Printing",
+            "CAD",
+            "AI Agents"
+        ],
         "dateShared": "2026-12-19"
     },
     {
@@ -62,7 +84,10 @@
         "description": "OpenCV's guide to ArUco fiducial markers. Four printed squares at the corners of a table are all you need to anchor a projection, no AI required.",
         "platform": "OpenCV",
         "type": "Docs",
-        "tags": ["Computer Vision", "OpenCV"],
+        "tags": [
+            "Computer Vision",
+            "OpenCV"
+        ],
         "dateShared": "2026-12-19"
     },
     {
@@ -71,16 +96,11 @@
         "description": "Run language models fully in the browser on WebGPU. Paired with a verified rules engine compiled to WebAssembly, it explains answers without any server or API key.",
         "platform": "GitHub",
         "type": "Library",
-        "tags": ["AI", "WebGPU", "Local-first"],
-        "dateShared": "2026-12-19"
-    },
-    {
-        "title": "Firecrawl",
-        "url": "https://www.firecrawl.dev/",
-        "description": "Web scraping and document parsing for agents. Its Fire-PDF parser keeps reading order and tables intact, which made turning Warhammer faction packs into structured data a lot less painful.",
-        "platform": "Firecrawl",
-        "type": "Tool",
-        "tags": ["Scraping", "PDF", "AI Agents"],
+        "tags": [
+            "AI",
+            "WebGPU",
+            "Local-first"
+        ],
         "dateShared": "2026-12-19"
     },
     {
@@ -89,7 +109,11 @@
         "description": "The official guide to writing resilient Playwright tests: test user-visible behavior, isolate tests, use locators and web-first assertions, and debug with the trace viewer. It was one of the sources behind my Angular test rebuild.",
         "platform": "Playwright",
         "type": "Docs",
-        "tags": ["Testing", "E2E", "Best Practices"],
+        "tags": [
+            "Testing",
+            "E2E",
+            "Best Practices"
+        ],
         "dateShared": "2026-12-06"
     },
     {
@@ -98,7 +122,11 @@
         "description": "RxDB's guide to using a reactive, local-first database in Angular, including the signals integration. Useful if you want offline-capable apps without hand-rolling the sync and state plumbing.",
         "platform": "RxDB",
         "type": "Guide",
-        "tags": ["Angular", "Signals", "Local-first"],
+        "tags": [
+            "Angular",
+            "Signals",
+            "Local-first"
+        ],
         "datePosted": "2023-06-16",
         "dateShared": "2026-12-06"
     },
@@ -108,7 +136,11 @@
         "description": "Matt Pocock's agent skill for planning and working through a large change one step at a time. It kept a multi-step, app-wide refactor on track for me in a single session without manual compaction.",
         "platform": "GitHub",
         "type": "Agent Skill",
-        "tags": ["AI", "Agent Skills", "Planning"],
+        "tags": [
+            "AI",
+            "Agent Skills",
+            "Planning"
+        ],
         "dateShared": "2026-12-06",
         "author": "mattpocock"
     },
@@ -118,7 +150,11 @@
         "description": "A survey of how companies handle incidents today, and what the best of them do differently. Worth reading before you write your next postmortem template.",
         "platform": "The Pragmatic Engineer",
         "type": "Article",
-        "tags": ["Engineering", "Incidents", "Process"],
+        "tags": [
+            "Engineering",
+            "Incidents",
+            "Process"
+        ],
         "dateShared": "2026-12-06",
         "author": "gergelyorosz"
     },
@@ -128,7 +164,11 @@
         "description": "Import .sql files straight into TypeScript, fully typed. Reylo infers types from your live database as you write, and the docs are a good read on how far you can push SQL-first type safety.",
         "platform": "Reylo",
         "type": "Tool",
-        "tags": ["TypeScript", "SQL", "Type Safety"],
+        "tags": [
+            "TypeScript",
+            "SQL",
+            "Type Safety"
+        ],
         "dateShared": "2026-12-06",
         "author": "colinhacks"
     },
@@ -138,7 +178,10 @@
         "description": "A pragmatic Angular testing cookbook - the companion resource to the Pragmatic Angular Testing course. Covers component testing, harnesses, mocks, and more, with a focus on fast, maintainable tests over dogmatic rules.",
         "platform": "Marmicode",
         "type": "Cookbook",
-        "tags": ["Angular", "Testing"],
+        "tags": [
+            "Angular",
+            "Testing"
+        ],
         "datePosted": "2024-01-01",
         "dateShared": "2026-08-03",
         "author": "yjaaidi"
@@ -149,7 +192,10 @@
         "description": "Artem's contributor page on EpicWeb - best practices and pragmatic automated testing guidance from the creator of Mock Service Worker.",
         "platform": "EpicWeb",
         "type": "Articles",
-        "tags": ["Testing", "Best Practices"],
+        "tags": [
+            "Testing",
+            "Best Practices"
+        ],
         "datePosted": "2024-01-01",
         "dateShared": "2026-08-03",
         "author": "kettanaito"
