@@ -41,5 +41,12 @@
         "website": "https://digama0.github.io/",
         "github": "https://github.com/digama0",
         "note": "Lean and Mathlib contributor, author of lean4lean"
+    },
+    "richardsondx": {
+        "name": "Richardson Dackam",
+        "website": "https://www.youtube.com/@codewithrich",
+        "twitter": "https://x.com/RichardsonDx",
+        "github": "https://github.com/richardsondx",
+        "note": "Formalizes real world rule systems in Lean, author of Semantica and Canadian Federal Law in Lean"
     }
 }
