@@ -233,7 +233,7 @@
         }
 
         .tweet {
-            @apply relative grid grid-cols-[40px_1fr] gap-3 px-5 pt-5 pb-1 transition-[background] duration-150;
+            @apply relative grid grid-cols-[40px_1fr] gap-3 px-5 pt-5 pb-1 transition-[background] duration-150 max-sm:grid-cols-[32px_1fr] max-sm:gap-2.5 max-sm:px-4;
         }
 
         .tweet:hover {
@@ -242,7 +242,7 @@
 
         /* Thread line joining each avatar to the next tweet */
         .tweet:not(:last-of-type):not(.tweet-quote)::before {
-            @apply bg-line absolute top-[68px] bottom-0 left-[39px] w-0.5 content-[''];
+            @apply bg-line absolute top-[68px] bottom-0 left-[39px] w-0.5 content-[''] max-sm:top-[60px] max-sm:left-[31px];
         }
 
         .tweet-overlay {
@@ -254,7 +254,7 @@
         }
 
         .tweet-avatar {
-            @apply my-0 size-10 rounded-full;
+            @apply my-0 size-10 rounded-full max-sm:size-8;
         }
 
         .tweet-body {
@@ -327,9 +327,19 @@
             @apply text-ink3 bg-surface2 font-mono text-[11px] tracking-wider uppercase;
         }
 
+        /* Keep right-aligned numbers like "824 / 1,000" on one line on small screens */
+        td[style*='right'] {
+            @apply whitespace-nowrap;
+        }
+
         .tag {
             @apply text-[10px];
         }
+    }
+
+    /* Long unbroken names (e.g. errorOnUnknownElements/errorOnUnknownProperties) wrap on small screens */
+    .github-title {
+        overflow-wrap: anywhere;
     }
 
     .github-title code {

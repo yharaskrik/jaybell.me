@@ -73,13 +73,14 @@
         <div class="mx-auto max-w-[860px] px-7 max-sm:px-5">
             <header>
                 <nav
-                    class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-[color-mix(in_srgb,var(--color-surface)_92%,transparent)] py-[22px] backdrop-blur-md"
+                    class="sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line bg-[color-mix(in_srgb,var(--color-surface)_92%,transparent)] py-[22px] backdrop-blur-md max-sm:py-4"
                     aria-label="Primary"
                 >
                     <a class="font-mono text-[13px] tracking-[0.02em] text-ink2 whitespace-nowrap hover:text-accent" href="/"
                         >jaybell<span class="text-accent">.</span>me</a
                     >
-                    <div class="flex items-center gap-6 max-sm:gap-3.5">
+                    {#- On small screens the links drop to their own row under the name and theme toggle #}
+                    <div class="ml-auto flex items-center gap-6 max-sm:order-last max-sm:ml-0 max-sm:w-full max-sm:flex-wrap max-sm:gap-x-4 max-sm:gap-y-2.5">
                         {%- for entry in collections.all | eleventyNavigation %}
                             <a
                                 class="-my-2 py-2 text-[13px] text-ink3 whitespace-nowrap hover:text-ink max-sm:text-xs {% if entry.url == page.url %}text-accent{% endif %}"
@@ -88,22 +89,22 @@
                                 >{{ entry.title }}</a
                             >
                         {%- endfor %}
-                        <button
-                            id="theme-toggle"
-                            class="-my-1.5 inline-flex cursor-pointer items-center gap-1.5 border border-line bg-transparent px-3 py-2.5 font-mono text-[11px] leading-none text-ink3 transition-[color,border-color,transform] duration-150 hover:text-ink hover:border-ink3 active:scale-[0.96]"
-                            type="button"
-                            aria-label="Toggle dark mode"
-                            aria-pressed="false"
-                        >
-                            <svg class="icon-sun hidden h-3 w-3 dark:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="4" />
-                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                            </svg>
-                            <svg class="icon-moon h-3 w-3 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                            </svg>
-                        </button>
                     </div>
+                    <button
+                        id="theme-toggle"
+                        class="-my-1.5 inline-flex cursor-pointer items-center gap-1.5 border border-line max-sm:ml-auto bg-transparent px-3 py-2.5 font-mono text-[11px] leading-none text-ink3 transition-[color,border-color,transform] duration-150 hover:text-ink hover:border-ink3 active:scale-[0.96]"
+                        type="button"
+                        aria-label="Toggle dark mode"
+                        aria-pressed="false"
+                    >
+                        <svg class="icon-sun hidden h-3 w-3 dark:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                        <svg class="icon-moon h-3 w-3 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
                 </nav>
             </header>
 
