@@ -32,7 +32,7 @@ don't have the hardware yet, so everything here runs against a simulator. This i
         <source src="/assets/video/projector-demo.mp4" type="video/mp4" />
         Your browser can't play this video.
     </video>
-    <figcaption>Simulated camera capture → OpenCV finds the anchors → perspective correction → terrain projected onto the mat.</figcaption>
+    <figcaption>Simulated camera capture → <a href="https://opencv.org/">OpenCV</a> finds the anchors → perspective correction → terrain projected onto the mat.</figcaption>
 </figure>
 
 ## How it works
@@ -95,7 +95,7 @@ It lives in an [Nx](https://nx.dev/) workspace next to my
 [Warhammer Update Log](/blog/2026-12-19-warhammer-update-log/) site. The server started out in [Go](https://go.dev/) (a nice 6.1 MB ARM64
 binary), but we ended up moving it to [Python](https://www.python.org/) so the device is just one language plus the web app. The pieces are:
 
-- Python and OpenCV on the Pi for the vision side (ArUco and [ChArUco](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) detection, lens calibration, homographies) and a
+- [Python](https://www.python.org/) and [OpenCV](https://opencv.org/) on the Pi for the vision side (ArUco and [ChArUco](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) detection, lens calibration, homographies) and a
   small Python server that serves the web app
 - A phone controller built with [SolidJS](https://www.solidjs.com/) 2 and a lot of [TanStack](https://tanstack.com/) (Start, Router, Query, Store,
   Form, Table, Pacer and Hotkeys), with [Kobalte](https://kobalte.dev/) for the UI components
