@@ -35,5 +35,11 @@
         "twitter": "https://x.com/colinhacks",
         "github": "https://github.com/colinhacks",
         "note": "Creator of Zod, now building Reylo"
+    },
+    "digama0": {
+        "name": "Mario Carneiro",
+        "website": "https://digama0.github.io/",
+        "github": "https://github.com/digama0",
+        "note": "Lean and Mathlib contributor, author of lean4lean"
     }
 }

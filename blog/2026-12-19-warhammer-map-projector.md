@@ -1,0 +1,220 @@
+---
+layout: post.njk
+title: Projecting Warhammer maps onto the table with a $22 computer
+description: Setting up Warhammer terrain from a PDF takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so we simulated all of it.
+date: 2026-12-19T11:00:00-08:00
+tags:
+    - warhammer
+    - opencv
+    - raspberry-pi
+    - hardware
+    - ai
+---
+
+If you have ever set up a game of Warhammer 40k from the Event Companion you know how it goes. Open the PDF, find the
+layout, measure 12" from this edge and 6" from that one, place a ruin, realize it's rotated the wrong way, measure
+again. It takes a while and everyone at the table ends up holding a tape measure.
+
+So this morning I asked an agent this:
+
+> If I want to build a little mini projector with an arduino or some other tiny computer that I could clip to a light
+> hanging above a table that we could then anchor the rectangle to on the table, then from our phones send the
+> warhammer map to it to project the outlines of the buildings/terrain, etc onto the table (by calculating based on
+> the 4 anchors), how would I do that, what hardware would I need, what software would we write?
+
+A few hours later I had a simulated prototype that works end to end, 3D printable housing files and a demo video. I
+don't have the hardware yet, so everything here runs against a simulator. This is the demo:
+
+<figure>
+    <video controls playsinline preload="metadata" poster="/assets/images/blog/projector/demo-poster.jpg">
+        <source src="/assets/video/projector-demo.mp4" type="video/mp4" />
+        Your browser can't play this video.
+    </video>
+    <figcaption>Simulated camera capture → OpenCV finds the anchors → perspective correction → terrain projected onto the mat.</figcaption>
+</figure>
+
+## How it works
+
+The table is a flat plane and the projector image is a flat plane. You can map any point on one plane to the other
+with a 3x3 matrix called a homography, and it only takes four matching points to work it out.
+
+So if you know:
+
+1. Four points on the table in inches (for example the corners of a 60" x 44" Strike Force board)
+2. Which projector pixels land on those four points
+
+then you can draw any map onto the table, even if the projector is hanging off to the side at an angle. Straight lines
+stay straight lines, so you don't even need to warp an image. You just transform the corners of each piece of terrain
+and draw lines between them.
+
+My first thought was that we would need AI to find the corners of the table. We don't. You print four ArUco markers
+(they look like little QR codes), tape them to the corners and OpenCV finds them in milliseconds, even in a dim room.
+
+The calibration goes like this:
+
+1. The camera finds the four printed markers, which gives camera pixels to table inches
+2. The projector shows its own markers and the camera finds those too, which gives camera pixels to projector pixels
+3. Put those together and you get table inches to projector pixels
+4. Draw the map
+
+<figure>
+    <img src="/assets/images/blog/projector/homography-steps.png" alt="Four panels: the camera capture, the detected ArUco markers, the board grid warped into the camera, and the layout mapped to projector pixels" loading="lazy" />
+    <figcaption>From the camera's view of the four markers to the layout in projector pixels. All simulated.</figcaption>
+</figure>
+
+## The hardware
+
+I started with a [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) because it is tiny
+and cheap. It's also a microcontroller with 520 KB of RAM and no video output, so the best it could do is a blocky
+640x480 signal. That wasn't going to work.
+
+I also looked at laser galvo projectors for a bit (two small mirrors that steer a laser to draw lines, which is pretty
+much exactly what I was picturing). The problem is they are Class 3B or 4 lasers, and I'm not hanging one of those
+over a table of people leaning in to measure things.
+
+So this is where we landed (it all had to be available in Canada):
+
+| Part      | What                                                              |   ~CAD |
+| --------- | ----------------------------------------------------------------- | -----: |
+| Computer  | Raspberry Pi Zero 2 W                                             |    $22 |
+| Projector | Magcubic HY300 mini projector (native 720p, short throw, HDMI in) | $55-80 |
+| Camera    | 160° OV5647 fisheye camera with the Pi Zero ribbon cable          |    $30 |
+| Extras    | Power supply, mini HDMI cable, heatsink, microSD                  |   ~$35 |
+
+That's about $140-170 CAD in total, and the Pi is the cheapest part.
+
+I asked about using a cheap projector tripod too, and the agent worked out that it wouldn't work. At its max height of
+45 cm the image would only be about 22" x 12.5", and to cover a 60" x 44" board the lens needs to be around 62.6" above
+the table. So I'll probably need a photography boom stand.
+
+## The software
+
+It lives in an [Nx](https://nx.dev/) workspace next to my
+[Warhammer Update Log](/blog/2026-12-19-warhammer-update-log/) site. The server started out in Go (a nice 6.1 MB ARM64
+binary), but we ended up moving it to Python so the device is just one language plus the web app. The pieces are:
+
+- Python and OpenCV on the Pi for the vision side (ArUco and ChArUco detection, lens calibration, homographies) and a
+  small Python server that serves the web app
+- A phone controller built with SolidJS 2 and a lot of [TanStack](https://tanstack.com/) (Start, Router, Query, Store,
+  Form, Table, Pacer and Hotkeys), with [Kobalte](https://kobalte.dev/) for the UI components
+- A shared design system in Nx libraries, so the controller and the Update Log look like they belong together
+
+Your phone connects straight to the Pi over its own Wi-Fi hotspot. I originally wanted to host the controller on
+Cloudflare, but an HTTPS page can't talk to `http://192.168.x.x` (mixed content), and a game table shouldn't depend on
+the store's internet anyway. To pair, the plan is for the projector to draw a QR code on the table when it boots, so you
+scan the one that is physically in front of you and always connect to the right box.
+
+<figure>
+    <img src="/assets/images/blog/projector/controller.png" alt="The phone controller with layer toggles for footprints, buildings, objectives and deployment zones" loading="lazy" style="max-width: 320px; margin-inline: auto; display: block" />
+    <figcaption>The phone controller. Layers, guide labels, calibration and the device settings are in side panels.</figcaption>
+</figure>
+
+The maps come right out of the Event Companion PDF. The importer found all 45 layouts, finds the board border on each
+one, rotates it to landscape and keeps the colours, icons, objectives and measurements. There is also a guide layer you
+can turn on with labels and arrows ("dense terrain", "this is component GH", "home objective") to help newer players
+see what goes where.
+
+<figure>
+    <img src="/assets/images/blog/projector/projected-layout.jpg" alt="A terrain layout warped into projector space, ready to be projected onto the table at an angle" loading="lazy" />
+    <figcaption>A layout warped into projector pixels for a projector mounted at an angle. Layout from the Games Workshop Event Companion.</figcaption>
+</figure>
+
+## Testing without the hardware
+
+Since I don't have any of the parts yet, the agent built a simulator. It's a virtual table where it can move the
+projector and camera around and add fisheye distortion, blur, JPEG compression, bad lighting, and someone's arm
+covering a marker.
+
+The first run did not go well, it only accepted 2 of 20 scenes. When the projector was higher up, its calibration
+markers landed on top of the printed ones and confused everything. Moving the projected markers inward and refining
+the corners got the next run to 26 of 30.
+
+Then it ran 1,000 scenes:
+
+| Metric                                  |      Result |
+| --------------------------------------- | ----------: |
+| Accepted calibrations                   | 824 / 1,000 |
+| Covered anchors correctly rejected      |   100 / 100 |
+| Mean error (accepted scenes)            |     0.98 mm |
+| Worst error (accepted scenes)           |     3.00 mm |
+| Accepted scenes outside the error limit |           0 |
+
+<figure>
+    <img src="/assets/images/blog/projector/calibration-sweep.png" alt="A histogram of the worst error per accepted scene, all under 3 mm, next to bars for accepted and rejected scenes" loading="lazy" />
+    <figcaption>Every accepted scene was well under the 6 mm limit. The 76 other rejections were scenes where a marker wasn't found.</figcaption>
+</figure>
+
+The last row matters more to me than the first. Rejecting a calibration is fine, you just move your arm and try again.
+Accepting a bad one means your ruins are in the wrong spot.
+
+I also wanted to know if a Pi Zero could actually keep up, so it ran everything in an ARM64 Docker container limited to
+roughly what a Pi has:
+
+|                      | 384 MB, 1 core | 256 MB, 0.5 core |
+| -------------------- | -------------: | ---------------: |
+| Initial calibration  |         254 ms |           938 ms |
+| Median map switch    |          77 ms |           116 ms |
+| Maps rendered        |        45 / 45 |          45 / 45 |
+| Out of memory errors |              0 |                0 |
+
+Docker can't fake the Pi's real CPU, heat or camera overhead (and my machine was busy with other things during this run,
+so the timings are a bit noisy), so this is more "probably fine" than "definitely fine", but it's a good sign.
+
+## The housing
+
+The camera and projector need to stay in the same spot relative to each other (that is what lets the calibration be
+automatic), so it needs a housing. I pointed the agent at [Bob](https://github.com/Bndrwe/bob), a small 3D modelling
+engine made for AI agents, and it wrote the parts as scripts like this:
+
+```text
+# One numeric unit = one STL millimetre.
+radius = 47.4 + 1
+depth = 11
+body = box(48,130,18,at=(0,-15,-9)) | bevel(vertical,3,3)
+ | cut(cyl(radius,140,axis=y,segs=192,at=(0,-15,-depth-radius)))
+# Strap tunnels 12 x 3 through both sides
+ | cut(box(54,12,3,at=(0,-41,-5)))
+ | cut(box(54,12,3,at=(0,41,-5)))
+```
+
+Bob returns checks the agent can read (is it a closed solid, do the bolt holes line up, do any parts overlap), so it
+fixed its own mistakes before giving me the STL files. At one point I asked "can you not find the schematics for the Pi
+and camera online?" and it went and found the official Pi Zero 2 W mechanical drawing and checked the mounting holes
+against it.
+
+![A 3D render of the printed saddle strapped to the cylindrical projector, holding the Pi Zero and the camera bracket](/assets/images/blog/projector/assembly.png)
+
+What it came up with is a saddle that straps around the projector with Velcro (so I don't have to take the projector
+apart), a platform for the Pi with a vented cover, an adjustable camera bracket and a small test print to check the
+curve before printing the whole thing.
+
+## Can it track units?
+
+Since there is a camera there anyway, I had to ask if it could track where my units are during the game. It's hard to
+find labelled photos of Warhammer games, so for the prototype we went with a simpler idea: models that move together
+are probably a unit. It takes a picture every couple of seconds, finds the bases, matches them between pictures and
+groups the ones that moved the same way (including a unit that pivots).
+
+![The Units panel in the controller showing 17 models grouped into 3 units, each circled on the simulated board](/assets/images/blog/projector/controller-units.png)
+
+In the simulated games it gets 17 of 20 exactly right, and it has never merged two different units together (the
+misses are when it drops one model on the edge of a unit that pivoted). It's hooked up all the way through to a Units
+panel on the phone. Whether it works on a real table with real lighting and people reaching over it, I have no idea yet.
+
+## What's next
+
+Pretty much everything that needs actual hardware:
+
+- Get the parts and print the housing
+- Calibrate the real fisheye camera (it has only been tested in the simulator so far)
+- See if a couple hundred lumens is bright enough on a real mat
+- Try unit tracking with real models (and real people leaning over the table)
+
+What I enjoyed most about this one was how far you can get before you even have the hardware. Between the simulator,
+the limited Docker container and the checks on the 3D models, there's a test waiting for every assumption. Part two
+will be finding out which ones were wrong.
+
+Related posts:
+
+- [I built a changelog for Warhammer 40k balance updates](/blog/2026-12-19-warhammer-update-log/)
+- [Can you formally verify Warhammer 40k? I am trying with Lean](/blog/2026-12-19-verifying-warhammer-in-lean/)

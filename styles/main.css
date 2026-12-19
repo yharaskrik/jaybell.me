@@ -165,6 +165,18 @@
             @apply mb-5 pl-6;
         }
 
+        ul {
+            @apply list-disc;
+        }
+
+        ol {
+            @apply list-decimal;
+        }
+
+        li::marker {
+            @apply text-accent;
+        }
+
         li {
             @apply mb-1.5;
         }
@@ -193,6 +205,28 @@
             @apply my-6 rounded-lg;
         }
 
+        img,
+        video {
+            @apply h-auto max-w-full;
+        }
+
+        video {
+            @apply border-line my-6 w-full rounded-lg border;
+        }
+
+        figure {
+            @apply my-8;
+        }
+
+        figure img,
+        figure video {
+            @apply my-0;
+        }
+
+        figcaption {
+            @apply text-ink3 mt-2.5 text-center font-mono text-[11px] leading-relaxed;
+        }
+
         table {
             @apply my-6 w-full border-collapse text-[13px];
         }
@@ -212,7 +246,7 @@
     }
 
     .github-title code {
-        @apply rounded bg-surface2 px-1.5 py-0.5 font-mono text-[0.8em] text-accent;
+        @apply bg-surface2 text-accent rounded px-1.5 py-0.5 font-mono text-[0.8em];
     }
 
     .github-title del {

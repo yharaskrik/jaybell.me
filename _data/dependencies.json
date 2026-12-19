@@ -1,25 +1,94 @@
 [
     {
-        "title": "Angular Testing Cookbook",
-        "url": "https://cookbook.marmicode.io/angular/testing",
-        "description": "A pragmatic Angular testing cookbook - the companion resource to the Pragmatic Angular Testing course. Covers component testing, harnesses, mocks, and more, with a focus on fast, maintainable tests over dogmatic rules.",
-        "platform": "Marmicode",
-        "type": "Cookbook",
-        "tags": ["Angular", "Testing"],
-        "datePosted": "2024-01-01",
-        "dateShared": "2026-08-03",
-        "author": "yjaaidi"
+        "title": "Lean 4",
+        "url": "https://lean-lang.org/",
+        "description": "A functional programming language and proof assistant. You write code, then write theorems about that code, and a small kernel checks every proof. I am using it to formally verify the Warhammer 40k rules, without knowing any Lean going in.",
+        "platform": "Lean FRO",
+        "type": "Language",
+        "tags": ["Lean", "Formal Verification"],
+        "dateShared": "2026-12-19"
     },
     {
-        "title": "EpicWeb - Artem Zakharchenko",
-        "url": "https://www.epicweb.dev/contributors/artem-zakharchenko",
-        "description": "Artem's contributor page on EpicWeb - best practices and pragmatic automated testing guidance from the creator of Mock Service Worker.",
-        "platform": "EpicWeb",
-        "type": "Articles",
-        "tags": ["Testing", "Best Practices"],
-        "datePosted": "2024-01-01",
-        "dateShared": "2026-08-03",
-        "author": "kettanaito"
+        "title": "Theorem Proving in Lean 4",
+        "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+        "description": "The official introduction to writing proofs in Lean 4. The best place to start if, like me, you want to actually understand what your agent is writing.",
+        "platform": "Lean FRO",
+        "type": "Book",
+        "tags": ["Lean", "Formal Verification", "Learning"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "lean4lean",
+        "url": "https://github.com/digama0/lean4lean",
+        "description": "An independent implementation of the Lean 4 kernel, written in Lean. Re-checking every exported theorem with a second kernel is a cheap way to trust a proof library more than a green build alone.",
+        "platform": "GitHub",
+        "type": "Tool",
+        "tags": ["Lean", "Verification"],
+        "dateShared": "2026-12-19",
+        "author": "digama0"
+    },
+    {
+        "title": "Semantica",
+        "url": "https://github.com/richardsondx/semantica",
+        "description": "Proof-carrying semantic verification for natural language. Lean verifies the reasoning, and Semantica checks the claims about the statements you reason from, which is exactly the gap when translating rules text into code.",
+        "platform": "GitHub",
+        "type": "Tool",
+        "tags": ["Lean", "Formal Verification", "AI"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Bob",
+        "url": "https://github.com/Bndrwe/bob",
+        "description": "A tiny 3D modeling, lighting and rendering engine built for AI agents. The agent writes a short script, Bob sends back checks (closed solid, holes, parts that almost touch), and you get STLs. It designed my projector housing.",
+        "platform": "GitHub",
+        "type": "Tool",
+        "tags": ["3D Printing", "CAD", "AI Agents"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Detection of ArUco Markers",
+        "url": "https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html",
+        "description": "OpenCV's guide to ArUco fiducial markers. Four printed squares at the corners of a table are all you need to anchor a projection, no AI required.",
+        "platform": "OpenCV",
+        "type": "Docs",
+        "tags": ["Computer Vision", "OpenCV"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "TanStack",
+        "url": "https://tanstack.com/",
+        "description": "Headless, framework-agnostic libraries for routing, data fetching, forms, tables, stores and more. The framework-agnostic cores made it possible to move to Solid 2 before every adapter caught up.",
+        "platform": "TanStack",
+        "type": "Libraries",
+        "tags": ["SolidJS", "Frontend"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Kobalte",
+        "url": "https://kobalte.dev/",
+        "description": "Accessible, unstyled UI components for SolidJS. Kobalte 2 works with Solid 2, so it handles the dialogs, popovers, sliders and checkboxes in my projector controller.",
+        "platform": "Kobalte",
+        "type": "Library",
+        "tags": ["SolidJS", "Accessibility", "Headless UI"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "WebLLM",
+        "url": "https://github.com/mlc-ai/web-llm",
+        "description": "Run language models fully in the browser on WebGPU. Paired with a verified rules engine compiled to WebAssembly, it explains answers without any server or API key.",
+        "platform": "GitHub",
+        "type": "Library",
+        "tags": ["AI", "WebGPU", "Local-first"],
+        "dateShared": "2026-12-19"
+    },
+    {
+        "title": "Firecrawl",
+        "url": "https://www.firecrawl.dev/",
+        "description": "Web scraping and document parsing for agents. Its Fire-PDF parser keeps reading order and tables intact, which made turning Warhammer faction packs into structured data a lot less painful.",
+        "platform": "Firecrawl",
+        "type": "Tool",
+        "tags": ["Scraping", "PDF", "AI Agents"],
+        "dateShared": "2026-12-19"
     },
     {
         "title": "Playwright Best Practices",
@@ -69,5 +138,27 @@
         "tags": ["TypeScript", "SQL", "Type Safety"],
         "dateShared": "2026-12-06",
         "author": "colinhacks"
+    },
+    {
+        "title": "Angular Testing Cookbook",
+        "url": "https://cookbook.marmicode.io/angular/testing",
+        "description": "A pragmatic Angular testing cookbook - the companion resource to the Pragmatic Angular Testing course. Covers component testing, harnesses, mocks, and more, with a focus on fast, maintainable tests over dogmatic rules.",
+        "platform": "Marmicode",
+        "type": "Cookbook",
+        "tags": ["Angular", "Testing"],
+        "datePosted": "2024-01-01",
+        "dateShared": "2026-08-03",
+        "author": "yjaaidi"
+    },
+    {
+        "title": "EpicWeb - Artem Zakharchenko",
+        "url": "https://www.epicweb.dev/contributors/artem-zakharchenko",
+        "description": "Artem's contributor page on EpicWeb - best practices and pragmatic automated testing guidance from the creator of Mock Service Worker.",
+        "platform": "EpicWeb",
+        "type": "Articles",
+        "tags": ["Testing", "Best Practices"],
+        "datePosted": "2024-01-01",
+        "dateShared": "2026-08-03",
+        "author": "kettanaito"
     }
 ]

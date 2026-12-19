@@ -17,7 +17,6 @@ layout: base.njk
     </header>
 
     <div class="prose-jay">{{ content | safe }}</div>
-
     {% if tags %}
         <div class="mt-2.5 flex flex-wrap gap-1.5">
             {% for tag in tags | filterTagList %}
