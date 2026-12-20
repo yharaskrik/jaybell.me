@@ -222,20 +222,28 @@ groups the ones that moved the same way (including a unit that pivots).
 
 Each unit gets outlined in the shape it forms. Every base gets a 0.6" buffer around it, and the models are joined to
 their neighbours so a spread out unit is still one shape. A line of five models ends up as a long thin outline (about
-12" x 2.4") and a unit in a crescent keeps its hollow, which I like a lot more than a circle.
+12" x 2.4") and a unit in a crescent keeps its hollow, which I like a lot more than a circle. A model that hasn't moved
+with anything else yet is treated as a unit of one and gets its own plain ring.
 
 <figure>
     <video controls playsinline preload="metadata" poster="/assets/images/blog/projector/units-tracking-poster.jpg">
         <source src="/assets/video/units-tracking.mp4" type="video/mp4" />
         Your browser can't play this video.
     </video>
-    <figcaption>Unit tracking in the simulator: place the army, then move units around and watch the outlines follow them.</figcaption>
+    <figcaption>Unit tracking in the simulator: 17 models start as 17 units of one, then merge into 3 units (plus one model on its own) as they move together.</figcaption>
 </figure>
 
-![The Units panel in the controller showing 17 models grouped into 3 units, each outlined in the shape it forms](/assets/images/blog/projector/controller-units.png)
+![The Units panel in the controller showing 17 models in 4 units, each outlined in the shape it forms with a buffer around the bases, and a model on its own with its own ring](/assets/images/blog/projector/controller-units.png)
 
-In the simulated games it gets 17 of 20 exactly right, and it has never merged two different units together (the
-misses are when it drops one model on the edge of a unit that pivoted). It's hooked up all the way through to a Units
+The camera isn't in the same spot as the projector, but that mostly takes care of itself. The calibration already maps
+camera pixels onto the table, so the offset and tilt between the two are handled for anything sitting on the table.
+Models aren't flat though, and the camera sees the top of a model shifted away from its base. So it now works out where
+the camera is from the calibration and pulls each model back toward its base. In the simulator that took the average
+position error from 0.23" down to 0.08".
+
+With flat bases in the simulator it gets the unit sizes exactly right in 10 of 12 games. With models that have some
+height it drops to 7 of 12, and the misses are all in the tight cluster of eight models where it merges or splits one.
+The height it assumes for a model (0.8") is a guess that I'll need to measure on the real thing. It's hooked up all the way through to a Units
 panel on the phone. Whether it works on a real table with real lighting and people reaching over it, I have no idea yet.
 
 ## What's next
