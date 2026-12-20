@@ -91,7 +91,7 @@ is at least double the Strength. Not just for the cases we checked, for all of t
 | First matching row         | 5+                  | Wound       |
 | Most specific matching row | 6+                  | Fail        |
 
-Everyone plays it as the more specific row (6+), and that's the right call. But Lean doesn't know what is "obvious",
+Now, everyone knows the correct one is the more specific row (6+). But Lean doesn't know what is "obvious",
 so every ambiguity has to be written down. The project keeps both readings and proves exactly where they differ, and
 that ended up being the pattern for the whole thing.
 
