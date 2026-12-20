@@ -29,3 +29,7 @@
 ## Nx caching
 
 - NEVER pass `--skip-nx-cache` (or `--skipNxCache`). Rely on Nx's automatic caching — it invalidates correctly on input changes. Run tasks plainly (`pnpm nx run jaybellme:build`) and let Nx decide what to re-run.
+
+## Blog posts
+
+- Write every blog post in the first person singular ("I", "my", "me"), never the collective "we", "our" or "us", even when describing work done with agents or tools. Quoted text (like a prompt I wrote) stays as it was written.

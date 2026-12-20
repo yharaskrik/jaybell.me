@@ -117,7 +117,7 @@ because I started building a [tabletop projector](/blog/2026-12-19-warhammer-map
 to look the same.
 
 When the next balance update comes out the plan is to update four values in a config file and re-run the pipeline. I'm
-sure Games Workshop will find a new way to format a PDF and break something, but we will see.
+sure Games Workshop will find a new way to format a PDF and break something, but I'll find out.
 
 If you play 40k, check it out at [warhammer.evermind.sh](https://warhammer.evermind.sh/) and let me know if anything is
 broken or missing.

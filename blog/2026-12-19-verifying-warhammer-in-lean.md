@@ -83,7 +83,7 @@ theorem disagreement_iff (s t : Nat) (hs : 0 < s) :
 ```
 
 That theorem says that for every positive Strength, the two readings give a different answer exactly when Toughness
-is at least double the Strength. Not just for the cases we checked, for all of them, and the proof is three lines
+is at least double the Strength. Not just for the cases I checked, for all of them, and the proof is three lines
 ([`omega`](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#omega) is a built in decision procedure for integer arithmetic, I did not know that was a thing).
 
 | Reading                    | Needed for S4 vs T8 | A roll of 5 |
@@ -162,7 +162,7 @@ A build passing isn't the same as it being right, so the agent added a few more 
    and find the exact case where they disagree.
 
 The big caveat (and the project is very clear about this) is that a passing proof only shows that the results follow
-from how we encoded the rules. It doesn't show that the encoding matches what the book says. Turning English rules into
+from how I encoded the rules. It doesn't show that the encoding matches what the book says. Turning English rules into
 Lean is still the hard part, and that part needs a person reading the source.
 
 ## Where it is at

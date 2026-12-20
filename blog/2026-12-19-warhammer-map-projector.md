@@ -1,7 +1,7 @@
 ---
 layout: post.njk
 title: Projecting Warhammer maps onto the table with a $22 computer
-description: Setting up Warhammer terrain from a layout on your phone takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so we simulated all of it.
+description: Setting up Warhammer terrain from a layout on your phone takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so I simulated all of it.
 date: 2026-12-19T11:00:00-08:00
 series: warhammer-projector
 tags:
@@ -12,8 +12,8 @@ tags:
     - ai
 ---
 
-If you have ever set up a game of [Warhammer 40k](https://warhammer40000.com/) you know how it goes. Sometimes we use a layout from the [Event
-Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) PDF and sometimes we use the [War Journal](https://www.warhammer-community.com/en-gb/articles/dv1aslrr/new40k-new-app-for-a-new-edition/) setup in the 40k app, but either way it's the same thing. Pinch to
+If you have ever set up a game of [Warhammer 40k](https://warhammer40000.com/) you know how it goes. Sometimes I use a layout from the [Event
+Companion](https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/) PDF and sometimes I use the [War Journal](https://www.warhammer-community.com/en-gb/articles/dv1aslrr/new40k-new-app-for-a-new-edition/) setup in the 40k app, but either way it's the same thing. Pinch to
 zoom in on someone's phone to find the layout, measure 12" from this edge and 6" from that one, place a ruin, talk about
 whether that's the right ruin and if it's rotated the right way, then measure again. It takes a while and everyone at
 the table ends up holding a tape measure.
@@ -50,7 +50,7 @@ then you can draw any map onto the table, even if the projector is hanging off t
 stay straight lines, so you don't even need to warp an image. You just transform the corners of each piece of terrain
 and draw lines between them.
 
-My first thought was that we would need AI to find the corners of the table. We don't. You print four [ArUco markers](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html)
+My first thought was that I would need AI to find the corners of the table. I don't. You print four [ArUco markers](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html)
 (they look like little QR codes), tape them to the corners and [OpenCV](https://opencv.org/) finds them in milliseconds, even in a dim room.
 
 The calibration goes like this:
@@ -75,7 +75,7 @@ I also looked at laser galvo projectors for a bit (two small mirrors that steer 
 much exactly what I was picturing). The problem is they are Class 3B or 4 lasers, and I'm not hanging one of those
 over a table of people leaning in to measure things.
 
-So this is where we landed (it all had to be available in Canada):
+So this is where I landed (it all had to be available in Canada):
 
 | Part      | What                                                                                                                          |   ~CAD |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------- | -----: |
@@ -94,7 +94,7 @@ the table. So I'll probably need a photography boom stand.
 
 It lives in an [Nx](https://nx.dev/) workspace next to my
 [Warhammer Update Log](/blog/2026-12-19-warhammer-update-log/) site. The server started out in [Go](https://go.dev/) (a nice 6.1 MB ARM64
-binary), but we ended up moving it to [Python](https://www.python.org/) so the device is just one language plus the web app. The pieces are:
+binary), but I ended up moving it to [Python](https://www.python.org/) so the device is just one language plus the web app. The pieces are:
 
 - [Python](https://www.python.org/) and [OpenCV](https://opencv.org/) on the Pi for the vision side (ArUco and [ChArUco](https://docs.opencv.org/4.x/df/d4a/tutorial_charuco_detection.html) detection, lens calibration, homographies) and a
   small Python server that serves the web app
@@ -167,7 +167,7 @@ These numbers are from a run on 19 December while my machine was busy with other
 Docker also can't fake the Pi's real CPU, heat or camera overhead, so this is more "probably fine" than "definitely
 fine", but it's a good sign.
 
-We also ran this before and after moving the server from Go to Python. I assumed one Python process would use less
+I also ran this before and after moving the server from Go to Python. I assumed one Python process would use less
 memory than two, and it didn't. Peak memory went up a bit (366 to 374 MiB against 353 MiB for Go at 384 MiB), and most
 of that came from other engine changes, not the server. Map switching was about the same, 76 to 95 ms against 80 ms
 for Go at 384 MiB and 122 ms against 193 ms at 256 MiB. So it was a wash, and I'm fine with that for one less language
@@ -217,7 +217,7 @@ curve before printing the whole thing.
 ## Can it track units?
 
 Since there is a camera there anyway, I had to ask if it could track where my units are during the game. It's hard to
-find labelled photos of Warhammer games, so for the prototype we went with a simpler idea: models that move together
+find labelled photos of Warhammer games, so for the prototype I went with a simpler idea: models that move together
 are probably a unit. It takes a picture every couple of seconds, finds the bases, matches them between pictures and
 groups the ones that moved the same way (including a unit that pivots).
 
