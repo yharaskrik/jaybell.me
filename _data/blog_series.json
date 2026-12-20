@@ -1,0 +1,6 @@
+{
+    "warhammer-projector": {
+        "title": "Building a Warhammer map projector",
+        "description": "A small projector that draws Warhammer terrain layouts onto the table and tries to track units, built and tested before the hardware showed up."
+    }
+}

@@ -86,12 +86,58 @@ export default async function (eleventyConfig) {
     // Compiled CSS (gitignored intermediate output from the `css` script)
     eleventyConfig.addPassthroughCopy({ gen: 'css' });
 
+    // Drafts (`draft: true`) are skipped entirely unless BUILD_DRAFTS=true, so they never deploy.
+    eleventyConfig.addPreprocessor('drafts', '*', (data) => {
+        if (data.draft && process.env.BUILD_DRAFTS !== 'true') return false;
+    });
+
     // Collections
     eleventyConfig.addCollection('posts', function (collectionApi) {
         return collectionApi
             .getFilteredByGlob('blog/*.md')
             .filter((item) => !item.data.draft)
             .reverse();
+    });
+
+    // Series: posts that share a `series` slug in their front matter, oldest first.
+    // The series title and description live in _data/blog_series.json. A series only shows
+    // up once it has two published parts (drafts count only when BUILD_DRAFTS=true).
+    const seriesMeta = (slug) => {
+        const all = JSON.parse(readFileSync('_data/blog_series.json', 'utf8'));
+        return { slug, title: slug, description: '', ...all[slug] };
+    };
+    const seriesGroups = (posts) => {
+        const bySlug = new Map();
+        for (const post of posts) {
+            if (!post.data.series) continue;
+            if (!bySlug.has(post.data.series)) bySlug.set(post.data.series, []);
+            bySlug.get(post.data.series).push(post);
+        }
+        return [...bySlug]
+            .map(([slug, parts]) => ({
+                ...seriesMeta(slug),
+                url: `/blog/series/${slug}/`,
+                parts: parts.sort((a, b) => a.date - b.date),
+            }))
+            .filter((group) => group.parts.length > 1)
+            .sort((a, b) => b.parts.at(-1).date - a.parts.at(-1).date);
+    };
+    eleventyConfig.addCollection('series', (collectionApi) =>
+        seriesGroups(collectionApi.getFilteredByGlob('blog/*.md'))
+    );
+    // Where a post sits in its series: { series, parts, index, previous, next }, or null.
+    eleventyConfig.addFilter('seriesFor', (groups, slug, url) => {
+        const group = (groups || []).find((g) => g.slug === slug);
+        if (!group) return null;
+        const index = group.parts.findIndex((part) => part.url === url);
+        if (index === -1) return null;
+        return {
+            series: group,
+            parts: group.parts,
+            index,
+            previous: group.parts[index - 1],
+            next: group.parts[index + 1],
+        };
     });
 
     // Date filters (accept JS Date or ISO string)
@@ -155,6 +201,7 @@ export default async function (eleventyConfig) {
             description: post.data.description || '',
             type: 'post',
             site: 'jaybell.me',
+            series: post.data.series || '',
             isExternal: false,
         }));
 

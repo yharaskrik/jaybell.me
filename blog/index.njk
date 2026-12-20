@@ -15,6 +15,32 @@ eleventyNavigation:
         </p>
     </div>
 
+    {% if collections.series.length %}
+        <div class="mb-12" data-reveal>
+            <div class="flex items-baseline gap-4 pb-4">
+                <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-ink3">Series</span>
+                <div class="h-px flex-1 bg-line"></div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+                {% for group in collections.series %}
+                    <a
+                        class="group flex flex-wrap items-center justify-between gap-6 border border-line border-l-[3px] border-l-accent bg-surface p-[22px_26px] text-inherit no-underline transition-[background,border-color] duration-150 hover:bg-surface2 hover:border-ink3"
+                        href="{{ group.url }}"
+                    >
+                        <div>
+                            <div class="mb-2 font-mono text-[10px] uppercase tracking-[0.08em] text-accent">{{ group.parts.length }} parts</div>
+                            <div class="mb-1.5 max-w-[520px] font-display text-[clamp(18px,3vw,22px)] leading-[1.2] text-ink">{{ group.title }}</div>
+                            {% if group.description %}
+                                <div class="max-w-[520px] text-[13px] leading-[1.55] text-ink3">{{ group.description }}</div>
+                            {% endif %}
+                        </div>
+                        <span class="flex-shrink-0 font-mono text-xs tracking-[0.04em] text-accent transition-[transform,color] duration-150 group-hover:translate-x-1">View series →</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
     {% set stream = collections.posts | mergeStream(advocu_activities | gdePosts) %}
     {% if stream.length %}
         <div class="flex flex-col border-t border-line">
@@ -29,6 +55,10 @@ eleventyNavigation:
                             {% endif %}
                             <div class="mt-2.5 flex flex-wrap gap-1.5">
                                 <span class="pill">{{ item.site }}</span>
+                                {% set inSeries = collections.series | seriesFor(item.series, item.url) if item.series %}
+                                {% if inSeries %}
+                                    <span class="pill">Part {{ inSeries.index + 1 }} of {{ inSeries.parts.length }} · {{ inSeries.series.title }}</span>
+                                {% endif %}
                             </div>
                         </a>
                     </div>

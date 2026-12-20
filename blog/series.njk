@@ -1,0 +1,43 @@
+---
+layout: base.njk
+pagination:
+    data: collections.series
+    size: 1
+    alias: group
+    addAllPagesToCollections: false
+eleventyExcludeFromCollections: true
+permalink: '/blog/series/{{ group.slug }}/'
+eleventyComputed:
+    title: '{{ group.title }}'
+    description: '{{ group.description }}'
+---
+
+<section class="py-14 pb-[72px]">
+    <div class="animate-rise">
+        <a class="mb-6 inline-block font-mono text-[11px] tracking-[0.04em] text-ink3 hover:text-accent" href="/blog/">← Blog</a>
+        <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-accent">Series · {{ group.parts.length }} parts</p>
+        <h1 class="mb-3 font-display text-[clamp(30px,5vw,42px)] tracking-tight text-ink">{{ group.title }}</h1>
+        {% if group.description %}
+            <p class="mb-10 max-w-[560px] text-base leading-[1.65] text-ink2">{{ group.description }}</p>
+        {% endif %}
+    </div>
+
+    <ol class="flex flex-col border-t border-line">
+        {% for part in group.parts %}
+            <li class="group grid grid-cols-[120px_1fr] items-baseline gap-6 border-b border-line py-[22px] max-sm:grid-cols-1 max-sm:gap-1.5 transition-[background,border-color] duration-150 hover:bg-surface2 hover:border-ink3 max-sm:px-3 max-sm:-mx-3" data-reveal>
+                <div class="font-mono text-[11px] text-ink3">
+                    <span class="text-accent">Part {{ loop.index }}</span>
+                    <time class="block max-sm:inline max-sm:before:content-['·_']" datetime="{{ part.date | htmlDateString }}">{{ part.date | readableDate }}</time>
+                </div>
+                <a class="block text-inherit no-underline" href="{{ part.url }}">
+                    <div class="font-display text-xl text-ink group-hover:text-accent">
+                        {{ part.data.title }}{% if part.data.draft %} <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink3">(draft)</span>{% endif %}
+                    </div>
+                    {% if part.data.description %}
+                        <p class="mt-1.5 text-[13px] leading-[1.55] text-ink2">{{ part.data.description }}</p>
+                    {% endif %}
+                </a>
+            </li>
+        {% endfor %}
+    </ol>
+</section>

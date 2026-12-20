@@ -16,6 +16,34 @@ layout: base.njk
         {% endif %}
     </header>
 
+    {% set inSeries = collections.series | seriesFor(series, page.url) %}
+    {% if inSeries %}
+        <aside class="animate-rise mb-12 border border-line border-l-[3px] border-l-accent bg-surface p-[22px_26px] max-sm:p-[18px_20px]" aria-label="Series">
+            <p class="mb-2 font-mono text-[10px] uppercase tracking-[0.08em] text-accent">Series · Part {{ inSeries.index + 1 }} of {{ inSeries.parts.length }}</p>
+            <a class="group inline-flex items-baseline gap-2 font-display text-xl leading-[1.25] text-ink no-underline hover:text-accent" href="{{ inSeries.series.url }}">
+                {{ inSeries.series.title }}
+                <span class="font-mono text-xs text-accent transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            </a>
+            <ol class="mt-4 flex flex-col border-t border-line">
+                {% for part in inSeries.parts %}
+                    <li class="border-b border-line last:border-b-0">
+                        {% if loop.index0 == inSeries.index %}
+                            <span class="grid grid-cols-[28px_1fr] gap-3 py-2.5 text-[14px] leading-[1.45] text-ink" aria-current="page">
+                                <span class="font-mono text-[11px] text-accent">{{ loop.index }}</span>
+                                <span>{{ part.data.title }} <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink3">(you are here)</span></span>
+                            </span>
+                        {% else %}
+                            <a class="group grid grid-cols-[28px_1fr] gap-3 py-2.5 text-[14px] leading-[1.45] text-ink2 no-underline transition-colors duration-150 hover:text-accent" href="{{ part.url }}">
+                                <span class="font-mono text-[11px] text-ink3 group-hover:text-accent">{{ loop.index }}</span>
+                                <span>{{ part.data.title }}{% if part.data.draft %} <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink3">(draft)</span>{% endif %}</span>
+                            </a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ol>
+        </aside>
+    {% endif %}
+
     <div class="prose-jay">{{ content | safe }}</div>
     {% if tags %}
         <div class="mt-2.5 flex flex-wrap gap-1.5">
@@ -23,6 +51,19 @@ layout: base.njk
                 <span class="pill text-[9px]">#{{ tag }}</span>
             {% endfor %}
         </div>
+    {% endif %}
+
+    {% if inSeries and inSeries.next %}
+        <a
+            class="group mt-12 flex flex-wrap items-center justify-between gap-6 border border-line border-l-[3px] border-l-accent bg-surface p-[22px_26px] text-inherit no-underline transition-[background,border-color] duration-150 hover:bg-surface2 hover:border-ink3"
+            href="{{ inSeries.next.url }}"
+        >
+            <div>
+                <div class="mb-2 font-mono text-[10px] uppercase tracking-[0.08em] text-accent">Next in {{ inSeries.series.title }} · Part {{ inSeries.index + 2 }}</div>
+                <div class="max-w-[520px] font-display text-[clamp(18px,3vw,22px)] leading-[1.2] text-ink">{{ inSeries.next.data.title }}</div>
+            </div>
+            <span class="flex-shrink-0 font-mono text-xs tracking-[0.04em] text-accent transition-[transform,color] duration-150 group-hover:translate-x-1">Read →</span>
+        </a>
     {% endif %}
 
     <nav class="mt-14 flex justify-between gap-6 border-t border-line pt-6 font-mono text-xs">
