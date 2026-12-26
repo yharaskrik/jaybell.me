@@ -45,8 +45,7 @@ The codes are the labels in the images further down.
 I gave the photos to an agent and asked it to start testing object detection with [OpenCV](https://opencv.org/). The
 session ran from 1:47 pm to about 3:00 pm. In that time it got to 15 of the 20 moves in the game, my friend caught its
 worst mistake, and it rendered the game in [Blender](https://www.blender.org/) with the outlines the assembly would
-project around each unit. When I showed my friends the first result, the one who took the photos said "It tracks it so
-easily that's mega cool".
+project around each unit.
 
 ## Two photos and no metadata
 
@@ -320,22 +319,17 @@ light would land on top of the plates. Light landing on taller terrain, like rui
 
 ## Collecting real data
 
-When I shared the first result, another friend asked how good a camera it would need and whether it would run on a
-Pi. The plan is a [Raspberry Pi Camera Module 3](https://www.raspberrypi.com/products/camera-module-3/) on a
-[Raspberry Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/). I have the parts list. The STLs
-still need designing, but we can put a prototype together to test before the housing is done.
+I don't have the hardware yet, so until I do, the next data will come from my own Logitech webcam (the one I stream
+with) and more phone photos, this time of a real game:
 
-Once it's on the table, this is how I want to collect data:
-
-- **Webcam snapshots:** the fixed camera takes a picture every few seconds through a whole game, starting with the
-  empty board.
+- **Webcam snapshots:** the webcam takes a picture every few seconds through a whole game, starting with the empty
+  board.
 - **Audio transcripts:** the players describe what's happening ("Logan charges the Silent King"), which gives each
   snapshot context that the labels can come from.
 - **Army lists:** both lists loaded before the game, so every unit's model count and base sizes are known.
 - **A real game:** full 2,000 point armies played start to finish, instead of a few units moved by hand.
 
-This test was ten units, eight photos and a phone. The next one needs to be a full game seen from above the table, which
-means building the assembly.
+This test was ten units, eight photos and a phone. The next one is a full game.
 
 Related posts:
 
