@@ -1,7 +1,7 @@
 ---
 layout: post.njk
 title: Finding what moved in phone photos of a staged Warhammer game
-description: The first time my unit tracking ran on real models. A friend staged a small game and photographed each turn, and an agent found 15 of the 20 moves with OpenCV, then replayed the game in Blender with the outlines the assembly would project.
+description: The first time my unit tracking ran on real models. A friend staged a small game and photographed each turn, and an agent found 14 of the 20 moves with OpenCV, then replayed the game in Blender with the outlines the assembly would project.
 date: 2026-12-26T16:00:00-08:00
 series: warhammer-projector
 tags:
@@ -42,18 +42,18 @@ The codes are the labels in the images further down.
 </figure>
 
 I gave the photos to an agent and asked it to start testing object detection with [OpenCV](https://opencv.org/). The
-session ran from 1:47 pm to about 3:00 pm. In that time it got to 15 of the 20 moves in the game, my friend caught its
+session ran from 1:47 pm to about 3:00 pm. In that time it got to 14 of the 20 moves in the game, my friend caught its
 worst mistake, and it rendered the game in [Blender](https://www.blender.org/) with the outlines the assembly would
 project around each unit.
 
-## Two photos and no metadata
+## The photos
 
-The first two photos were taken one after the other, with some units moved in between. I asked the agent to read the
-metadata first, hoping for the camera, lens and time. There wasn't any. The attachments arrived resized to 2000 x 1500
-with the EXIF data stripped, so the order had to come from the file numbers.
+The photos are 5712 x 4284 from an iPhone 17e (a 4.2 mm f/1.64 lens, 26 mm equivalent, 1/60 s at ISO 250). The EXIF
+capture times put them in order, from 1:38:50 pm to 1:58:10 pm: 141 seconds between the first two, 12 minutes before
+the third, and about a minute between each of the rest.
 
-The tracker from the earlier posts didn't apply either. It assumes a camera fixed above the table and a photo of the
-empty board to compare against. Here every photo is from a slightly different spot, there is no empty board, and the
+The tracker from the earlier posts doesn't apply here. It assumes a camera fixed above the table and a photo of the
+empty board to compare against. Every photo is from a slightly different spot, there is no empty board, and the
 terrain is tall enough to look different from every angle.
 
 That's a problem with hand-held photos, not with the plan. The camera on the assembly will be mounted and won't move,
@@ -74,12 +74,14 @@ On the first pair it went like this:
 1. **Line the photos up on the mat.** [SIFT](https://docs.opencv.org/4.x/da/df5/tutorial_py_sift_intro.html) finds up
    to 8,000 distinctive points in each photo, a
    [ratio test](https://docs.opencv.org/4.x/dc/dc3/tutorial_py_matcher.html) drops the ambiguous matches, and
-   [MAGSAC](https://docs.opencv.org/4.x/de/d3e/tutorial_usac.html) fits a homography to the rest. 1,806 of the 2,522
-   matches agreed with it.
+   [MAGSAC](https://docs.opencv.org/4.x/de/d3e/tutorial_usac.html) fits a homography to the rest. Matching runs on a
+   2400 px copy of each photo, and the result is scaled back up. On the first pair, 1,611 of the 2,499 matches agreed
+   with it.
 2. **Warp to a top-down board.** The agent picked the four board corners by eye in the first photo, and they map both
    photos onto a 60" x 44" board at 20 pixels to the inch. On the assembly this will be the printed corner markers from
    the first post, found with plain computer vision. I'm only using an LLM's vision to help prototype and check the
-   results.
+   results. Each 24 MP photo is area-averaged before the warp. Warping it straight down turns the mat's texture into
+   noise that differs between photos, and the score drops to 11 of 20 with 5 false.
 3. **Compare colours.** The difference in [Lab](https://en.wikipedia.org/wiki/CIELAB_color_space) colour finds the
    models that moved, and every terrain edge just as strongly.
 4. **Throw away thin edges.** Parallax along a wall shows up as a thin sliver, and a unit seen from above is a compact
@@ -106,8 +108,8 @@ On the first pair it went like this:
 I had only given the agent the Necron units to start with, as a first test. On the first pair it found six units that
 moved and paired each one correctly. Three were Necrons. The other three were Space Wolves, which it identified by
 looking at the photos. The three Necron units that stayed put didn't show up at all. The one false change was a dark
-crate the Wraiths had been standing in front of. When they moved the crate came into view, and the darker-wins rule
-gave it to the wrong photo.
+crate the Wraiths had been standing in front of. When they moved the crate came into view, and the darker-wins rule gave
+it to the wrong photo.
 
 <figure>
     <img src="/assets/images/blog/projector-photos/first-pair-moves.jpg" alt="Two top-down board views side by side. On the left, red boxes mark where six units were. On the right, blue boxes mark where they arrived, joined by yellow arrows labelled with each move's length, from 5.4 to 14.9 inches" loading="lazy" />
@@ -120,37 +122,36 @@ short model but 1 to 2 inches off for a tall one, because the top-down warp make
 ## Eight photos and a scorer
 
 Next I sent all eight photos, turns 2 to 5, along with the Space Wolves list. Every photo was registered onto the first.
-The later photos were harder to line up (as few as 489 matches agreed, against 1,806 for the first pair), but it was
-enough every time.
+The later photos were harder to line up (as few as 466 of 874 matches agreed, against 1,611 for the first pair), but it
+was enough every time.
 
 To tune anything I needed labels, and there is no measured ground truth here. The agent read every unit's position in
-every photo by eye from the top-down views and checked it against the original photos, to about 2 inches. Then it wrote
-a scorer: a labelled move counts as found when the detector has a move that starts and ends within 4 inches of it.
+every photo by eye from the top-down views and checked it against the full photos, to about half an inch for a single
+model and 1 to 2 inches for a spread-out unit. Then it wrote a scorer: a labelled move counts as found when the detector
+has a move that starts and ends within 4 inches of it.
 
 How each change scored, as moves found out of the labelled moves, and false moves:
 
-| Change                                                  |         Found |  False moves |
-| ------------------------------------------------------- | ------------: | -----------: |
-| Darker photo wins, try every possible pairing           |       12 / 21 |           24 |
-| Median of all eight photos as the background            |        8 / 21 | not recorded |
-| Optical flow one way, up to 2"                          |        9 / 21 |            9 |
-| Optical flow both ways, up to 3"                        |       15 / 21 |            7 |
-| Group models that move together, distance cost, relabel |       15 / 20 |            3 |
-| Grid search over the settings                           | 13 to 15 / 20 |       2 to 3 |
-| Cap a single move at 24"                                |   **15 / 20** |        **2** |
+| Change                                         |       Found | False moves |
+| ---------------------------------------------- | ----------: | ----------: |
+| Darker photo wins                              |     13 / 20 |          17 |
+| Median of all eight photos as the background   |     12 / 20 |          20 |
+| Optical flow one way, up to 2"                 |     13 / 20 |           9 |
+| Optical flow both ways, up to 3"               |     13 / 20 |           7 |
+| Group models that move together, distance cost |     14 / 20 |           3 |
+| Cap a single move at 24"                       | **14 / 20** |       **2** |
 
-The first version found just over half the moves, with 24 false ones. Most of those were parallax. Between two photos
-from different spots every ruin edge shifts a little, and the darker-wins rule turned those edges into units.
+The first version found 13 of the 20 moves, with 17 false ones. Most of those were parallax. Between two photos from
+different spots every ruin edge shifts a little, and the darker-wins rule turned those edges into units.
 
 A median of all eight photos sounded like a way to get the empty board I didn't have, and it made things worse. A unit
 that only moves once or twice spends most of the game in one spot, so it becomes part of the background.
 
 Parallax is a short shift, so [optical flow](https://en.wikipedia.org/wiki/Optical_flow) limited to a couple of inches
 can explain it. [DIS optical flow](https://docs.opencv.org/4.x/de/d4f/classcv_1_1DISOpticalFlow.html) in one direction
-cut the false moves from 24 to 9, but it also erased small arrivals like the Scarab swarms, because warping one view to
-look like the other borrows the mat around a small model. Running it both ways fixed that. A patch is a "before" patch
-if the flow from the second photo can't explain it, and an "after" patch if the flow from the first one can't. That
-also decides which photo a patch belongs to, so the darker-wins rule went away.
+cut the false moves from 17 to 9, and running it both ways cut them to 7. A patch is a "before" patch if the flow from
+the second photo can't explain it, and an "after" patch if the flow from the first one can't. That also decides which
+photo a patch belongs to, so the darker-wins rule went away.
 
 Other things changed along the way:
 
@@ -161,15 +162,42 @@ Other things changed along the way:
   the two patches' colour histograms, plus a penalty for different sizes and a little for each inch between them. Pairs
   that cost more than 1.2 are rejected, and pairs less than 3" apart are the same model seen from a different angle.
 - **Units:** moves that start together and move alike are merged into one unit move, and moves are linked across the
-  whole game into units by position. It ended up with 10 units, and 9 of them match a labelled unit.
+  whole game into units by position. It ended up with 9 units, and 8 of them match a labelled unit at most of their
+  points.
 - **Position:** a patch's position became the average of the 2" band nearest the camera, where the base meets the mat,
   instead of the very edge.
-- **Labels:** the agent had put the Wraiths at the top of their smear instead of on their bases. Fixing that is why the
-  total drops from 21 to 20.
 
-A grid search over the flow distance, the sliver width, clustering, the distance caps, the minimum move and the
-distance cost never got past 15. Clustering nearby patches, re-linking tracks by colour (worse at every threshold) and
-SIFT matching between patches didn't help either.
+A grid search over 108 combinations of the flow distance, the sliver width, the cap, the minimum move and the distance
+cost found between 10 and 15. The best found 15, but with 3 false moves, so I kept the setting with 14 and 2. Clustering
+nearby patches, re-linking tracks by colour (worse at every threshold) and SIFT matching between patches didn't help
+either.
+
+## Where the camera was
+
+The EXIF also gives the focal length, so the agent could work out where the phone was for every photo. The 26 mm
+equivalent works out to 4,291 px for this sensor. Solving the camera position from the four board corners with that
+focal length left 40 to 55 px of error at the corners. Letting the focal length float, so the board comes out at exactly
+60" x 44", gives 3,968 px (about 24 mm equivalent; the phone rounds the figure and corrects its lens distortion), with 0
+to 12 px of error. With only four corners, the focal length and the board depth trade off against each other. Keep the
+EXIF focal length and the board comes out 45 to 46 inches deep, and I haven't measured the mat.
+
+Positions are in board inches, with y = 44 at the near edge, so a camera at y = 70 is 26" back from the table:
+
+| Photo | Seconds in | Camera x, y | Height above the battlefield | Corner error |
+| ----- | ---------: | ----------: | ---------------------------: | -----------: |
+| 1951  |          0 |  28.5, 77.7 |                        37.9" |       7.6 px |
+| 1952  |        141 |  28.5, 72.6 |                        33.9" |       7.2 px |
+| 1953  |        870 |  28.7, 70.6 |                        34.4" |       5.4 px |
+| 1954  |        929 |  29.1, 70.1 |                        34.3" |       9.3 px |
+| 1955  |      1,006 |  31.0, 62.1 |                        34.3" |       0.3 px |
+| 1956  |      1,069 |  30.0, 63.0 |                        34.4" |       9.2 px |
+| 1957  |      1,117 |  28.5, 69.0 |                        34.9" |      11.5 px |
+| 1958  |      1,159 |  31.2, 61.4 |                        34.8" |       6.9 px |
+
+My friend stood near the middle of the long edge every time, 17 to 34 inches back and 34 to 38 inches above the
+battlefield. A tall model leans away from wherever the camera is, so a patch's position now comes from its side nearest
+the camera's spot instead of the bottom of the view. That cut the median error at the ends of a move from 0.96" to
+0.86", with the same score.
 
 ## Every move in the game
 
@@ -180,26 +208,26 @@ from the label.
 
 | Step        | Unit | Labelled | Detected | Off by |
 | ----------- | ---- | -------: | -------: | -----: |
-| 1951 → 1952 | DR   |     7.2" |     8.9" |   1.9" |
-| 1951 → 1952 | LG   |    13.5" |    14.9" |   2.1" |
+| 1951 → 1952 | DR   |     7.2" |     8.8" |   1.9" |
+| 1951 → 1952 | LG   |    13.5" |    14.0" |   1.3" |
 | 1951 → 1952 | SK   |     7.8" |     8.1" |   0.6" |
-| 1951 → 1952 | VD   |     5.4" |     5.4" |   2.4" |
-| 1951 → 1952 | WR   |    10.1" |     9.6" |   2.6" |
-| 1951 → 1952 | WS   |     5.4" |     5.6" |   0.3" |
-| 1952 → 1953 | SK   |     9.3" |    10.0" |   0.7" |
-| 1952 → 1953 | VD   |    11.1" |    11.2" |   1.0" |
-| 1952 → 1953 | WR   |     6.3" |     5.8" |   3.4" |
-| 1953 → 1954 | SZ   |    10.3" |    10.5" |   0.8" |
+| 1951 → 1952 | VD   |     5.4" |     6.0" |   1.9" |
+| 1951 → 1952 | WR   |    10.1" |     9.3" |   2.8" |
+| 1951 → 1952 | WS   |     5.4" |     5.7" |   0.3" |
+| 1952 → 1953 | SK   |     9.3" |     9.9" |   0.7" |
+| 1952 → 1953 | VD   |    11.1" |    11.0" |   0.9" |
+| 1952 → 1953 | WR   |     6.3" |     6.2" |   3.4" |
+| 1953 → 1954 | SZ   |    10.3" |    10.5" |   1.0" |
 | 1953 → 1954 | SK   |     7.1" |   missed |        |
 | 1954 → 1955 | LG   |    10.3" |   missed |        |
 | 1955 → 1956 | SZ   |     6.1" |   missed |        |
 | 1955 → 1956 | WAR  |     7.0" |   missed |        |
-| 1956 → 1957 | LG   |     7.2" |     5.5" |   1.6" |
-| 1956 → 1957 | SC   |    13.5" |    13.3" |   0.7" |
+| 1956 → 1957 | LG   |     7.2" |     5.7" |   1.4" |
+| 1956 → 1957 | SC   |    13.5" |    13.3" |   0.8" |
 | 1956 → 1957 | SK   |     7.6" |   missed |        |
-| 1957 → 1958 | JI   |     6.1" |     6.6" |   2.2" |
-| 1957 → 1958 | LG   |     5.6" |     4.6" |   2.1" |
-| 1957 → 1958 | SC   |     3.0" |     6.7" |   3.1" |
+| 1957 → 1958 | JI   |     6.1" |     9.0" |   3.1" |
+| 1957 → 1958 | LG   |     5.6" |     4.5" |   2.1" |
+| 1957 → 1958 | SC   |     3.0" |   missed |        |
 
 Units coming off and going on the table count too. The Wolf Scouts and the Jump Pack Intercessors came off at 1953, the
 Intercessors came back down at 1955, the Void Dragon and the Dreadnought came off at 1956, and Szeras at 1957. Four of
@@ -232,9 +260,9 @@ Logan's real move wasn't found at all, because he was hidden behind the Void Dra
 </figure>
 
 The fix came from the game itself. Every labelled move was 13.5" or less, which fits a move plus a charge in one turn.
-Both false long moves had a pairing cost of about 1.0, under the 1.2 limit for a pair, so the cost couldn't reject
-them. A hard cap of 24" on a single move kept 15 of 20 found and cut the false moves from 3 to 2. At 20" and 18" the
-crowded last step paired differently and lost two real moves.
+The false pairing cost 1.12, just under the 1.2 limit for a pair, so the cost couldn't reject it. A hard cap of 24" on a
+single move kept 14 of 20 found and cut the false moves from 3 to 2. A 20" cap does the same, and at 18" it starts
+cutting real moves, so 24" leaves room over the longest legal move.
 
 <figure>
     <img src="/assets/images/blog/projector-photos/step-4-logan.jpg" alt="Two top-down crops of the same area, before and after. On the left a red box with a magenta ring marks where Logan's unit was. On the right a blue box with a magenta ring marks where the Jump Pack Intercessors arrived. No arrow joins them" loading="lazy" />
@@ -243,22 +271,24 @@ crowded last step paired differently and lost two real moves.
 
 The scorer had that arrow down as one false move out of three. My friend knew it was wrong as soon as he saw it.
 
-## Five misses, and why
+## Six misses, and why
 
-The final result is 15 of 20 moves found with 2 false ones, from one staged game, one table and eight photos. These are
-the five it misses:
+The final result is 14 of 20 moves found with 2 false ones, from one staged game, one table and eight photos. These are
+the six it misses:
 
 - **The Silent King, twice:** a tall model standing against the tall orange ruin, in similar colours.
 - **Logan, 1954 to 1955:** hidden behind the Void Dragon.
 - **The Warriors, 1955 to 1956:** they started behind a ruin.
 - **Illuminor Szeras, 1955 to 1956:** he ended up in base contact with the Jump Pack Intercessors, and the two merged
   into one patch.
+- **The Scarabs, 1957 to 1958:** a 3" move, just over the 2" that counts as a move.
 
-The two false moves are a short one at 1955 to 1956, and a 22.6" one in the last step, where a Scarab base was paired
-with a patch next to Logan (just under the cap).
+The two false moves are both short: 4.3" at 1955 to 1956, and 8.5" in the last step, where a Scarab was paired with the
+Intercessors' arrival.
 
-More tuning of these settings won't fix the misses. The grid search stopped improving at 15. The things I'm planning
-for the assembly should help with most of them:
+More tuning of these settings won't fix the misses. The grid search topped out at 15, and detecting at a higher
+resolution was worse (10 found at 30 pixels to the inch, 9 at 40), because the blur, the flow and the thresholds are
+tuned in pixels at 20. The things I'm planning for the assembly should help with most of them:
 
 - **A fixed camera above the table:** a model behind the Void Dragon isn't hidden from above, and a camera that doesn't
   move has no parallax for the tracker to explain away.
