@@ -4,7 +4,6 @@ title: Finding what moved in phone photos of a staged Warhammer game
 description: The first time my unit tracking ran on real models. A friend staged a small game and photographed each turn, and an agent found 15 of the 20 moves with OpenCV, then replayed the game in Blender with the outlines the assembly would project.
 date: 2026-12-26T16:00:00-08:00
 series: warhammer-projector
-draft: true
 tags:
     - warhammer
     - opencv
