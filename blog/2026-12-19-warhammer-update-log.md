@@ -125,4 +125,4 @@ broken or missing.
 Related posts:
 
 - [Can you formally verify Warhammer 40k? I am trying with Lean](/blog/2026-12-19-verifying-warhammer-in-lean/)
-- [Projecting Warhammer maps onto the table with a $22 computer](/blog/2026-12-19-warhammer-map-projector/)
+- [Can a Raspberry Pi and a projector set up my 40k terrain?](/blog/2026-12-19-warhammer-map-projector/)

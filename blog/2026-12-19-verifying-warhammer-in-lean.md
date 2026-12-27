@@ -214,4 +214,4 @@ Lean, or you are a judge who loves rules edge cases, I would love to hear from y
 Related posts:
 
 - [I built a changelog for Warhammer 40k balance updates](/blog/2026-12-19-warhammer-update-log/)
-- [Projecting Warhammer maps onto the table with a $22 computer](/blog/2026-12-19-warhammer-map-projector/)
+- [Can a Raspberry Pi and a projector set up my 40k terrain?](/blog/2026-12-19-warhammer-map-projector/)
