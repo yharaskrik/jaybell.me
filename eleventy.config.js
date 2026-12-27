@@ -50,12 +50,10 @@ export default async function (eleventyConfig) {
     });
     eleventyConfig.addPlugin(eleventyNavigationPlugin);
 
-    // RSS Feed
-    eleventyConfig.addPlugin(feedPlugin, {
-        type: 'atom',
-        outputPath: '/feed.xml',
+    const feedOptions = {
         collection: {
             name: 'posts',
+            sort: 'descending',
             limit: 10,
         },
         metadata: {
@@ -68,7 +66,10 @@ export default async function (eleventyConfig) {
                 email: 'jay@jaybell.me',
             },
         },
-    });
+    };
+    eleventyConfig.addPlugin(feedPlugin, { ...feedOptions, type: 'rss', outputPath: '/rss.xml' });
+    // Keep the original Atom URL for existing subscribers.
+    eleventyConfig.addPlugin(feedPlugin, { ...feedOptions, type: 'atom', outputPath: '/feed.xml' });
 
     // Sitemap
     eleventyConfig.addPlugin(sitemapPlugin, {

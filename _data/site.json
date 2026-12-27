@@ -17,6 +17,6 @@
         "bluesky": "https://bsky.app/profile/jaycooperbell.dev",
         "nx": "https://nx.dev/community",
         "newsletter": "https://www.linkedin.com/newsletters/trellis-engineering-dispatch-7482227961551593472/",
-        "rss": "/feed.xml"
+        "rss": "/rss.xml"
     }
 }
