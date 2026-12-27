@@ -1,6 +1,6 @@
 ---
 layout: post.njk
-title: Finding what moved in phone photos of a staged Warhammer game
+title: Building a computer vision system to detect, track and replay unit movements in Warhammer 40k
 description: The first time my unit tracking ran on real models. A friend staged a small game and photographed each turn, and an agent found 14 of the 20 moves with OpenCV, then replayed the game in Blender with the outlines the assembly would project.
 date: 2026-12-26T16:00:00-08:00
 series: warhammer-projector
@@ -362,5 +362,5 @@ This test was ten units, eight photos and a phone. The next one is a full game.
 
 Related posts:
 
-- [Projecting Warhammer maps onto the table with a $22 computer](/blog/2026-12-19-warhammer-map-projector/)
-- [My model detector scored a perfect 1.0, then I showed it a photo](/blog/2026-12-19-projector-unit-tracking-followup/)
+- [Can a Raspberry Pi and a projector set up my 40k terrain?](/blog/2026-12-19-warhammer-map-projector/)
+- [My detector aced the test on simulated 40k tables. Then I showed it real miniatures.](/blog/2026-12-19-projector-unit-tracking-followup/)

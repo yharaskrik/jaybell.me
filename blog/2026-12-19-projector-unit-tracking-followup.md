@@ -1,6 +1,6 @@
 ---
 layout: post.njk
-title: My model detector scored a perfect 1.0, then I showed it a photo
+title: My detector aced the test on simulated 40k tables. Then I showed it real miniatures.
 description: A follow-up on unit tracking for the Warhammer projector. A detector trained on simulated boards was perfect on simulated boards and fell apart on real photos, so I need my own dataset.
 date: 2026-12-19T21:00:00-08:00
 series: warhammer-projector
@@ -182,5 +182,5 @@ isn't enough.
 
 Related posts:
 
-- [Projecting Warhammer maps onto the table with a $22 computer](/blog/2026-12-19-warhammer-map-projector/)
+- [Can a Raspberry Pi and a projector set up my 40k terrain?](/blog/2026-12-19-warhammer-map-projector/)
 - [Can you formally verify Warhammer 40k? I am trying with Lean](/blog/2026-12-19-verifying-warhammer-in-lean/)

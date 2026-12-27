@@ -1,6 +1,6 @@
 ---
 layout: post.njk
-title: Projecting Warhammer maps onto the table with a $22 computer
+title: Can a Raspberry Pi and a projector set up my 40k terrain?
 description: Setting up Warhammer terrain from a layout on your phone takes forever, so I started building a small projector that draws the layout right onto the table. I don't have the hardware yet, so I simulated all of it.
 date: 2026-12-19T11:00:00-08:00
 series: warhammer-projector
