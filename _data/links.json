@@ -49,7 +49,7 @@
     },
     {
         "label": "RSS",
-        "href": "/feed.xml",
+        "href": "/rss.xml",
         "text": "Subscribe to my blog",
         "note": ""
     }

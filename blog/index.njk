@@ -12,6 +12,7 @@ eleventyNavigation:
         <h1 class="mb-3 font-display text-[clamp(30px,5vw,42px)] tracking-tight text-ink">Blog</h1>
         <p class="mb-10 max-w-[560px] text-base leading-[1.65] text-ink2">
             A single stream of my writing - everything published on this site plus my posts around the web.
+            <a class="text-accent underline underline-offset-4 hover:text-ink" href="{{ site.social.rss }}">Subscribe via RSS for new posts on this site</a>.
         </p>
     </div>
 
@@ -66,6 +67,6 @@ eleventyNavigation:
             {% endfor %}
         </div>
     {% else %}
-        <p>No posts yet. Writing on Angular, Nx, and open source lands here - grab the <a href="/feed.xml">RSS feed</a> to catch it.</p>
+        <p>No posts yet. Writing on Angular, Nx, and open source lands here - grab the <a href="{{ site.social.rss }}">RSS feed</a> to catch it.</p>
     {% endif %}
 </section>
