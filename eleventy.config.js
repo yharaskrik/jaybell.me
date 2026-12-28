@@ -4,6 +4,7 @@ import { DateTime } from 'luxon';
 import sitemapPlugin from '@quasibit/eleventy-plugin-sitemap';
 import { readFileSync } from 'node:fs';
 import { createHighlighter } from 'shiki';
+import socialCards from './_config/social-cards.js';
 
 export default async function (eleventyConfig) {
     // Plugins
@@ -49,6 +50,9 @@ export default async function (eleventyConfig) {
         });
     });
     eleventyConfig.addPlugin(eleventyNavigationPlugin);
+
+    // Share cards for link previews (og:image), rendered at build time
+    eleventyConfig.addPlugin(socialCards);
 
     const feedOptions = {
         collection: {
@@ -160,6 +164,28 @@ export default async function (eleventyConfig) {
               ? DateTime.fromJSDate(dateObj, { zone: 'utc' })
               : DateTime.fromISO(dateObj, { zone: 'utc' });
         return dt.isValid ? dt.toFormat('yyyy-LL-dd') : '';
+    });
+
+    // Full ISO 8601 timestamp, for article:published_time and JSON-LD
+    eleventyConfig.addFilter('isoDate', (dateObj) => new Date(dateObj).toISOString());
+
+    // JSON for a <script type="application/ld+json"> block. Empty values are dropped and `<`
+    // is escaped so no string in the data can close the script element.
+    eleventyConfig.addFilter('jsonLd', (data) =>
+        JSON.stringify(data, (key, value) => (value === '' || value === null ? undefined : value)).replace(
+            /</g,
+            '\\u003c'
+        )
+    );
+
+    // Whole minutes to read rendered HTML at 230 words a minute, never less than 1
+    eleventyConfig.addFilter('readingMinutes', (html) => {
+        const words = String(html ?? '')
+            .replace(/<(script|style|pre)[\s\S]*?<\/\1>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .split(/\s+/)
+            .filter(Boolean).length;
+        return Math.max(1, Math.round(words / 230));
     });
 
     // Format an ISO date string from JSON data (episodes) without JS Date parsing quirks
