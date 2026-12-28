@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1278" width="760" height="1278" role="img" aria-label="The tracking pipeline in six steps with the methods tried at each step">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.h{font-size:20px;font-weight:700;fill:#f2f0ea}
+.l{font-size:13px;fill:#c9c6bd}
+.n{font-size:15px;font-weight:700;fill:#14161a}
+.t{font-size:18px;font-weight:700;fill:#f2f0ea}
+.live{font-size:14px;fill:#a9aeb7;font-style:italic}
+.c{font-size:15px;font-weight:600}
+</style>
+<rect width="760" height="1278" fill="#14161a"/>
+<text x="24" y="42" class="h">What I tried at each step of the tracker</text>
+<rect x="24" y="64" width="14" height="14" rx="3" fill="#2f7bd8" stroke="#2f7bd8" stroke-width="2"/>
+<text x="44" y="76" class="l">Open-source code</text>
+<rect x="184.48000000000002" y="64" width="14" height="14" rx="3" fill="#8a5cd6" stroke="#8a5cd6" stroke-width="2"/>
+<text x="204.48000000000002" y="76" class="l">Published weights</text>
+<rect x="352.24" y="64" width="14" height="14" rx="3" fill="#1f9d6b" stroke="#1f9d6b" stroke-width="2"/>
+<text x="372.24" y="76" class="l">Built for this project</text>
+<rect x="556.4000000000001" y="64" width="14" height="14" rx="3" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="576.4000000000001" y="76" class="l">Idea from a paper</text>
+<rect x="24" y="86" width="14" height="14" rx="3" fill="none" stroke="#7a7f87" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="44" y="98" class="l">Not run</text>
+<text x="118.96000000000001" y="98" class="l">✓ kept</text>
+<rect x="16" y="120" width="728" height="112" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="144" r="14" fill="#e8e6df"/><text x="42" y="149" class="n" text-anchor="middle">1</text>
+<text x="66" y="150" class="t">Line up the camera</text>
+<text x="66" y="176" class="live">Live: one alignment fix against the empty board</text>
+<rect x="66" y="188" width="261" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="208" class="c" fill="#ffffff">Distributed terrain points ✓</text>
+<rect x="335.20000000000005" y="188" width="127" height="30" rx="6" fill="#2f7bd8"/>
+<text x="348.20000000000005" y="208" class="c" fill="#ffffff">SIFT anchors</text>
+<rect x="470.00000000000006" y="188" width="244" height="30" rx="6" fill="#1f9d6b"/>
+<text x="483.00000000000006" y="208" class="c" fill="#ffffff">Pinhole fit from 63&quot; slant</text>
+<path d="M380.0 234 l0 14 m-6 -6 l6 6 l6 -6" stroke="#8b9099" stroke-width="2" fill="none"/>
+<rect x="16" y="256" width="728" height="150" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="280" r="14" fill="#e8e6df"/><text x="42" y="285" class="n" text-anchor="middle">2</text>
+<text x="66" y="286" class="t">Find what&#x27;s new on the mat</text>
+<text x="66" y="312" class="live">Live: darker-than-empty-board test, hand mask from edges</text>
+<rect x="66" y="324" width="202" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="344" class="c" fill="#ffffff">13 classical variants</text>
+<rect x="276.4" y="324" width="144" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="289.4" y="344" class="c" fill="#e8e6df">ViBe, SuBSENSE</text>
+<rect x="428.0" y="324" width="270" height="30" rx="6" fill="#2f7bd8"/>
+<text x="441.0" y="344" class="c" fill="#ffffff">MOG2, Lab, watershed, GrabCut</text>
+<rect x="66" y="362" width="169" height="30" rx="6" fill="#8a5cd6"/>
+<text x="79" y="382" class="c" fill="#ffffff">DINOv2 patch gate</text>
+<rect x="242.8" y="362" width="144" height="30" rx="6" fill="#1f9d6b"/>
+<text x="255.8" y="382" class="c" fill="#ffffff">Four hand cues</text>
+<rect x="394.40000000000003" y="362" width="144" height="30" rx="6" fill="#1f9d6b"/>
+<text x="407.40000000000003" y="382" class="c" fill="#ffffff">Tray edge mask</text>
+<path d="M380.0 408 l0 14 m-6 -6 l6 6 l6 -6" stroke="#8b9099" stroke-width="2" fill="none"/>
+<rect x="16" y="430" width="728" height="188" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="454" r="14" fill="#e8e6df"/><text x="42" y="459" class="n" text-anchor="middle">3</text>
+<text x="66" y="460" class="t">Turn patches into units</text>
+<text x="66" y="486" class="live">Live: fitted bases, filled and padded outlines, list sizes</text>
+<rect x="66" y="498" width="219" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="518" class="c" fill="#ffffff">Retry rejected chains ✓</text>
+<rect x="293.20000000000005" y="498" width="236" height="30" rx="6" fill="#2f7bd8"/>
+<text x="306.20000000000005" y="518" class="c" fill="#ffffff">Watershed, GrabCut splits</text>
+<rect x="537.2" y="498" width="186" height="30" rx="6" fill="#1f9d6b"/>
+<text x="550.2" y="518" class="c" fill="#ffffff">Separate overlaps ✓</text>
+<rect x="66" y="536" width="177" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="556" class="c" fill="#ffffff">Drop Pod partition</text>
+<rect x="251.20000000000002" y="536" width="194" height="30" rx="6" fill="#1f9d6b"/>
+<text x="264.20000000000005" y="556" class="c" fill="#ffffff">Learned edge network</text>
+<rect x="453.20000000000005" y="536" width="253" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="466.20000000000005" y="556" class="c" fill="#e8e6df">RITM, RefineMask, PointRend</text>
+<rect x="66" y="574" width="236" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="594" class="c" fill="#ffffff">Miniature centre detector</text>
+<rect x="310.0" y="574" width="219" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="323.0" y="594" class="c" fill="#e8e6df">Copy-paste augmentation</text>
+<path d="M380.0 620 l0 14 m-6 -6 l6 6 l6 -6" stroke="#8b9099" stroke-width="2" fill="none"/>
+<rect x="16" y="642" width="728" height="188" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="666" r="14" fill="#e8e6df"/><text x="42" y="671" class="n" text-anchor="middle">4</text>
+<text x="66" y="672" class="t">Follow units through hands and moves</text>
+<text x="66" y="698" class="live">Live: per-frame tracker, sampled history</text>
+<rect x="66" y="710" width="110" height="30" rx="6" fill="#8a5cd6"/>
+<text x="79" y="730" class="c" fill="#ffffff">CoTracker3</text>
+<rect x="184.0" y="710" width="194" height="30" rx="6" fill="#8a5cd6"/>
+<text x="197.0" y="730" class="c" fill="#ffffff">SAM 2.1 Tiny + Cutie</text>
+<rect x="386.0" y="710" width="228" height="30" rx="6" fill="#1f9d6b"/>
+<text x="399.0" y="730" class="c" fill="#ffffff">Change first, Cutie ties</text>
+<rect x="66" y="748" width="236" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="768" class="c" fill="#ffffff">Moves without a timetable</text>
+<rect x="310.0" y="748" width="177" height="30" rx="6" fill="#1f9d6b"/>
+<text x="323.0" y="768" class="c" fill="#ffffff">Fragment hand-back</text>
+<rect x="495.20000000000005" y="748" width="219" height="30" rx="6" fill="#1f9d6b"/>
+<text x="508.20000000000005" y="768" class="c" fill="#ffffff">Forward-backward flow ✓</text>
+<rect x="66" y="786" width="202" height="30" rx="6" fill="none" stroke="#7a7f87" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="79" y="806" class="c" fill="#e8e6df">SAM 3, INSID3, DINOv3</text>
+<path d="M380.0 832 l0 14 m-6 -6 l6 6 l6 -6" stroke="#8b9099" stroke-width="2" fill="none"/>
+<rect x="16" y="854" width="728" height="188" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="878" r="14" fill="#e8e6df"/><text x="42" y="883" class="n" text-anchor="middle">5</text>
+<text x="66" y="884" class="t">Which army, which unit</text>
+<text x="66" y="910" class="live">Live: army lists, table edges, roster matching, DINOv2 tie-break</text>
+<rect x="66" y="922" width="186" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="942" class="c" fill="#ffffff">Lab paint patches ✓</text>
+<rect x="259.6" y="922" width="261" height="30" rx="6" fill="#8a5cd6"/>
+<text x="272.6" y="942" class="c" fill="#ffffff">DINOv2 when paint abstains ✓</text>
+<rect x="528.8000000000001" y="922" width="160" height="30" rx="6" fill="#8a5cd6"/>
+<text x="541.8000000000001" y="942" class="c" fill="#ffffff">5 image encoders</text>
+<rect x="66" y="960" width="169" height="30" rx="6" fill="#8a5cd6"/>
+<text x="79" y="980" class="c" fill="#ffffff">Qwen3-VL 4B judge</text>
+<rect x="242.8" y="960" width="186" height="30" rx="6" fill="#8a5cd6"/>
+<text x="255.8" y="980" class="c" fill="#ffffff">SmolVLM-256M + LoRA</text>
+<rect x="436.40000000000003" y="960" width="118" height="30" rx="6" fill="#8a5cd6"/>
+<text x="449.40000000000003" y="980" class="c" fill="#ffffff">LiquidAI d1</text>
+<rect x="66" y="998" width="169" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="1018" class="c" fill="#ffffff">Fitted classifier</text>
+<rect x="242.8" y="998" width="219" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="255.8" y="1018" class="c" fill="#e8e6df">Global vs greedy (SORT)</text>
+<rect x="470.0" y="998" width="236" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="483.0" y="1018" class="c" fill="#e8e6df">Competing names (QDTrack)</text>
+<path d="M380.0 1044 l0 14 m-6 -6 l6 6 l6 -6" stroke="#8b9099" stroke-width="2" fill="none"/>
+<rect x="16" y="1066" width="728" height="188" rx="10" fill="#1d2026" stroke="#2c3038"/>
+<circle cx="42" cy="1090" r="14" fill="#e8e6df"/><text x="42" y="1095" class="n" text-anchor="middle">6</text>
+<text x="66" y="1096" class="t">Reconcile the game and draw it</text>
+<text x="66" y="1122" class="live">Live: per-frame outlines on the projection preview</text>
+<rect x="66" y="1134" width="228" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="1154" class="c" fill="#ffffff">Update display at once ✓</text>
+<rect x="301.6" y="1134" width="303" height="30" rx="6" fill="#1f9d6b"/>
+<text x="314.6" y="1154" class="c" fill="#ffffff">Resolve overlaps, recheck paint ✓</text>
+<rect x="66" y="1172" width="177" height="30" rx="6" fill="#1f9d6b"/>
+<text x="79" y="1192" class="c" fill="#ffffff">Half-inch margin ✓</text>
+<rect x="251.20000000000002" y="1172" width="160" height="30" rx="6" fill="#1f9d6b"/>
+<text x="264.20000000000005" y="1192" class="c" fill="#ffffff">Regional refresh</text>
+<rect x="419.6" y="1172" width="127" height="30" rx="6" fill="#1f9d6b"/>
+<text x="432.6" y="1192" class="c" fill="#ffffff">Five experts</text>
+<rect x="66" y="1210" width="186" height="30" rx="6" fill="none" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="79" y="1230" class="c" fill="#e8e6df">Frame voting (DEVA)</text>
+<rect x="259.6" y="1210" width="160" height="30" rx="6" fill="#1f9d6b"/>
+<text x="272.6" y="1230" class="c" fill="#ffffff">Restart memory ✓</text>
+<rect x="428.0" y="1210" width="186" height="30" rx="6" fill="#1f9d6b"/>
+<text x="441.0" y="1230" class="c" fill="#ffffff">Draw-only smoothing</text>
+</svg>
