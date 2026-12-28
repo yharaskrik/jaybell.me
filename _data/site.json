@@ -3,6 +3,8 @@
     "title": "Jay Bell",
     "description": "Jay Bell is a CTO, co-founder of Trellis.org, Angular GDE, and Nx Champion. He co-hosts The Angular Plus Show and This is Tech Talks.",
     "url": "https://jaybell.me",
+    "locale": "en_CA",
+    "twitterHandle": "@JayCooperBell",
     "author": {
         "name": "Jay Bell",
         "email": "jay@jaybell.me",
@@ -18,5 +20,12 @@
         "nx": "https://nx.dev/community",
         "newsletter": "https://www.linkedin.com/newsletters/trellis-engineering-dispatch-7482227961551593472/",
         "rss": "/rss.xml"
+    },
+    "socialCard": {
+        "label": "CTO · Angular GDE · Nx Champion",
+        "title": "I build software that makes a difference (and some just for fun).",
+        "accent": "makes a difference (and some just for fun).",
+        "description": "",
+        "authorRole": "CTO, Trellis.org · Angular GDE"
     }
 }

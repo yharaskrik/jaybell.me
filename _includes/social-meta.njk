@@ -1,0 +1,114 @@
+{#-
+    Link-preview metadata: what LinkedIn, X, Facebook, Slack, Discord, iMessage, WhatsApp,
+    Bluesky and search engines read when a page's URL is shared.
+
+    - Open Graph (ogp.me) is the common base. `og:title` is the page title alone; the site
+      name goes in `og:site_name` (Apple's TN3156 asks for this, so previews do not repeat it).
+    - The image is a 1200x630 share card rendered at build time by `_config/social-cards.js`.
+      Its size and type are declared so Facebook and LinkedIn can lay out the first share
+      before they have fetched the image.
+    - `twitter:card` is the only tag X requires; the rest are repeated for parsers that read
+      only `twitter:*`. The `twitter:label`/`data` pairs show as extra fields in Slack unfurls.
+    - JSON-LD `BlogPosting` is for search engines.
+    Every URL is absolute: crawlers do not resolve relative ones.
+-#}
+{%- set isPostPage = layout == 'post.njk' -%}
+{%- set navTitle = eleventyNavigation and (eleventyNavigation.title or eleventyNavigation.key) -%}
+{%- set shareTitle = site.title if page.url == '/' else (title or navTitle or site.title) -%}
+{%- set shareDescription = (description or site.description) | striptags | trim -%}
+{%- set canonicalUrl = site.url + page.url -%}
+{%- set authorData = authors[author or 'jay'] -%}
+{%- set tagList = (tags | filterTagList) if tags else [] -%}
+{%- if isPostPage -%}
+    {%- set minutes = content | readingMinutes -%}
+    {%- set card = {
+        label: 'jaybell.me / blog',
+        meta: (page.date | readableDate) + ' · ' + minutes + ' min read',
+        title: title,
+        description: shareDescription,
+        tags: tagList,
+        authorName: authorData.name,
+        authorRole: site.socialCard.authorRole
+    } -%}
+    {%- set shareImageAlt = title + ', a blog post by ' + authorData.name + ' on jaybell.me' -%}
+{%- else -%}
+    {%- set card = {
+        label: site.socialCard.label,
+        title: site.socialCard.title,
+        accent: site.socialCard.accent,
+        description: site.socialCard.description,
+        authorName: site.author.name,
+        authorRole: site.socialCard.authorRole
+    } -%}
+    {%- set shareImageAlt = site.title + ': ' + site.socialCard.title -%}
+{%- endif -%}
+{%- set shareImage = site.url + (page | socialImage(card)) -%}
+
+<link rel="canonical" href="{{ canonicalUrl }}" />
+{%- if draft %}
+<meta name="robots" content="noindex" />
+{%- endif %}
+<meta name="author" content="{{ authorData.name }}" />
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+<meta property="og:site_name" content="{{ site.title }}" />
+<meta property="og:locale" content="{{ site.locale }}" />
+<meta property="og:type" content="{{ 'article' if isPostPage else 'website' }}" />
+<meta property="og:url" content="{{ canonicalUrl }}" />
+<meta property="og:title" content="{{ shareTitle }}" />
+<meta property="og:description" content="{{ shareDescription }}" />
+<meta property="og:image" content="{{ shareImage }}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ shareImageAlt }}" />
+{%- if isPostPage %}
+<meta property="article:published_time" content="{{ page.date | isoDate }}" />
+<meta property="article:author" content="{{ authorData.web }}" />
+{%- for tag in tagList %}
+<meta property="article:tag" content="{{ tag }}" />
+{%- endfor %}
+{%- endif %}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="{{ site.twitterHandle }}" />
+<meta name="twitter:creator" content="{{ site.twitterHandle }}" />
+<meta name="twitter:title" content="{{ shareTitle }}" />
+<meta name="twitter:description" content="{{ shareDescription }}" />
+<meta name="twitter:image" content="{{ shareImage }}" />
+<meta name="twitter:image:alt" content="{{ shareImageAlt }}" />
+{%- if isPostPage %}
+<meta name="twitter:label1" content="Written by" />
+<meta name="twitter:data1" content="{{ authorData.name }}" />
+<meta name="twitter:label2" content="Reading time" />
+<meta name="twitter:data2" content="{{ minutes }} min read" />
+{%- endif %}
+{%- if site.mastodon %}
+<meta name="fediverse:creator" content="{{ site.mastodon }}" />
+{%- endif %}
+
+{%- if isPostPage %}
+<script type="application/ld+json">
+{{ {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'headline': title,
+    'description': shareDescription,
+    'url': canonicalUrl,
+    'mainEntityOfPage': canonicalUrl,
+    'image': [shareImage],
+    'datePublished': page.date | isoDate,
+    'keywords': tagList,
+    'author': {
+        '@type': 'Person',
+        'name': authorData.name,
+        'url': authorData.web
+    },
+    'publisher': {
+        '@type': 'Person',
+        'name': site.author.name,
+        'url': site.author.url
+    }
+} | jsonLd | safe }}
+</script>
+{%- endif %}
