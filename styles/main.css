@@ -202,7 +202,7 @@
         }
 
         img {
-            @apply my-6 rounded-lg;
+            @apply mx-auto my-6 block rounded-lg;
         }
 
         img,
