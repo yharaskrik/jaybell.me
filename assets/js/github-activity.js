@@ -708,13 +708,20 @@
                             renderInlineMarkdown(latestLink, repo.latest.title || 'View pull request');
                             latest.appendChild(latestLink);
                             repoRow.appendChild(latest);
-                            repoRow.appendChild(
+                            var repoLinks = element('div', 'mt-2 flex flex-wrap gap-x-4 gap-y-1');
+                            var linkClass =
+                                'inline-block font-mono text-[10px] text-accent transition-[transform,color] duration-150 hover:translate-x-0.5 hover:text-ink';
+                            repoLinks.appendChild(
+                                link('https://github.com/' + repo.graphName, 'Repository →', linkClass)
+                            );
+                            repoLinks.appendChild(
                                 link(
                                     'https://github.com/' + repo.graphName + '/graphs/contributors',
                                     'Contribution graph →',
-                                    'mt-2 inline-block font-mono text-[10px] text-accent transition-[transform,color] duration-150 hover:translate-x-0.5 hover:text-ink'
+                                    linkClass
                                 )
                             );
+                            repoRow.appendChild(repoLinks);
                             card.appendChild(repoRow);
                         });
                         repoList.appendChild(card);
